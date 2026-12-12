@@ -4,18 +4,85 @@
 
 **Do not run privileged commands on your workstation or as an automated agent.** This exercise requires an exclusive, already integrated two-socket testbed. It changes prefetch and uncore settings and issues FPGA reads to host DRAM. Preparation writes host cache lines. No Device Bias, HDM targets, device writes, FPGA programming or automatic resets belong to this exercise. Concurrent host access during Device Bias can reset the server.
 
-## Reviewer instructions
+## 1. Inspect the plan offline
 
-1. You can inspect the plan locally with the first command below. This is safe offline and does not reserve the machine.
-2. For a live run use the access and scheduling instructions supplied privately through the review system. Request H04 with a time window in UTC if a reservation is needed. Do not send personal information, public keys or account credentials in a public issue. If a session is unavailable, report H04 as untested.
-3. In your reserved session use the site's restricted launch procedure for the fixed plan. The operator prepares the machine and handles privileged execution. Inspect the plan, request a fresh run and obtain read-only access to its sanitized results. Use the second command below from the checkout with the supplied result directory. It only reads files. Compare your medians and the sign of the differences with the table below. Never substitute the distributed saved records for a new run.
+From the artifact root, run this command without privileges. It only prints JSON. It does not reserve the machine or issue device requests.
 
 ```sh
 python3 python/experiments/device_op_saturation/run_device_op_saturation.py --phase review --dry-run
-python3 artifact/review_reads.py "${RUN_DIR:?set to the supplied result directory}"
 ```
 
-The dry run describes 24 cells. Two paths, two read hints and two placements each have three repetitions. Each cell uses two ports and 50 passes over newly prepared lines. The JSON keeps the original `DOS.paths` identifiers. The selected cells took a combined 78 seconds in the historical campaign. Allow additional time for preparation, checks and handoff. The new hardware route still needs an operator trial.
+Expect 24 measurements. The plan combines two paths, two read hints and two placements with three repetitions each. Each measurement uses two ports and 50 passes over newly prepared lines. The case IDs retain the original `DOS.paths` prefix.
+
+## 2. Reserve a supervised run
+
+Request **H04** through HotCRP and suggest a 30-minute UTC window. The operator confirms availability and sends the connection package and its SHA-256 digest privately. If a session is unavailable, record the live exercise as untested. The offline evaluation can proceed independently.
+
+Institutional systems may record source IP addresses, connection times and public key fingerprints. The AEC chairs have been notified. Follow their privacy guidance and contact them before connecting if you have concerns. Do not use a personal account or a previously used key. Keep credentials out of issues, agent sessions and reports.
+
+For the SSH steps, use a local terminal with OpenSSH, GNU coreutils and tar. Start at the artifact root. Keep the same shell throughout. Make a private directory outside the checkout and create a fresh key without an identifying comment.
+
+```sh
+umask 077
+ARTIFACT_ROOT="$PWD"
+H04_SESSION=$(mktemp -d)
+cd "$H04_SESSION"
+ssh-keygen -t ed25519 -C '' -f ./h04_key
+pwd
+```
+
+Share **only the public key** in `h04_key.pub` through the agreed private channel. Keep `h04_key` on your computer. Save the supplied `h04-reviewer-private.tar.gz` in the directory printed above. Compare the following digest with the one received privately. Stop on any mismatch.
+
+```sh
+sha256sum h04-reviewer-private.tar.gz
+```
+
+## 3. Connect through the gateway
+
+Extract the verified package. Inspect `client.conf` and `known_hosts` before using them. The configuration connects through a restricted lab gateway to the evaluation server and checks both server keys. Run the SSH commands from this directory because the configuration uses relative paths. If either host key check fails, stop and contact the operator through HotCRP.
+
+```sh
+tar -xzf h04-reviewer-private.tar.gz
+cat client.conf known_hosts
+```
+
+During the confirmed window, define the helper and compare the remote plan with the local plan. Check the case IDs, path, read hint, placement and repetition count before requesting a run.
+
+```sh
+h04_session() { ssh -F ./client.conf -T h04-rig "$@"; }
+h04_session plan
+```
+
+```sh
+h04_session request
+h04_session status
+```
+
+The first request queues one fixed experiment. Repeating it in the same slot returns the current state. The operator checks the machine, starts a fresh run, verifies restoration and releases a sanitized export. Check `h04_session status` again after a few minutes. The status progresses from `queued` to `running` to `ready` followed by a SHA-256 digest. There is no interactive shell. If a run stops, report the failed step via HotCRP and omit personal paths and connection details.
+
+## 4. Download and verify the measurements
+
+Once the status is `ready`, download the result. Compare its SHA-256 digest with the one from `status`. Stop on any mismatch.
+
+```sh
+h04_session fetch > result.zip && sha256sum result.zip
+```
+
+Extract into a separate private directory. The ZIP contains 50 files under `measurement`. The verifier only reads local files.
+
+```sh
+H04_RESULTS=$(mktemp -d)
+python3 -m zipfile -e result.zip "$H04_RESULTS"
+RUN_DIR="$H04_RESULTS/measurement"
+cd "$ARTIFACT_ROOT"
+python3 artifact/review_reads.py "$RUN_DIR"
+```
+
+If review rules permit a local agent, give it the artifact and only the extracted `measurement` directory. Keep the SSH session directory private. Use the following prompt.
+
+> Run `python3 artifact/review_reads.py` with the supplied measurement directory as its argument. Work offline without privileges. Report the exit code, cell count, both medians and the sign of RdCurr minus RdShared for each comparison. Compare with the saved values below. If validation fails, report the error and stop. Do not substitute archived data.
+
+Expect 24 valid cells in eight groups, with three repetitions per group. Compare your medians with the archived values below. In all four comparisons RdCurr exceeded RdShared. Report any unexpected direction or magnitude even if verification succeeds.
 
 | Path and placement | Saved RdCurr (GB/s) | Saved RdShared (GB/s) |
 |---|---:|---:|
@@ -24,7 +91,13 @@ The dry run describes 24 cells. Two paths, two read hints and two placements eac
 | P3 shard | 50.49 | 8.55 |
 | P3 split | 28.77 | 8.21 |
 
-A valid run needs all 24 complete records, consistent raw counters and ledger, eight valid groups, successful restoration checks and an unchanged management event log. The verifier reuses the original admission logic and calculates fresh throughput. A zero exit confirms these checks. It does not test exact equality with saved speeds or certify the loaded image. Report an unexpected sign or magnitude even if the verifier succeeds. A placement comparison also changes window size. This exercise does not validate every cache state, PMON, CLST or latency decomposition claim.
+The verifier checks the recorded counters against the ledger, recalculates throughput and checks the reported restoration and management log status. It cannot establish when a run occurred, certify the loaded image or enforce an exact speed match. Placement also changes window size. H04 covers the paired reads in Figures 5 and 9. It does not cover every cache state, PMON, CLST or latency decomposition claim.
+
+Record the fresh run separately from the offline replay. Delete the temporary session key and connection files after use.
+
+## What the authors tested
+
+The operator collected all 24 cells in about 83 seconds on revision `d9c3c3f`. In a separate transfer test, a client inside the lab connected through the actual gateway, requested the test fixture, downloaded that earlier measurement and reproduced the operator's verification output. The transfer test did not collect another measurement. Access from outside the lab network remains untested.
 
 ## Operator preparation and acceptance
 

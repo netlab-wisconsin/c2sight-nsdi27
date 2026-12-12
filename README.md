@@ -2,6 +2,8 @@
 
 *Understanding and Profiling CXL.cache Using C²Sight* studies coherence on a dual-socket Sapphire Rapids host with a Type-2 FPGA endpoint. The offline exercise lets you change a query, examine rejected counter measurements, recompute selected paper results and compare models using saved observations.
 
+For a quick check, choose the local agent or manual instructions below. For a new measurement on the lab FPGA, see the optional [H04 supervised SSH exercise](artifact/hardware/review.md).
+
 ## Getting Started Instructions
 
 Allow 30 minutes for installation and the quick check. Use Linux x86-64, Python 3.12, venv, pip and GNU coreutils. Network access is needed only for packages missing from the local cache. Work unprivileged in a fresh extraction. The renderer loads the bundled Inter Medium font without installing it. The offline path needs no device, compiler, original logs or external service.
@@ -92,6 +94,8 @@ Expect 11 C checks and 175 Python tests to pass. The C planner should agree with
 
 ### Hardware and distribution
 
-The optional [H04 hardware exercise](artifact/hardware/review.md) covers the Figure 5 and 9 read comparisons. Inspect its plan offline. For a fresh run use the private review instructions after the lab confirms availability. The offline commands and agent do not start a session.
+The optional [H04 hardware exercise](artifact/hardware/review.md) covers the paired device reads in Figures 5 and 9. Inspect the 24-cell plan offline. For a fresh measurement, request a 30-minute UTC slot through HotCRP. Use the private two-hop SSH configuration to request the run, check progress and download the sanitized measurements. A lab operator handles privileged execution. Verify the results locally by hand or with a permitted local agent.
+
+The authors completed a live 24-cell run and separately verified delivery through the lab gateway using those results. Off-campus access remains untested. The offline workflows never start a hardware session.
 
 Fresh measurements require the [host and FPGA setup](artifact/hardware/README.md). The package includes monitor RTL and host software. It excludes vendor IP, the full FPGA project, bitstream, access credentials and the complete timing corpus. Offline runs cannot validate live cache states or independently establish all proposed mechanisms. See [distribution scope](THIRD_PARTY_NOTICES.md).
