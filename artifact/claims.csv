@@ -1,0 +1,31 @@
+figure,quantity,table,filters,field,operation,expected,unit
+4b,InterD 16 MiB,overview/ws_hierarchy/data/device_bw,arm=inter-device ports=2 ws_bytes=16777216,gibs_median,decimal,8.1,GB/s
+4b,InterCD 16 MiB,overview/ws_hierarchy/data/device_bw,arm=inter-socket-device ports=2 ws_bytes=16777216,gibs_median,decimal,8.1,GB/s
+5b,RdCurr bypass,path1/saturation/data/device_op_saturation,path=P1 placement=shard opcode=RdCurr,gbs_median,value,50.6,GB/s
+5b,RdShared allocating,path1/saturation/data/device_op_saturation,path=P1 placement=shard opcode=RdShared,gbs_median,value,8.6,GB/s
+6a,HMC baseline,mod_sf/knee/data/host_ws_knee_paced,host_ws_mib=1.0,latency_ns_mean,value,120,ns
+6c,Same CHA lookup at rung 10,mod_sf/bwlat/data/summary_sfb,run_ids=sfb_intraC__fwd_home cha_rel=same rung=10,p50_ns,value,158.3,ns
+7c,RdCurr,breakdown/path24/data/rdcurr_segments,path=2,measured_full,constant,412,ns
+7d,Local host read peak,path2/bwlat/data/selfload_p2_rd,,x_gb_s,max,137.4,GB/s
+7d,Local host read at 16 workers,path2/bwlat/data/selfload_p2_rd,threads=16,y_mean_ns,value,256,ns
+8a,IntraC read pressure,mod_imc/path2/data/probe_read_pressure_read_points,line_id=IntraC-same rate_level=0.95 admitted=1,dlat_med_ns,value,218,ns
+8a,InterD read pressure,mod_imc/path2/data/probe_read_pressure_read_points,line_id=InterD-same rate_level=0.95 admitted=1,dlat_med_ns,value,151,ns
+8b,IntraC write pressure,mod_imc/path2/data/probe_read_pressure_write_points,line_id=IntraC-same rate_level=0.95 admitted=1,dlat_med_ns,value,379,ns
+8b,InterD write pressure,mod_imc/path2/data/probe_read_pressure_write_points,line_id=InterD-same rate_level=0.95 admitted=1,dlat_med_ns,value,236,ns
+9c,InterC GDir,breakdown/path13/data/fwd_segments,bar=InterC_GDir,measured_full,constant,151,ns
+9c,InterCD GDir,breakdown/path13/data/fwd_segments,bar=InterC/D_GDir,measured_full,constant,617,ns
+10b,InterC same CHA allocation delta,mod_sf/bwlat/data/summary_sfb,run_ids=sfb_interC__alloc_host cha_rel=same campaign_kind=normal,p50_ns,rung6-0,8.6,ns
+11b,20 MiB unpaced p95,mod_rsf/ws_bwlat/data/relative_load,path_id=s0_hdm ws_display_mb=20 rung=unpaced,p95_over_floor,value,1.26,ratio
+11b,28 MiB unpaced p95,mod_rsf/ws_bwlat/data/relative_load,path_id=s0_hdm ws_display_mb=28 rung=unpaced,p95_over_floor,value,1.33,ratio
+12b,HDM control victim 0,re_appendix/a11_rsf_ways_curve/data/cs_ladder_hdm_remote,victim_id=0 pass=1 K=0,evict_pct,value,0.00,percent
+13b,Remote host read peak,path2/bwlat/data/selfload_p4_rd,,x_gb_s,max,96.0,GB/s
+13c,RdCurr,breakdown/path24/data/rdcurr_segments,path=4,measured_full,constant,465,ns
+13d,Far host read at 31 workers,path2/bwlat/data/selfload_p4_rd,threads=31,y_mean_ns,value,686,ns
+14a,InterC read pressure,mod_imc/path4/data/probe_read_pressure_read_points,line_id=InterC-same rate_level=0.95 admitted=1,dlat_med_ns,value,254,ns
+14a,InterCD read pressure,mod_imc/path4/data/probe_read_pressure_read_points,line_id=InterCD-same rate_level=0.95 admitted=1,dlat_med_ns,value,189,ns
+14b,InterC write pressure,mod_imc/path4/data/probe_read_pressure_write_points,line_id=InterC-same rate_level=0.95 admitted=1,dlat_med_ns,value,320,ns
+A.6,Directory lookups without HitMe,mod_hitme/dram_read/data/dram_read_bars,group=A metric=CHA_Dir_Lkup_(local),absent,value,0.95,per_op
+12b,One interference line,re_appendix/a11_rsf_ways_curve/data/cs_ladder_hdm_remote,victim_id=0 pass=1 K=1,evict_pct,value,25.50,percent
+12b,Four interference lines,re_appendix/a11_rsf_ways_curve/data/cs_ladder_hdm_remote,victim_id=0 pass=1 K=4,evict_pct,value,71.50,percent
+12b,Twelve interference lines,re_appendix/a11_rsf_ways_curve/data/cs_ladder_hdm_remote,victim_id=0 pass=1 K=12,evict_pct,value,100.00,percent
+A.6,Directory lookups with HitMe,mod_hitme/dram_read/data/dram_read_bars,group=A metric=CHA_Dir_Lkup_(local),present,value,0.001,per_op

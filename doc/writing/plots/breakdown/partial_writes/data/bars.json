@@ -1,0 +1,934 @@
+[
+  {
+    "topology": "ls_ls_m",
+    "label": "P1",
+    "op": "NC",
+    "hint": "nc",
+    "measured_ns": 537.5,
+    "min_ns": 532.5,
+    "max_ns": 542.5,
+    "full64_ns": 537.5,
+    "model_ns": 530.0,
+    "residual_ns": 7.5,
+    "tor_residency_ns": null,
+    "prq_lo8_proxy_ns": 237.44217051630437,
+    "mask": "lo63",
+    "write_bytes": 63,
+    "timer_frame": "task_cycles",
+    "status": "candidate; not a calibrated partition",
+    "steps": [
+      {
+        "bucket": "hmc_rd",
+        "ns": 120.0
+      },
+      {
+        "bucket": "hmc_miss",
+        "ns": 80.0
+      },
+      {
+        "bucket": "link",
+        "ns": 45.0
+      },
+      {
+        "bucket": "tor",
+        "ns": 22.0
+      },
+      {
+        "bucket": "snp",
+        "ns": 38.0
+      },
+      {
+        "bucket": "mem_wr",
+        "ns": 30.0
+      },
+      {
+        "bucket": "link",
+        "ns": 45.0
+      },
+      {
+        "bucket": "link",
+        "ns": 45.0
+      },
+      {
+        "bucket": "mem_wr",
+        "ns": 30.0
+      },
+      {
+        "bucket": "link",
+        "ns": 45.0
+      },
+      {
+        "bucket": "extcmp",
+        "ns": 30.0
+      }
+    ]
+  },
+  {
+    "topology": "ls_ls_m",
+    "label": "P1",
+    "op": "NCP",
+    "hint": "nc_push",
+    "measured_ns": 740.0,
+    "min_ns": 730.0,
+    "max_ns": 740.0,
+    "full64_ns": 385.0,
+    "model_ns": 619,
+    "residual_ns": 121.0,
+    "tor_residency_ns": null,
+    "prq_lo8_proxy_ns": 389.63060461956525,
+    "mask": "lo63",
+    "write_bytes": 63,
+    "timer_frame": "task_cycles",
+    "status": "candidate; not a calibrated partition",
+    "steps": [
+      {
+        "bucket": "hmc_rd",
+        "ns": 120
+      },
+      {
+        "bucket": "hmc_miss",
+        "ns": 80
+      },
+      {
+        "bucket": "link",
+        "ns": 45
+      },
+      {
+        "bucket": "tor",
+        "ns": 22
+      },
+      {
+        "bucket": "link",
+        "ns": 45
+      },
+      {
+        "bucket": "push",
+        "ns": 60
+      },
+      {
+        "bucket": "link",
+        "ns": 45
+      },
+      {
+        "bucket": "gdir",
+        "ns": 67
+      },
+      {
+        "bucket": "mem_wr",
+        "ns": 30
+      },
+      {
+        "bucket": "comp",
+        "ns": 30
+      },
+      {
+        "bucket": "link",
+        "ns": 45
+      },
+      {
+        "bucket": "extcmp",
+        "ns": 30
+      }
+    ]
+  },
+  {
+    "topology": "ls_none_i",
+    "label": "P2",
+    "op": "NC",
+    "hint": "nc",
+    "measured_ns": 545.0,
+    "min_ns": 542.5,
+    "max_ns": 545.0,
+    "full64_ns": 457.5,
+    "model_ns": 585.0,
+    "residual_ns": -40.0,
+    "tor_residency_ns": null,
+    "prq_lo8_proxy_ns": 250.46085258152178,
+    "mask": "lo63",
+    "write_bytes": 63,
+    "timer_frame": "task_cycles",
+    "status": "candidate; not a calibrated partition",
+    "steps": [
+      {
+        "bucket": "hmc_rd",
+        "ns": 120.0
+      },
+      {
+        "bucket": "hmc_miss",
+        "ns": 80.0
+      },
+      {
+        "bucket": "link",
+        "ns": 45.0
+      },
+      {
+        "bucket": "tor",
+        "ns": 22.0
+      },
+      {
+        "bucket": "upi",
+        "ns": 32.0
+      },
+      {
+        "bucket": "tor",
+        "ns": 22.0
+      },
+      {
+        "bucket": "upi",
+        "ns": 32.0
+      },
+      {
+        "bucket": "comp",
+        "ns": 30.0
+      },
+      {
+        "bucket": "gdir",
+        "ns": 67
+      },
+      {
+        "bucket": "comp",
+        "ns": 30
+      },
+      {
+        "bucket": "mem_wr",
+        "ns": 30.0
+      },
+      {
+        "bucket": "link",
+        "ns": 45.0
+      },
+      {
+        "bucket": "extcmp",
+        "ns": 30.0
+      }
+    ]
+  },
+  {
+    "topology": "ls_none_i",
+    "label": "P2",
+    "op": "NCP",
+    "hint": "nc_push",
+    "measured_ns": 742.5,
+    "min_ns": 742.5,
+    "max_ns": 742.5,
+    "full64_ns": 425.0,
+    "model_ns": 619,
+    "residual_ns": 123.5,
+    "tor_residency_ns": null,
+    "prq_lo8_proxy_ns": 403.8931725543478,
+    "mask": "lo63",
+    "write_bytes": 63,
+    "timer_frame": "task_cycles",
+    "status": "candidate; not a calibrated partition",
+    "steps": [
+      {
+        "bucket": "hmc_rd",
+        "ns": 120
+      },
+      {
+        "bucket": "hmc_miss",
+        "ns": 80
+      },
+      {
+        "bucket": "link",
+        "ns": 45
+      },
+      {
+        "bucket": "tor",
+        "ns": 22
+      },
+      {
+        "bucket": "link",
+        "ns": 45
+      },
+      {
+        "bucket": "push",
+        "ns": 60
+      },
+      {
+        "bucket": "link",
+        "ns": 45
+      },
+      {
+        "bucket": "gdir",
+        "ns": 67
+      },
+      {
+        "bucket": "mem_wr",
+        "ns": 30
+      },
+      {
+        "bucket": "comp",
+        "ns": 30
+      },
+      {
+        "bucket": "link",
+        "ns": 45
+      },
+      {
+        "bucket": "extcmp",
+        "ns": 30
+      }
+    ]
+  },
+  {
+    "topology": "ls_rs_m",
+    "label": "P3",
+    "op": "NC",
+    "hint": "nc",
+    "measured_ns": 587.5,
+    "min_ns": 587.5,
+    "max_ns": 602.5,
+    "full64_ns": 505.0,
+    "model_ns": 631.0,
+    "residual_ns": -43.5,
+    "tor_residency_ns": null,
+    "prq_lo8_proxy_ns": 319.6789232336957,
+    "mask": "lo63",
+    "write_bytes": 63,
+    "timer_frame": "task_cycles",
+    "status": "candidate; not a calibrated partition",
+    "steps": [
+      {
+        "bucket": "hmc_rd",
+        "ns": 120.0
+      },
+      {
+        "bucket": "hmc_miss",
+        "ns": 80.0
+      },
+      {
+        "bucket": "link",
+        "ns": 45.0
+      },
+      {
+        "bucket": "tor",
+        "ns": 22.0
+      },
+      {
+        "bucket": "upi",
+        "ns": 32.0
+      },
+      {
+        "bucket": "snp",
+        "ns": 38.0
+      },
+      {
+        "bucket": "upi",
+        "ns": 32.0
+      },
+      {
+        "bucket": "comp",
+        "ns": 30.0
+      },
+      {
+        "bucket": "gdir_upd",
+        "ns": 30.0
+      },
+      {
+        "bucket": "gdir",
+        "ns": 67
+      },
+      {
+        "bucket": "comp",
+        "ns": 30
+      },
+      {
+        "bucket": "mem_wr",
+        "ns": 30.0
+      },
+      {
+        "bucket": "link",
+        "ns": 45.0
+      },
+      {
+        "bucket": "extcmp",
+        "ns": 30.0
+      }
+    ]
+  },
+  {
+    "topology": "ls_rs_m",
+    "label": "P3",
+    "op": "NCP",
+    "hint": "nc_push",
+    "measured_ns": 785.0,
+    "min_ns": 780.0,
+    "max_ns": 785.0,
+    "full64_ns": 462.5,
+    "model_ns": 683,
+    "residual_ns": 102.0,
+    "tor_residency_ns": null,
+    "prq_lo8_proxy_ns": 473.8442595108696,
+    "mask": "lo63",
+    "write_bytes": 63,
+    "timer_frame": "task_cycles",
+    "status": "candidate; not a calibrated partition",
+    "steps": [
+      {
+        "bucket": "hmc_rd",
+        "ns": 120
+      },
+      {
+        "bucket": "hmc_miss",
+        "ns": 80
+      },
+      {
+        "bucket": "link",
+        "ns": 45
+      },
+      {
+        "bucket": "tor",
+        "ns": 22
+      },
+      {
+        "bucket": "upi",
+        "ns": 32
+      },
+      {
+        "bucket": "link",
+        "ns": 45
+      },
+      {
+        "bucket": "push",
+        "ns": 60
+      },
+      {
+        "bucket": "link",
+        "ns": 45
+      },
+      {
+        "bucket": "upi",
+        "ns": 32
+      },
+      {
+        "bucket": "gdir",
+        "ns": 67
+      },
+      {
+        "bucket": "mem_wr",
+        "ns": 30
+      },
+      {
+        "bucket": "comp",
+        "ns": 30
+      },
+      {
+        "bucket": "link",
+        "ns": 45
+      },
+      {
+        "bucket": "extcmp",
+        "ns": 30
+      }
+    ]
+  },
+  {
+    "topology": "rs_none_i",
+    "label": "P4",
+    "op": "NC",
+    "hint": "nc",
+    "measured_ns": 670.0,
+    "min_ns": 670.0,
+    "max_ns": 672.5,
+    "full64_ns": 580.0,
+    "model_ns": 701.0,
+    "residual_ns": -31.0,
+    "tor_residency_ns": null,
+    "prq_lo8_proxy_ns": 386.14308763586956,
+    "mask": "lo63",
+    "write_bytes": 63,
+    "timer_frame": "task_cycles",
+    "status": "candidate; not a calibrated partition",
+    "steps": [
+      {
+        "bucket": "hmc_rd",
+        "ns": 120.0
+      },
+      {
+        "bucket": "hmc_miss",
+        "ns": 80.0
+      },
+      {
+        "bucket": "link",
+        "ns": 45.0
+      },
+      {
+        "bucket": "tor",
+        "ns": 22.0
+      },
+      {
+        "bucket": "upi",
+        "ns": 32.0
+      },
+      {
+        "bucket": "tor",
+        "ns": 22.0
+      },
+      {
+        "bucket": "upi",
+        "ns": 32.0
+      },
+      {
+        "bucket": "comp",
+        "ns": 30.0
+      },
+      {
+        "bucket": "upi",
+        "ns": 32.0
+      },
+      {
+        "bucket": "tor",
+        "ns": 22.0
+      },
+      {
+        "bucket": "gdir",
+        "ns": 67
+      },
+      {
+        "bucket": "comp",
+        "ns": 30
+      },
+      {
+        "bucket": "mem_wr",
+        "ns": 30.0
+      },
+      {
+        "bucket": "upi",
+        "ns": 32.0
+      },
+      {
+        "bucket": "comp",
+        "ns": 30.0
+      },
+      {
+        "bucket": "link",
+        "ns": 45.0
+      },
+      {
+        "bucket": "extcmp",
+        "ns": 30.0
+      }
+    ]
+  },
+  {
+    "topology": "rs_none_i",
+    "label": "P4",
+    "op": "NCP",
+    "hint": "nc_push",
+    "measured_ns": 780.0,
+    "min_ns": 780.0,
+    "max_ns": 780.0,
+    "full64_ns": 535.0,
+    "model_ns": 683,
+    "residual_ns": 97.0,
+    "tor_residency_ns": null,
+    "prq_lo8_proxy_ns": 444.360988451087,
+    "mask": "lo63",
+    "write_bytes": 63,
+    "timer_frame": "task_cycles",
+    "status": "candidate; not a calibrated partition",
+    "steps": [
+      {
+        "bucket": "hmc_rd",
+        "ns": 120
+      },
+      {
+        "bucket": "hmc_miss",
+        "ns": 80
+      },
+      {
+        "bucket": "link",
+        "ns": 45
+      },
+      {
+        "bucket": "tor",
+        "ns": 22
+      },
+      {
+        "bucket": "upi",
+        "ns": 32
+      },
+      {
+        "bucket": "link",
+        "ns": 45
+      },
+      {
+        "bucket": "push",
+        "ns": 60
+      },
+      {
+        "bucket": "link",
+        "ns": 45
+      },
+      {
+        "bucket": "gdir",
+        "ns": 67
+      },
+      {
+        "bucket": "mem_wr",
+        "ns": 30
+      },
+      {
+        "bucket": "comp",
+        "ns": 30
+      },
+      {
+        "bucket": "upi",
+        "ns": 32
+      },
+      {
+        "bucket": "link",
+        "ns": 45
+      },
+      {
+        "bucket": "extcmp",
+        "ns": 30
+      }
+    ]
+  },
+  {
+    "topology": "hdm_none_i",
+    "label": "HB I",
+    "op": "NC",
+    "hint": "nc",
+    "measured_ns": 552.5,
+    "min_ns": 552.5,
+    "max_ns": 552.5,
+    "full64_ns": 472.5,
+    "model_ns": 622.0,
+    "residual_ns": -69.5,
+    "tor_residency_ns": null,
+    "prq_lo8_proxy_ns": 11.840353260869566,
+    "mask": "lo63",
+    "write_bytes": 63,
+    "timer_frame": "task_cycles",
+    "status": "candidate; not a calibrated partition",
+    "steps": [
+      {
+        "bucket": "dmc_lkup",
+        "ns": 120.0
+      },
+      {
+        "bucket": "dmc_miss",
+        "ns": 80.0
+      },
+      {
+        "bucket": "link",
+        "ns": 45.0
+      },
+      {
+        "bucket": "tor",
+        "ns": 22.0
+      },
+      {
+        "bucket": "comp",
+        "ns": 30.0
+      },
+      {
+        "bucket": "link",
+        "ns": 45.0
+      },
+      {
+        "bucket": "mc_path",
+        "ns": 60.0
+      },
+      {
+        "bucket": "hdm_rd",
+        "ns": 100
+      },
+      {
+        "bucket": "hdm_wr",
+        "ns": 120.0
+      }
+    ]
+  },
+  {
+    "topology": "hdm_none_i",
+    "label": "HB I",
+    "op": "NCP",
+    "hint": "nc_push",
+    "measured_ns": 1292.5,
+    "min_ns": 1290.0,
+    "max_ns": 1292.5,
+    "full64_ns": 657.5,
+    "model_ns": 922,
+    "residual_ns": 370.5,
+    "tor_residency_ns": null,
+    "prq_lo8_proxy_ns": 945.3419667119565,
+    "mask": "lo63",
+    "write_bytes": 63,
+    "timer_frame": "task_cycles",
+    "status": "candidate; not a calibrated partition",
+    "steps": [
+      {
+        "bucket": "dmc_lkup",
+        "ns": 120
+      },
+      {
+        "bucket": "dmc_miss",
+        "ns": 80
+      },
+      {
+        "bucket": "link",
+        "ns": 45
+      },
+      {
+        "bucket": "tor",
+        "ns": 22
+      },
+      {
+        "bucket": "comp",
+        "ns": 30
+      },
+      {
+        "bucket": "link",
+        "ns": 45
+      },
+      {
+        "bucket": "push",
+        "ns": 60
+      },
+      {
+        "bucket": "link",
+        "ns": 45
+      },
+      {
+        "bucket": "link",
+        "ns": 45
+      },
+      {
+        "bucket": "mc_path",
+        "ns": 60
+      },
+      {
+        "bucket": "hdm_rd",
+        "ns": 100
+      },
+      {
+        "bucket": "hdm_wr",
+        "ns": 120
+      },
+      {
+        "bucket": "link",
+        "ns": 45
+      },
+      {
+        "bucket": "comp",
+        "ns": 30
+      },
+      {
+        "bucket": "link",
+        "ns": 45
+      },
+      {
+        "bucket": "extcmp",
+        "ns": 30
+      }
+    ]
+  },
+  {
+    "topology": "hdm_rs_m",
+    "label": "HB M",
+    "op": "NC",
+    "hint": "nc",
+    "measured_ns": 955.0,
+    "min_ns": 952.5,
+    "max_ns": 967.5,
+    "full64_ns": 890.0,
+    "model_ns": 1024.0,
+    "residual_ns": -69.0,
+    "tor_residency_ns": null,
+    "prq_lo8_proxy_ns": 432.29050611413044,
+    "mask": "lo63",
+    "write_bytes": 63,
+    "timer_frame": "task_cycles",
+    "status": "candidate; not a calibrated partition",
+    "steps": [
+      {
+        "bucket": "dmc_lkup",
+        "ns": 120.0
+      },
+      {
+        "bucket": "dmc_miss",
+        "ns": 80.0
+      },
+      {
+        "bucket": "link",
+        "ns": 45.0
+      },
+      {
+        "bucket": "tor",
+        "ns": 22.0
+      },
+      {
+        "bucket": "upi",
+        "ns": 32.0
+      },
+      {
+        "bucket": "snp",
+        "ns": 38.0
+      },
+      {
+        "bucket": "upi",
+        "ns": 32.0
+      },
+      {
+        "bucket": "comp",
+        "ns": 30
+      },
+      {
+        "bucket": "link",
+        "ns": 45.0
+      },
+      {
+        "bucket": "mc_path",
+        "ns": 60.0
+      },
+      {
+        "bucket": "hdm_wr",
+        "ns": 120.0
+      },
+      {
+        "bucket": "link",
+        "ns": 45.0
+      },
+      {
+        "bucket": "comp",
+        "ns": 30.0
+      },
+      {
+        "bucket": "link",
+        "ns": 45.0
+      },
+      {
+        "bucket": "mc_path",
+        "ns": 60.0
+      },
+      {
+        "bucket": "hdm_rd",
+        "ns": 100
+      },
+      {
+        "bucket": "hdm_wr",
+        "ns": 120.0
+      }
+    ]
+  },
+  {
+    "topology": "hdm_rs_m",
+    "label": "HB M",
+    "op": "NCP",
+    "hint": "nc_push",
+    "measured_ns": 1610.0,
+    "min_ns": 1610.0,
+    "max_ns": 1612.5,
+    "full64_ns": 978.75,
+    "model_ns": 1324,
+    "residual_ns": 286.0,
+    "tor_residency_ns": null,
+    "prq_lo8_proxy_ns": 1255.0616508152175,
+    "mask": "lo63",
+    "write_bytes": 63,
+    "timer_frame": "task_cycles",
+    "status": "candidate; not a calibrated partition",
+    "steps": [
+      {
+        "bucket": "dmc_lkup",
+        "ns": 120
+      },
+      {
+        "bucket": "dmc_miss",
+        "ns": 80
+      },
+      {
+        "bucket": "link",
+        "ns": 45
+      },
+      {
+        "bucket": "tor",
+        "ns": 22
+      },
+      {
+        "bucket": "upi",
+        "ns": 32
+      },
+      {
+        "bucket": "snp",
+        "ns": 38
+      },
+      {
+        "bucket": "upi",
+        "ns": 32
+      },
+      {
+        "bucket": "comp",
+        "ns": 30
+      },
+      {
+        "bucket": "link",
+        "ns": 45
+      },
+      {
+        "bucket": "mc_path",
+        "ns": 60
+      },
+      {
+        "bucket": "hdm_wr",
+        "ns": 120
+      },
+      {
+        "bucket": "link",
+        "ns": 45
+      },
+      {
+        "bucket": "comp",
+        "ns": 30
+      },
+      {
+        "bucket": "link",
+        "ns": 45
+      },
+      {
+        "bucket": "push",
+        "ns": 60
+      },
+      {
+        "bucket": "link",
+        "ns": 45
+      },
+      {
+        "bucket": "link",
+        "ns": 45
+      },
+      {
+        "bucket": "mc_path",
+        "ns": 60
+      },
+      {
+        "bucket": "hdm_rd",
+        "ns": 100
+      },
+      {
+        "bucket": "hdm_wr",
+        "ns": 120
+      },
+      {
+        "bucket": "link",
+        "ns": 45
+      },
+      {
+        "bucket": "comp",
+        "ns": 30
+      },
+      {
+        "bucket": "link",
+        "ns": 45
+      },
+      {
+        "bucket": "extcmp",
+        "ns": 30
+      }
+    ]
+  }
+]

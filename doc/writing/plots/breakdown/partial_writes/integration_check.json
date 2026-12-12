@@ -1,0 +1,126 @@
+{
+  "status": "PASS",
+  "mask": "lo63",
+  "new_logical_bars": 12,
+  "panels": [
+    {
+      "file": "path13/breakdown_resid_p1.pdf",
+      "new_rows": [
+        "NC",
+        "NCP"
+      ],
+      "full_controls": [
+        "NCF",
+        "NCPF"
+      ]
+    },
+    {
+      "file": "path13/breakdown_resid_p1_research.pdf",
+      "new_rows": [
+        "NC",
+        "NCP"
+      ],
+      "full_controls": [
+        "NCF",
+        "NCPF"
+      ]
+    },
+    {
+      "file": "path24/breakdown_resid_p2.pdf",
+      "new_rows": [
+        "NC",
+        "NCP"
+      ],
+      "full_controls": [
+        "NCF",
+        "NCPF"
+      ]
+    },
+    {
+      "file": "path24/breakdown_resid_p2_research.pdf",
+      "new_rows": [
+        "NC",
+        "NCP"
+      ],
+      "full_controls": [
+        "NCF",
+        "NCPF"
+      ]
+    },
+    {
+      "file": "path13/breakdown_resid_p3.pdf",
+      "new_rows": [
+        "NC",
+        "NCP"
+      ],
+      "full_controls": [
+        "NCF",
+        "NCPF"
+      ]
+    },
+    {
+      "file": "path13/breakdown_resid_p3_research.pdf",
+      "new_rows": [
+        "NC",
+        "NCP"
+      ],
+      "full_controls": [
+        "NCF",
+        "NCPF"
+      ]
+    },
+    {
+      "file": "path24/breakdown_resid_p4.pdf",
+      "new_rows": [
+        "NC",
+        "NCP"
+      ],
+      "full_controls": [
+        "NCF",
+        "NCPF"
+      ]
+    },
+    {
+      "file": "path24/breakdown_resid_p4_research.pdf",
+      "new_rows": [
+        "NC",
+        "NCP"
+      ],
+      "full_controls": [
+        "NCF",
+        "NCPF"
+      ]
+    },
+    {
+      "file": "hdm_host_bias/hdm_host_bias_breakdown.pdf",
+      "new_rows": [
+        "I NC",
+        "I NCP",
+        "RS M NCP",
+        "RS M NC"
+      ],
+      "no_copied_lo63_TOR": true
+    },
+    {
+      "file": "hdm_host_bias/hdm_host_bias_breakdown_research.pdf",
+      "new_rows": [
+        "I NC",
+        "I NCP",
+        "RS M NCP",
+        "RS M NC"
+      ],
+      "no_copied_lo63_TOR": true
+    }
+  ],
+  "preview": {
+    "NC_rows": 6,
+    "NCP_rows": 6,
+    "panels": 5
+  },
+  "research_plot": {
+    "NC_rows": 6,
+    "NCP_rows": 6,
+    "panels": 5
+  },
+  "path_csv_sources": "PASS: eight partial-write cases retain September 11 source IDs; TOR fields empty"
+}

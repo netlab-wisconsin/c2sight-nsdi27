@@ -1,0 +1,22 @@
+{
+  "generated_utc": "2026-09-03T02:29:56.949877+00:00",
+  "script": "doc/writing/plots/path1/saturation/extract_write_series.py",
+  "source_run": [
+    "log/wr_saturation/v1_20260902",
+    "log/wr_saturation/v2_owned_20260903_0226"
+  ],
+  "source_file": [
+    "log/wr_saturation/v1_20260902/analysis/summary.csv",
+    "log/wr_saturation/v2_owned_20260903_0226/analysis/summary.csv"
+  ],
+  "source_sha256": [
+    "a23cf2cff881e11b1658b0782dc0e1b1e3bf5844fe4542654bfb8f1959c7f778",
+    "d584d2cd8eae0d9b7ab8e5d2e03f78dadda603febdb5f08c0868e4ae930067bc"
+  ],
+  "source_split": "v1_20260902 has the host curve and the ItoMWr / WOWrInvF device marks; v2_owned_20260903_0226 has the RdOwnNoData ones (ds rev 2 \u00a710).  No rev 1 cell was re-run.",
+  "ds": "doc/specs/2026-09-02-wr-saturation-ds.zh.md",
+  "results": "doc/opened_issues/wr_saturation/README.md",
+  "units": "gbs_* are GB/s of bytes STORED (GiB/s x 1.073741824); an ordinary RFO store moves about twice that across the bus. The device gbs_median is mops x 64 B (the timed pass); gbs_stored_wall is metered over the wall clock and is duty-diluted on the shard rows (duty 0.62).",
+  "prefetch": "off for the whole campaign; msr_1a4_before_run 0x20",
+  "git_sha": "169a844a"
+}

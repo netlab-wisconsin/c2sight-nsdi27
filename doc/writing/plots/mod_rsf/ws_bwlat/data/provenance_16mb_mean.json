@@ -1,0 +1,9 @@
+{
+  "run": "log/rsf_ws_bwlat/sweepBR_read_20260830_060517_br16mean",
+  "extracted_utc": "2026-08-30T16:06:37Z",
+  "own_ceiling_mops": 1023.39,
+  "ceiling_source": "MEAN of the 20 cells in ceiling_instability_16mb.csv, supplied via --br-ceilings; NOT measured in this run",
+  "p95_statistic": "LOW-MODE median: cells with sample_p95_ns < 100 ns; n_p95_highmode counts the ~600 ns reps",
+  "rows_total": 267,
+  "relative_admitted": 40
+}

@@ -1,0 +1,43 @@
+{
+ "generated_utc": "2026-09-02T21:32:18.090238+00:00",
+ "git_sha": "b5d7b932",
+ "note": "the `same` arm carries the latency effect and NOT quotable counters; README v2.3's InterCD no-entry parked 89.6 is the same-arm value, the diff-arm one is 95.9",
+ "quotable_counter_arms": [
+  "InterC/diff"
+ ],
+ "reduction": "python/experiments/hitme_bwlat/reduce_v2.py",
+ "results_owner": "doc/opened_issues/hitme_bwlat/README.md (v2)",
+ "rrq_per_op_span": {
+  "InterC/diff": [
+   1.037,
+   1.387
+  ],
+  "InterC/same": [
+   -0.469,
+   6.322
+  ],
+  "InterCD/diff": [
+   0.311,
+   0.996
+  ],
+  "InterCD/same": [
+   -5.184,
+   15.475
+  ]
+ },
+ "run": "log/hitme_bwlat/v2_20260902",
+ "sources": {
+  "hit_vs_noentry.csv": {
+   "path": "log/hitme_bwlat/v2_20260902/analysis/hit_vs_noentry.csv",
+   "sha256": "4292c5cf2c5f4461fc1e6666bfc738b03b86740ea0e62a0c0b9b506073c239cb"
+  },
+  "pass_q_tor.csv": {
+   "path": "log/hitme_bwlat/v2_20260902/analysis/pass_q_tor.csv",
+   "sha256": "a9546f8cdbf913fae8cd27a43927766ab28330c2d6b8ea2899ce015f897048aa"
+  },
+  "pass_s_osb.csv": {
+   "path": "log/hitme_bwlat/v2_20260902/analysis/pass_s_osb.csv",
+   "sha256": "2d575bbf41417faebecc712686207b7eec61c55388b07c4e4317a7ae149584bf"
+  }
+ }
+}

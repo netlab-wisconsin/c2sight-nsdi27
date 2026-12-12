@@ -1,0 +1,9 @@
+{
+  "campaign": "formal_20260901_201502_rev2b",
+  "manifest_git_sha": "5060b468",
+  "selection": "pass_id == ladder.base, columns listed in project_imc.py",
+  "source_sha256": {
+    "result.csv": "33f4fea9b7d33356f7c226b923832de36ce84559b69b9161428fc7275cb81ea4",
+    "manifest.json": "1f62536a166962c9043e215c5d5d512cd632d554c9dfdc2fde91ddb18054354e"
+  }
+}

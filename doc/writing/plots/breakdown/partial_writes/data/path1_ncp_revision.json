@@ -1,0 +1,401 @@
+{
+  "date": "2026-09-12",
+  "kind": "event reconstruction; serial scheduling hypothesis",
+  "path": 1,
+  "opcode": "WrInv",
+  "measured_ns": 740.0,
+  "model_ns": 717,
+  "residual_ns": 23.0,
+  "steps": [
+    [
+      "hmc_miss",
+      200
+    ],
+    [
+      "link",
+      45
+    ],
+    [
+      "tor",
+      22
+    ],
+    [
+      "snp",
+      38
+    ],
+    [
+      "comp",
+      30
+    ],
+    [
+      "dirty_wb",
+      30
+    ],
+    [
+      "link",
+      45
+    ],
+    [
+      "partial_prep",
+      60
+    ],
+    [
+      "link",
+      45
+    ],
+    [
+      "rmw_rd",
+      67
+    ],
+    [
+      "partial_wr",
+      30
+    ],
+    [
+      "comp",
+      30
+    ],
+    [
+      "link",
+      45
+    ],
+    [
+      "go_retire",
+      30
+    ]
+  ],
+  "stages": [
+    {
+      "seq": 1,
+      "bucket": "hmc_miss",
+      "ns": 200,
+      "start_ns": 0,
+      "end_ns": 200,
+      "event": "HMC lookup and miss",
+      "evidence": "common device head"
+    },
+    {
+      "seq": 2,
+      "bucket": "link",
+      "ns": 45,
+      "start_ns": 200,
+      "end_ns": 245,
+      "event": "D2H WrInv request",
+      "evidence": "CXL.cache WrInv"
+    },
+    {
+      "seq": 3,
+      "bucket": "tor",
+      "ns": 22,
+      "start_ns": 245,
+      "end_ns": 267,
+      "event": "CHA PRQ allocation and pipeline",
+      "evidence": "one PRQ insert/op; LDir strip overlaps"
+    },
+    {
+      "seq": 4,
+      "bucket": "snp",
+      "ns": 38,
+      "start_ns": 267,
+      "end_ns": 305,
+      "event": "Local SnpInv and dirty-holder response",
+      "evidence": "SF_E=1 and constructed M holder; no OSB"
+    },
+    {
+      "seq": 5,
+      "bucket": "comp",
+      "ns": 30,
+      "start_ns": 305,
+      "end_ns": 335,
+      "event": "Route dirty data to the home write path",
+      "evidence": "hypothesized routing budget"
+    },
+    {
+      "seq": 6,
+      "bucket": "dirty_wb",
+      "ns": 30,
+      "start_ns": 335,
+      "end_ns": 365,
+      "event": "Write back old dirty line toward memory",
+      "evidence": "one of two HA writes; serial placement assumed"
+    },
+    {
+      "seq": 7,
+      "bucket": "link",
+      "ns": 45,
+      "start_ns": 365,
+      "end_ns": 410,
+      "event": "H2D WritePull",
+      "evidence": "after old-data handling in this candidate; order not measured"
+    },
+    {
+      "seq": 8,
+      "bucket": "partial_prep",
+      "ns": 60,
+      "start_ns": 410,
+      "end_ns": 470,
+      "event": "Device prepares and dispatches byte-enabled data",
+      "evidence": "hypothesized serial budget; not calibrated by full-line push tail"
+    },
+    {
+      "seq": 9,
+      "bucket": "link",
+      "ns": 45,
+      "start_ns": 470,
+      "end_ns": 515,
+      "event": "D2H byte-enabled data",
+      "evidence": "64B transfer with 63 valid bytes"
+    },
+    {
+      "seq": 10,
+      "bucket": "rmw_rd",
+      "ns": 67,
+      "start_ns": 515,
+      "end_ns": 582,
+      "event": "Memory-side RMW read to preserve the masked byte",
+      "evidence": "iMC read distribution; no extra CHA/GDir read; duration uncalibrated"
+    },
+    {
+      "seq": 11,
+      "bucket": "partial_wr",
+      "ns": 30,
+      "start_ns": 582,
+      "end_ns": 612,
+      "event": "Write merged result toward memory",
+      "evidence": "second HA write; about two iMC CAS writes in total"
+    },
+    {
+      "seq": 12,
+      "bucket": "comp",
+      "ns": 30,
+      "start_ns": 612,
+      "end_ns": 642,
+      "event": "Form and route final GO after memory completion",
+      "evidence": "WrInv completion semantics; routing duration assumed"
+    },
+    {
+      "seq": 13,
+      "bucket": "link",
+      "ns": 45,
+      "start_ns": 642,
+      "end_ns": 687,
+      "event": "H2D GO",
+      "evidence": "separate from WritePull for WrInv"
+    },
+    {
+      "seq": 14,
+      "bucket": "go_retire",
+      "ns": 30,
+      "start_ns": 687,
+      "end_ns": 717,
+      "event": "Device retires GO and completes the write",
+      "evidence": "generic completion budget; not ExtCmp"
+    }
+  ],
+  "prq_mean_ns": 390.9580314009662,
+  "prq_rep_means_ns": [
+    395.0009057971015,
+    387.99275362318843,
+    389.88043478260875
+  ],
+  "prq_scope": "Sep 11 H63; lo63; fenced; independent of plain task latency",
+  "prq_model_ns": 386.0,
+  "prq_model_anchor": "midpoint of first TORPipe to final GO dispatch; schematic convention, not measured boundaries",
+  "prq_model_start_ns": 256.0,
+  "prq_model_end_ns": 642,
+  "alternatives": [
+    {
+      "name": "serial candidate",
+      "model_ns": 717,
+      "residual_ns": 23.0,
+      "prq_model_ns": 386.0,
+      "prq_observed_minus_model_ns": 4.958031400966206
+    },
+    {
+      "name": "dirty route/write overlaps WritePull-data",
+      "model_ns": 657,
+      "residual_ns": 83.0,
+      "prq_model_ns": 326.0,
+      "prq_observed_minus_model_ns": 64.9580314009662
+    },
+    {
+      "name": "snoop plus dirty route/write overlaps WritePull-data",
+      "model_ns": 619,
+      "residual_ns": 121.0,
+      "prq_model_ns": 288.0,
+      "prq_observed_minus_model_ns": 102.9580314009662
+    },
+    {
+      "name": "device 60 ns is a post-send parallel tail",
+      "model_ns": 657,
+      "residual_ns": 83.0,
+      "prq_model_ns": 326.0,
+      "prq_observed_minus_model_ns": 64.9580314009662
+    },
+    {
+      "name": "no separate dirty-data routing budget",
+      "model_ns": 687,
+      "residual_ns": 53.0,
+      "prq_model_ns": 356.0,
+      "prq_observed_minus_model_ns": 34.958031400966206
+    }
+  ],
+  "cha_count_checks": [
+    {
+      "counter": "tor_ins_prq",
+      "expected_per_op": 1,
+      "pass_all_reps": true,
+      "means": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "counter": "sf_e",
+      "expected_per_op": 1,
+      "pass_all_reps": true,
+      "means": [
+        0.9895833333333334,
+        1.0041666666666667,
+        1.0333333333333334
+      ]
+    },
+    {
+      "counter": "llc_wr_local",
+      "expected_per_op": 0,
+      "pass_all_reps": true,
+      "means": [
+        -0.11875,
+        0.025,
+        -0.004166666666666667
+      ]
+    },
+    {
+      "counter": "req_wr_local",
+      "expected_per_op": 2,
+      "pass_all_reps": true,
+      "means": [
+        1.9958333333333333,
+        2.0,
+        1.9979166666666666
+      ]
+    },
+    {
+      "counter": "req_rd_local",
+      "expected_per_op": 0,
+      "pass_all_reps": true,
+      "means": [
+        -0.0020833333333333333,
+        0.004166666666666667,
+        -0.008333333333333333
+      ]
+    },
+    {
+      "counter": "osb_bcst",
+      "expected_per_op": 0,
+      "pass_all_reps": true,
+      "means": [
+        -0.03125,
+        0.008333333333333333,
+        0.025
+      ]
+    },
+    {
+      "counter": "dir_lookup_snp",
+      "expected_per_op": 0,
+      "pass_all_reps": true,
+      "means": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "counter": "dir_lookup_nosnp",
+      "expected_per_op": 0,
+      "pass_all_reps": true,
+      "means": [
+        -0.08333333333333333,
+        -0.0020833333333333333,
+        -0.004166666666666667
+      ]
+    },
+    {
+      "counter": "prq0_rej",
+      "expected_per_op": 0,
+      "pass_all_reps": true,
+      "means": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "counter": "prq1_rej",
+      "expected_per_op": 0,
+      "pass_all_reps": true,
+      "means": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "memory_window_medians": {
+    "imc_cas_rd": [
+      0.9375,
+      1.0,
+      1.125
+    ],
+    "imc_cas_wr": [
+      2.0,
+      2.0,
+      2.0
+    ],
+    "m2m_rd": [
+      0.0,
+      0.0,
+      0.0625
+    ]
+  },
+  "mask_checks": [
+    {
+      "mask": "lo8",
+      "measured_ns": 737.5,
+      "model_ns": 717,
+      "residual_ns": 20.5
+    },
+    {
+      "mask": "lo32",
+      "measured_ns": 740.0,
+      "model_ns": 717,
+      "residual_ns": 23.0
+    },
+    {
+      "mask": "lo63",
+      "measured_ns": 740.0,
+      "model_ns": 717,
+      "residual_ns": 23.0
+    }
+  ],
+  "limitations": [
+    "The 23 ns residual stays unexplained; it is not a priced event.",
+    "PMON constrains event counts, not payload identities or event ordering.",
+    "Serial old-data handling before WritePull and 60 ns data preparation are hypotheses.",
+    "The full-line 60 ns post-send tail does not establish a partial preparation delay.",
+    "67 ns reuses a memory-service scale; iMC RMW duration is not independently calibrated.",
+    "iMC/M2M medians have heavy-tailed distributions; no integer mean/CI claim.",
+    "PRQ agreement is conditional on the anchor and retirement assumptions; other schedules with waits remain possible.",
+    "This is a retrospective P1 reconstruction, not a validated universal four-path model."
+  ],
+  "validation_report": "log/partial_write_paths/20260912_path1_ncp_audit/event_reconstruction.zh.md",
+  "source_hashes": {
+    "doc/writing/plots/breakdown/partial_writes/data/observations.csv": "7dd4b76a98b0a7de583fd451b8e31b36e2e0cd7e11353194de37debf6edfab95",
+    "log/partial_write_paths/20260912_path1_ncp_audit/h63_timing.csv": "0afc19cd681efcc5118368494e3e0f8151d8efc7c1ccbb573df3f0a74b96fdef",
+    "log/partial_write_paths/20260912_path1_ncp_audit/h63_counters.csv": "dfc63d1198e92da72565704dac422dec37a031533f2e67ce5bc19e5d8dffd198",
+    "log/partial_write_paths/20260912_path1_ncp_audit/validation.json": "ee3e2bf98aa5ba7e8c00b234185885cd9883342ecb26e20a45514fd857a67788",
+    "doc/writing/plots/breakdown/hypothesis_segments.csv": "d9d56116c4fd768ae03e06518216701bec72d9e383de9717996e856c31380100",
+    "doc/writing/plots/breakdown/partial_writes/reconstruct_path1_ncp.py": "bf8d5a7ceed62b0eaf0b262553e2e6f1b1dbc1cd92215959832450544e220eb0"
+  }
+}

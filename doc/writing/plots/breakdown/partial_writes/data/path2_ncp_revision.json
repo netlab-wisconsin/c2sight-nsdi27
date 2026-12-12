@@ -1,0 +1,38 @@
+{
+  "date": "2026-09-13",
+  "kind": "event-chain hypothesis; stage budgets and order not independently measured",
+  "corner": "ls_none_i.nc_push.lo63",
+  "opcode": "WrInv",
+  "scope": "Path 2 research and paper cuts; paper omits the common 200 ns head",
+  "source": "bars.json: P2 / NCP / lo63 / plain",
+  "source_run": "partial_write_paths/20260911_013521_remeasure",
+  "change": "Insert UPICross32, TORPipe22, UPICross32, Routing30 after the initial CXLCross45 and TORPipe22.",
+  "baseline_model_ns": 619,
+  "baseline_residual_ns": 123.5,
+  "added_ns": 116,
+  "model_ns": 735,
+  "measured_ns": 742.5,
+  "residual_ns": 7.5,
+  "steps": [
+    ["hmc_miss", 200],
+    ["link", 45],
+    ["tor", 22],
+    ["upi", 32],
+    ["tor", 22],
+    ["upi", 32],
+    ["comp", 30],
+    ["link", 45],
+    ["push", 60],
+    ["link", 45],
+    ["gdir", 67],
+    ["mem_wr", 30],
+    ["comp", 30],
+    ["link", 45],
+    ["extcmp", 30]
+  ],
+  "limitations": [
+    "The added 116 ns reduces the arithmetic remainder from 123.5 ns to 7.5 ns; agreement with the total does not validate these stages.",
+    "The original observation and the remaining stage budgets are unchanged.",
+    "No matching lo63 TOR measurement is added."
+  ]
+}

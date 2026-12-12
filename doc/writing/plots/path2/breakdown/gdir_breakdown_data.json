@@ -1,0 +1,231 @@
+[
+  {
+    "label": "InterD ItoMWr",
+    "opcode": "ItoMWr",
+    "corner": "S1.CXL_W-nc_push",
+    "measured_ns": 455.0,
+    "omitted_ns": 203.0,
+    "model_ns": 288.0,
+    "residual_ns": -36.0,
+    "segments": [
+      [
+        "link",
+        45.0
+      ],
+      [
+        "tor",
+        22.0
+      ],
+      [
+        "upi",
+        32.0
+      ],
+      [
+        "tor",
+        22.0
+      ],
+      [
+        "upi",
+        32.0
+      ],
+      [
+        "comp",
+        30.0
+      ],
+      [
+        "link",
+        45.0
+      ],
+      [
+        "push",
+        60.0
+      ]
+    ],
+    "source_run": null
+  },
+  {
+    "label": "InterD WOWrInvF",
+    "opcode": "WOWrInvF",
+    "corner": "S1.CXL_W-nc",
+    "measured_ns": 485.0,
+    "omitted_ns": 203.0,
+    "model_ns": 288.0,
+    "residual_ns": -6.0,
+    "segments": [
+      [
+        "link",
+        45.0
+      ],
+      [
+        "tor",
+        22.0
+      ],
+      [
+        "upi",
+        32.0
+      ],
+      [
+        "tor",
+        22.0
+      ],
+      [
+        "upi",
+        32.0
+      ],
+      [
+        "comp",
+        30.0
+      ],
+      [
+        "mem_wr",
+        30.0
+      ],
+      [
+        "link",
+        45.0
+      ],
+      [
+        "extcmp",
+        30.0
+      ]
+    ],
+    "source_run": null
+  },
+  {
+    "label": "InterD WrInv",
+    "opcode": "WrInv",
+    "corner": "ls_none_i.nc_push.lo63",
+    "measured_ns": 742.5,
+    "omitted_ns": 200,
+    "model_ns": 535,
+    "residual_ns": 7.5,
+    "segments": [
+      [
+        "link",
+        45
+      ],
+      [
+        "tor",
+        22
+      ],
+      [
+        "upi",
+        32
+      ],
+      [
+        "tor",
+        22
+      ],
+      [
+        "upi",
+        32
+      ],
+      [
+        "comp",
+        30
+      ],
+      [
+        "link",
+        45
+      ],
+      [
+        "push",
+        60
+      ],
+      [
+        "link",
+        45
+      ],
+      [
+        "gdir",
+        67
+      ],
+      [
+        "mem_wr",
+        30
+      ],
+      [
+        "comp",
+        30
+      ],
+      [
+        "link",
+        45
+      ],
+      [
+        "extcmp",
+        30
+      ]
+    ],
+    "source_run": "partial_write_paths/20260911_013521_remeasure (lo63, plain, task_cycles)",
+    "tor_prq_ns": 410.84148550724643,
+    "tor_scope": "Independent H63 lo63/fenced residency; latency bars retain their lo63/plain task measurements.",
+    "tor_anchor": "Midpoint of first TORPipe; schematic start, not a measured absolute boundary.",
+    "tor_source_run": "log/llc_breakdown_counters/20260911_h63/H63",
+    "tor_source": "doc/writing/plots/path2/breakdown/data/partial_tor_residency.json",
+    "model_full_ns": 735,
+    "model_source": "doc/writing/plots/breakdown/partial_writes/data/path2_ncp_revision.json",
+    "model_status": "event-chain hypothesis; stage budgets and order not independently measured"
+  },
+  {
+    "label": "InterD WOWrInv",
+    "opcode": "WOWrInv",
+    "corner": "ls_none_i.nc.lo63",
+    "measured_ns": 545.0,
+    "omitted_ns": 200,
+    "model_ns": 385.0,
+    "residual_ns": -40.0,
+    "segments": [
+      [
+        "link",
+        45.0
+      ],
+      [
+        "tor",
+        22.0
+      ],
+      [
+        "upi",
+        32.0
+      ],
+      [
+        "tor",
+        22.0
+      ],
+      [
+        "upi",
+        32.0
+      ],
+      [
+        "comp",
+        30.0
+      ],
+      [
+        "gdir",
+        67
+      ],
+      [
+        "comp",
+        30
+      ],
+      [
+        "mem_wr",
+        30.0
+      ],
+      [
+        "link",
+        45.0
+      ],
+      [
+        "extcmp",
+        30.0
+      ]
+    ],
+    "source_run": "partial_write_paths/20260911_013521_remeasure (lo63, plain, task_cycles)",
+    "tor_prq_ns": 247.89462560386474,
+    "tor_scope": "Independent H63 lo63/fenced residency; latency bars retain their lo63/plain task measurements.",
+    "tor_anchor": "Midpoint of first TORPipe; schematic start, not a measured absolute boundary.",
+    "tor_source_run": "log/llc_breakdown_counters/20260911_h63/H63",
+    "tor_source": "doc/writing/plots/path2/breakdown/data/partial_tor_residency.json"
+  }
+]

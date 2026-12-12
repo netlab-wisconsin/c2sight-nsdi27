@@ -1,0 +1,36 @@
+{
+  "date": "2026-09-12",
+  "status": "candidate event chain, requested by author; not a measured stage decomposition",
+  "path": "P1_M",
+  "steps": [
+    {"bucket": "tor", "ns": 22, "role": "requester CHA admission / TOR pipeline"},
+    {"bucket": "snp", "ns": 38, "role": "local M-holder snoop and invalidation / dirty response"},
+    {"bucket": "dirty_wb", "ns": 30, "role": "old holder data writeback handoff"},
+    {"bucket": "mem_wr", "ns": 30, "role": "new full-line NT data write handoff"},
+    {"bucket": "comp", "ns": 30, "role": "completion formation / routing to requester"}
+  ],
+  "model_ns": 150,
+  "observation": "latency.json paths.P1_M.NTWF.display_ns (234 ns); full64 only",
+  "budget_sources": [
+    "../path13/plot_path1_breakdown.py: existing TORPipe 22, Snp 38, MemWr 30 and Routing 30 budgets",
+    "../hypothesis_segments.csv: Path1 InterD WOWrInvF old/new MemWr 30 pair",
+    "doc/opened_issues/wowrinvf_breakdown.md section 11: device full-line write with local dirty holder"
+  ],
+  "assumptions": [
+    "Local exclusive M-holder resolution is sufficient; no exposed remote OSB exchange is drawn.",
+    "The old dirty writeback and new NT write are ordered and each exposes the existing 30 ns handoff budget.",
+    "Completion routing exposes the existing 30 ns budget after both handoffs.",
+    "These are CHA-side model budgets, not two measurements of DRAM-media write latency."
+  ],
+  "not_in_chain": [
+    "No CXL crossing, WritePull, device preparation or device retirement for a CPU issuer.",
+    "No RFO/data fetch, memory RMW or GDir read is assumed for a complete 64 B overwrite."
+  ],
+  "open_checks": [
+    "Measure local snoop response and peer IPQ / OSB to test the local-only coherence hypothesis.",
+    "Separate demand from setup/drain and count iMC / HA writes to test the two-write analogy.",
+    "Determine whether either write handoff or completion overlaps other work.",
+    "The remaining measured-minus-model residual is unexplained; do not fit it with a new stage."
+  ],
+  "tor_residency_ns": null
+}

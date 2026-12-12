@@ -1,0 +1,5 @@
+victim_id,victim_pa,K,touched_MiB,reps,evict_pct,runs,exp_runs,z,med_ns,p25_ns,p75_ns,verdict
+23,0x40eea175c0,65536,4.000,100,34.0,47,45.88,0.251,124,124,664,independent
+23,0x40eea175c0,131072,8.000,100,45.0,51,50.50,0.102,128,124,693,independent
+23,0x40eea175c0,262144,16.000,100,69.0,48,43.78,0.993,754,255,1063,independent
+23,0x40eea175c0,524288,32.000,100,95.0,11,10.50,0.554,1059,1054,1069,independent

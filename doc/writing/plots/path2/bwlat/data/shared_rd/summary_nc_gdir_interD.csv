@@ -1,0 +1,6 @@
+row,curve,hint,rung,press_k,achieved_bw_gb_s_median,achieved_bw_gb_s_p25,achieved_bw_gb_s_p75,press_cover_median,lat_p50_ns_median,lat_p50_ns_p25,lat_p50_ns_p75,lat_samp_p25_ns,lat_samp_p50_ns,lat_samp_p75_ns,lat_samp_n,lat_p95_ns_median,press_lead_min_b_median,win_kept_median,reps,invalid,run_ids,lat_mean_ns_median
+gdir_interD,shared_rd,nc,off,0,0.0000,0.0000,0.0000,0.0000,404.0,403.9,404.3,401.8,404.0,417.9,4500,419.2,0,1500,3,0,dev_gdir_gdir_interD_nc_shared_main_20260821_1738,409.7
+gdir_interD,shared_rd,nc,1,1,0.1563,0.1563,0.1563,1.0000,404.0,404.0,404.0,401.8,404.0,417.9,4500,419.2,262080,1500,3,0,dev_gdir_gdir_interD_nc_shared_main_20260821_1738,409.6
+gdir_interD,shared_rd,nc,2,2,0.0782,0.0782,0.0782,0.5000,402.4,402.3,402.4,401.5,402.4,417.2,4500,418.6,237952,1500,3,0,dev_gdir_gdir_interD_nc_shared_main_20260821_1738,405.6
+gdir_interD,shared_rd,nc,4,4,0.0391,0.0391,0.0391,0.2500,402.5,402.5,402.5,401.5,402.5,417.6,4500,418.9,247552,1500,3,0,dev_gdir_gdir_interD_nc_shared_main_20260821_1738,407.2
+gdir_interD,shared_rd,nc,8,8,0.0184,0.0184,0.0184,0.1250,403.8,403.6,403.9,401.9,403.9,417.9,3642,419.5,261120,1214,3,0,dev_gdir_gdir_interD_nc_shared_main_20260821_1738,409.6

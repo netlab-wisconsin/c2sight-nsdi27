@@ -1,0 +1,17 @@
+{
+  "generated_utc": "2026-09-04T18:31:47.328931+00:00",
+  "script": "doc/writing/plots/path1/queue_bar/extract_queue_bar_knees.py",
+  "variant": "five Path 2 host bars at the knees and ceilings; the bar is the AVERAGE request from the counter windows, the probe MEAN is a marker (since 2026-09-04; p50 kept in probe_p50_ns); not the figure of record",
+  "uncore_ghz": 2.3,
+  "imc_dclk_ghz_assumed": 2.4,
+  "imc_mux_estimate": {
+    "audit": "doc/opened_issues/host_bw_lat/imc_mux_audit.md",
+    "drawn_here": "nothing affected: every number drawn is a same-handle residency ratio or a p50.  nopf_refine1 (the 42.9 GB/s row) is inside the bug's range; only its p50 and residency ratios are used, and only in the note"
+  },
+  "sources": {
+    "log/host_bw_lat/decomp_s1mem_20260903_knees_analysis/decomp_summary.csv": "dd10db6e2f948c07b1d24056abd745b6ca94ed5d89e623df88ba70343eebb471",
+    "log/host_bw_lat/decomp_s1mem_20260902_e2b_analysis/decomp_summary.csv": "71ebb8d419a17954f6cc22a533c6f0f57671c6ba2936e801a7b3fc1fe3657207",
+    "log/host_bw_lat/wbladder_s1mem_20260903_analysis/wr_decomp_summary.csv": "71545387c7fb2af9fbad099b36af055f76bffa4b8c0f7f044a49a27473f85ea5"
+  },
+  "git_sha": "60252ad9"
+}

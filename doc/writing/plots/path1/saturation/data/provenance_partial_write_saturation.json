@@ -1,0 +1,224 @@
+{
+  "generated_by": "doc/writing/plots/extract_partial_write_saturation.py",
+  "command": "python3 doc/writing/plots/extract_partial_write_saturation.py --run log/partial_write_paths/20260911_013521_remeasure",
+  "git_sha": "bea617c3b11422fedb7475880db9fedc116adb4f",
+  "source_run": "log/partial_write_paths/20260911_013521_remeasure",
+  "source_run_abs": "log/partial_write_paths/20260911_013521_remeasure",
+  "run_index_sha256": "669989749310a696c53620b38fba5b64f5dcaba7968c6fc8eb7c1d52ced58da7",
+  "source_csv": "log/partial_write_paths/20260911_013521_remeasure/analysis/saturation_table_rows.csv",
+  "source_csv_sha256": "dfb69905659e02b848ec8071e84f43e1dc4ba72f577f688fd7682e111cd042da",
+  "phases": {
+    "smoke": {
+      "path": "log/partial_write_paths/20260911_013521_remeasure/smoke",
+      "result_sha256": "061eb29a46f6f150ab77463b7949753bb0a54a387fe3657f7f9b778ada7be187",
+      "summary_sha256": "669ecd8a7fd0f0919f38a08498b42ecf62565b5cc18c4fe2e5a3018e49c14bfe",
+      "binary_sha256": {
+        "pw_bytes_test": "75ecafafdd66ca2f0a404f7a5b65814250d235d50e1fdde8624749f469685424",
+        "bw_run": "b5c70a4e0757937ec7d7b1663acea9914c1a0ae7bf46e3d0ee8b0e06b03c4bd1",
+        "cacheline_state_latency": "dd2591d8e2c52ee1fcbe4f3c7f36e083e419ffd3d351332884ed395361572fdd",
+        "tgen_pw_probe": "bd9415efe1303c7407800305e72a370f97494e46e2cb8ca6cee1b9e440a9cfec"
+      },
+      "git_sha": "bea617c3b11422fedb7475880db9fedc116adb4f",
+      "git_dirty": true,
+      "rtl_timestamp_loaded": "0x0000202609100400",
+      "rtl_tag_checkout": "0x0000202609100240"
+    },
+    "pilot": {
+      "path": "log/partial_write_paths/20260911_013521_remeasure/pilot_r2",
+      "result_sha256": "0f3cfaf38dca131ebad15e478a870b5597cd4555de2260f14e96652e7d1fd694",
+      "summary_sha256": "a3f559b59ad4ca1eb3487c83e2508d0edf402450d47153af81fb3cfd49c7dc55",
+      "binary_sha256": {
+        "pw_bytes_test": "75ecafafdd66ca2f0a404f7a5b65814250d235d50e1fdde8624749f469685424",
+        "bw_run": "b5c70a4e0757937ec7d7b1663acea9914c1a0ae7bf46e3d0ee8b0e06b03c4bd1",
+        "cacheline_state_latency": "89611de06c758876eb941d555294e2cb4397ca4d836edbe4a66759303c445389",
+        "tgen_pw_probe": "bd9415efe1303c7407800305e72a370f97494e46e2cb8ca6cee1b9e440a9cfec"
+      },
+      "git_sha": "bea617c3b11422fedb7475880db9fedc116adb4f",
+      "git_dirty": true,
+      "rtl_timestamp_loaded": "0x0000202609100400",
+      "rtl_tag_checkout": "0x0000202609100240"
+    },
+    "timer": {
+      "path": "log/partial_write_paths/20260911_013521_remeasure/timer",
+      "result_sha256": "783b3837da22051503ff1e9f987cfa68329aac276b8f9a794f3a1b3bcd18fb92",
+      "summary_sha256": "1083ef8bd29cb5b4bf97268c1d30c79ad31bbfdb3f02ddf497d19b55c0905dca",
+      "binary_sha256": {
+        "pw_bytes_test": "75ecafafdd66ca2f0a404f7a5b65814250d235d50e1fdde8624749f469685424",
+        "bw_run": "b5c70a4e0757937ec7d7b1663acea9914c1a0ae7bf46e3d0ee8b0e06b03c4bd1",
+        "cacheline_state_latency": "89611de06c758876eb941d555294e2cb4397ca4d836edbe4a66759303c445389",
+        "tgen_pw_probe": "bd9415efe1303c7407800305e72a370f97494e46e2cb8ca6cee1b9e440a9cfec"
+      },
+      "git_sha": "bea617c3b11422fedb7475880db9fedc116adb4f",
+      "git_dirty": true,
+      "rtl_timestamp_loaded": "0x0000202609100400",
+      "rtl_tag_checkout": "0x0000202609100240"
+    },
+    "bw": {
+      "path": "log/partial_write_paths/20260911_013521_remeasure/bw",
+      "result_sha256": "aac98a7ca20de4d99c52918c5352a39daab9a4a82fc81a1245e6e052567b4811",
+      "summary_sha256": "60fd70f6eaa8f5064b479a284800cc5f2e79fc0d0c8a3f407b5a786acf606080",
+      "binary_sha256": {
+        "pw_bytes_test": "75ecafafdd66ca2f0a404f7a5b65814250d235d50e1fdde8624749f469685424",
+        "bw_run": "b5c70a4e0757937ec7d7b1663acea9914c1a0ae7bf46e3d0ee8b0e06b03c4bd1",
+        "cacheline_state_latency": "89611de06c758876eb941d555294e2cb4397ca4d836edbe4a66759303c445389",
+        "tgen_pw_probe": "bd9415efe1303c7407800305e72a370f97494e46e2cb8ca6cee1b9e440a9cfec"
+      },
+      "git_sha": "bea617c3b11422fedb7475880db9fedc116adb4f",
+      "git_dirty": true,
+      "rtl_timestamp_loaded": "0x0000202609100400",
+      "rtl_tag_checkout": "0x0000202609100240"
+    },
+    "lat": {
+      "path": "log/partial_write_paths/20260911_013521_remeasure/lat",
+      "result_sha256": "b77ed2523ba774a6a7f4249bb0ffb5b86fbd4457ff1d6f8649f6dbae4bf77ae6",
+      "summary_sha256": "ed873b8ef9eed31f246ffb2ae6de0ace2bf8684648f27c8f1244a9f14f01505f",
+      "binary_sha256": {
+        "pw_bytes_test": "75ecafafdd66ca2f0a404f7a5b65814250d235d50e1fdde8624749f469685424",
+        "bw_run": "b5c70a4e0757937ec7d7b1663acea9914c1a0ae7bf46e3d0ee8b0e06b03c4bd1",
+        "cacheline_state_latency": "89611de06c758876eb941d555294e2cb4397ca4d836edbe4a66759303c445389",
+        "tgen_pw_probe": "bd9415efe1303c7407800305e72a370f97494e46e2cb8ca6cee1b9e440a9cfec"
+      },
+      "git_sha": "bea617c3b11422fedb7475880db9fedc116adb4f",
+      "git_dirty": true,
+      "rtl_timestamp_loaded": "0x0000202609100400",
+      "rtl_tag_checkout": "0x0000202609100240"
+    },
+    "ladder": {
+      "path": "log/partial_write_paths/20260911_013521_remeasure/ladder",
+      "result_sha256": "19705b13d46d0ac7e686a909bcacdbc9a22fab176d7bd4cc4c64f271426c7412",
+      "summary_sha256": "3958369c60393985950e184b1fcae7d09e6557321f22a582a85d63d15b118562",
+      "binary_sha256": {
+        "pw_bytes_test": "75ecafafdd66ca2f0a404f7a5b65814250d235d50e1fdde8624749f469685424",
+        "bw_run": "b5c70a4e0757937ec7d7b1663acea9914c1a0ae7bf46e3d0ee8b0e06b03c4bd1",
+        "cacheline_state_latency": "89611de06c758876eb941d555294e2cb4397ca4d836edbe4a66759303c445389",
+        "tgen_pw_probe": "bd9415efe1303c7407800305e72a370f97494e46e2cb8ca6cee1b9e440a9cfec"
+      },
+      "git_sha": "bea617c3b11422fedb7475880db9fedc116adb4f",
+      "git_dirty": true,
+      "rtl_timestamp_loaded": "0x0000202609100400",
+      "rtl_tag_checkout": "0x0000202609100240"
+    },
+    "holder": {
+      "path": "log/partial_write_paths/20260911_013521_remeasure/holder",
+      "result_sha256": "b0a15f9f664f6c7a70330217737fc7329526f10e1e72d50fee327cad4f216150",
+      "summary_sha256": "8c7f308cc5c787af3bbb8b2185a8ab74243a9fcad8d275dca3a3ef53213ca73d",
+      "binary_sha256": {
+        "pw_bytes_test": "75ecafafdd66ca2f0a404f7a5b65814250d235d50e1fdde8624749f469685424",
+        "bw_run": "b5c70a4e0757937ec7d7b1663acea9914c1a0ae7bf46e3d0ee8b0e06b03c4bd1",
+        "cacheline_state_latency": "89611de06c758876eb941d555294e2cb4397ca4d836edbe4a66759303c445389",
+        "tgen_pw_probe": "bd9415efe1303c7407800305e72a370f97494e46e2cb8ca6cee1b9e440a9cfec"
+      },
+      "git_sha": "bea617c3b11422fedb7475880db9fedc116adb4f",
+      "git_dirty": true,
+      "rtl_timestamp_loaded": "0x0000202609100400",
+      "rtl_tag_checkout": "0x0000202609100240"
+    },
+    "hb_stream": {
+      "path": "log/partial_write_paths/20260911_013521_remeasure/hb_stream",
+      "result_sha256": "d18fd3b14b85c22be7b9220cb27599476ab7c4d88c443cca89c08ec5601d2801",
+      "summary_sha256": "0db292ac3341ef925b7abea2a7a47bb9c3bea49cbc0131129095c437bff55489",
+      "binary_sha256": {
+        "pw_bytes_test": "75ecafafdd66ca2f0a404f7a5b65814250d235d50e1fdde8624749f469685424",
+        "bw_run": "b5c70a4e0757937ec7d7b1663acea9914c1a0ae7bf46e3d0ee8b0e06b03c4bd1",
+        "cacheline_state_latency": "89611de06c758876eb941d555294e2cb4397ca4d836edbe4a66759303c445389",
+        "tgen_pw_probe": "bd9415efe1303c7407800305e72a370f97494e46e2cb8ca6cee1b9e440a9cfec"
+      },
+      "git_sha": "bea617c3b11422fedb7475880db9fedc116adb4f",
+      "git_dirty": true,
+      "rtl_timestamp_loaded": "0x0000202609100400",
+      "rtl_tag_checkout": "0x0000202609100240"
+    },
+    "ladder_low": {
+      "path": "log/partial_write_paths/20260911_013521_remeasure/ladder_low",
+      "result_sha256": "a4db45308c3bdac8ff45c6ad98d4879549f9d6ad8423cc01039d01b2175cdd74",
+      "summary_sha256": "a7b1ae969c78d099f90f4451b6e4a04ec508921f3a5ba4bffe3486edab56018b",
+      "binary_sha256": {
+        "pw_bytes_test": "75ecafafdd66ca2f0a404f7a5b65814250d235d50e1fdde8624749f469685424",
+        "bw_run": "b5c70a4e0757937ec7d7b1663acea9914c1a0ae7bf46e3d0ee8b0e06b03c4bd1",
+        "cacheline_state_latency": "89611de06c758876eb941d555294e2cb4397ca4d836edbe4a66759303c445389",
+        "tgen_pw_probe": "bd9415efe1303c7407800305e72a370f97494e46e2cb8ca6cee1b9e440a9cfec"
+      },
+      "git_sha": "bea617c3b11422fedb7475880db9fedc116adb4f",
+      "git_dirty": true,
+      "rtl_timestamp_loaded": "0x0000202609100400",
+      "rtl_tag_checkout": "0x0000202609100240"
+    },
+    "pmon": {
+      "path": "log/partial_write_paths/20260911_013521_remeasure/pmon",
+      "result_sha256": "aae536f475ad12ab4d80a1e33d2fa4f05d77907c1e85610d6be14b16b5e7939a",
+      "summary_sha256": "cdf58ceab3e778aa78006a68e3fb1855765af200995f7e4d7901da0305ba049f",
+      "binary_sha256": {
+        "pw_bytes_test": "75ecafafdd66ca2f0a404f7a5b65814250d235d50e1fdde8624749f469685424",
+        "bw_run": "b5c70a4e0757937ec7d7b1663acea9914c1a0ae7bf46e3d0ee8b0e06b03c4bd1",
+        "cacheline_state_latency": "89611de06c758876eb941d555294e2cb4397ca4d836edbe4a66759303c445389",
+        "tgen_pw_probe": "bd9415efe1303c7407800305e72a370f97494e46e2cb8ca6cee1b9e440a9cfec"
+      },
+      "git_sha": "bea617c3b11422fedb7475880db9fedc116adb4f",
+      "git_dirty": true,
+      "rtl_timestamp_loaded": "0x0000202609100400",
+      "rtl_tag_checkout": "0x0000202609100240"
+    }
+  },
+  "spec": "doc/specs/2026-09-11-partial-write-remeasure-ds.zh.md",
+  "plan": "doc/specs/2026-09-11-partial-write-remeasure-plan.zh.md",
+  "results_doc": "doc/opened_issues/partial_write_paths/README.md",
+  "selection_rule": "2 AXI ports, unpaced, median of 3 valid reps, useful GB/s = completed x popcount(wstrb) / FPGA active s; a confirm-phase best_stable point replaces unpaced only when it reproduced (> 5 % over unpaced, 3 reps); generator_limited prints '>=' ; < 3 valid reps prints '--'",
+  "units": "useful_gbs_* and line_equiv_gbs_* are SI GB/s (1e9 B/s); mops_* are 1e6 completed writes per second; neither GB/s is wire bandwidth",
+  "opcodes": "host DRAM: nc lo8/lo32/lo63 -> WOWrInv, nc full64 -> WOWrInvF, nc_push partial -> WrInv, nc_push full64 -> ItoMWr (IP User Guide 2.2.2.1, pp.17-18; opcode_evidence = ip_mapping); HDM rows are named by the interface only (hint + target + mask), op_expected = NA",
+  "rows": 16,
+  "case_ids": [
+    "PW.bw.p1.ls_ls_m.nc.full64.2p.NA.r0.shard.w2097152.rep1",
+    "PW.bw.p1.ls_ls_m.nc.full64.2p.NA.r0.shard.w2097152.rep2",
+    "PW.bw.p1.ls_ls_m.nc.full64.2p.NA.r0.shard.w2097152.rep3",
+    "PW.bw.p1.ls_ls_m.nc.lo32.2p.NA.r0.shard.w2097152.rep1",
+    "PW.bw.p1.ls_ls_m.nc.lo32.2p.NA.r0.shard.w2097152.rep2",
+    "PW.bw.p1.ls_ls_m.nc.lo32.2p.NA.r0.shard.w2097152.rep3",
+    "PW.bw.p1.ls_ls_m.nc.lo63.2p.NA.r0.shard.w2097152.rep1",
+    "PW.bw.p1.ls_ls_m.nc.lo63.2p.NA.r0.shard.w2097152.rep2",
+    "PW.bw.p1.ls_ls_m.nc.lo63.2p.NA.r0.shard.w2097152.rep3",
+    "PW.bw.p1.ls_ls_m.nc.lo8.2p.NA.r0.shard.w2097152.rep1",
+    "PW.bw.p1.ls_ls_m.nc.lo8.2p.NA.r0.shard.w2097152.rep2",
+    "PW.bw.p1.ls_ls_m.nc.lo8.2p.NA.r0.shard.w2097152.rep3",
+    "PW.bw.p1.ls_ls_m.nc_push.full64.2p.NA.r0.shard.w2097152.rep1",
+    "PW.bw.p1.ls_ls_m.nc_push.full64.2p.NA.r0.shard.w2097152.rep2",
+    "PW.bw.p1.ls_ls_m.nc_push.full64.2p.NA.r0.shard.w2097152.rep3",
+    "PW.bw.p1.ls_ls_m.nc_push.lo32.2p.NA.r0.shard.w2097152.rep1",
+    "PW.bw.p1.ls_ls_m.nc_push.lo32.2p.NA.r0.shard.w2097152.rep2",
+    "PW.bw.p1.ls_ls_m.nc_push.lo32.2p.NA.r0.shard.w2097152.rep3",
+    "PW.bw.p1.ls_ls_m.nc_push.lo63.2p.NA.r0.shard.w2097152.rep1",
+    "PW.bw.p1.ls_ls_m.nc_push.lo63.2p.NA.r0.shard.w2097152.rep2",
+    "PW.bw.p1.ls_ls_m.nc_push.lo63.2p.NA.r0.shard.w2097152.rep3",
+    "PW.bw.p1.ls_ls_m.nc_push.lo8.2p.NA.r0.shard.w2097152.rep1",
+    "PW.bw.p1.ls_ls_m.nc_push.lo8.2p.NA.r0.shard.w2097152.rep2",
+    "PW.bw.p1.ls_ls_m.nc_push.lo8.2p.NA.r0.shard.w2097152.rep3",
+    "PW.bw.p3.rs_rs_m.nc.full64.2p.NA.r0.shard.w2097152.rep1",
+    "PW.bw.p3.rs_rs_m.nc.full64.2p.NA.r0.shard.w2097152.rep2",
+    "PW.bw.p3.rs_rs_m.nc.full64.2p.NA.r0.shard.w2097152.rep3",
+    "PW.bw.p3.rs_rs_m.nc.lo32.2p.NA.r0.shard.w2097152.rep1",
+    "PW.bw.p3.rs_rs_m.nc.lo32.2p.NA.r0.shard.w2097152.rep2",
+    "PW.bw.p3.rs_rs_m.nc.lo32.2p.NA.r0.shard.w2097152.rep3",
+    "PW.bw.p3.rs_rs_m.nc.lo63.2p.NA.r0.shard.w2097152.rep1",
+    "PW.bw.p3.rs_rs_m.nc.lo63.2p.NA.r0.shard.w2097152.rep2",
+    "PW.bw.p3.rs_rs_m.nc.lo63.2p.NA.r0.shard.w2097152.rep3",
+    "PW.bw.p3.rs_rs_m.nc.lo8.2p.NA.r0.shard.w2097152.rep1",
+    "PW.bw.p3.rs_rs_m.nc.lo8.2p.NA.r0.shard.w2097152.rep2",
+    "PW.bw.p3.rs_rs_m.nc.lo8.2p.NA.r0.shard.w2097152.rep3",
+    "PW.bw.p3.rs_rs_m.nc_push.full64.2p.NA.r0.shard.w2097152.rep1",
+    "PW.bw.p3.rs_rs_m.nc_push.full64.2p.NA.r0.shard.w2097152.rep2",
+    "PW.bw.p3.rs_rs_m.nc_push.full64.2p.NA.r0.shard.w2097152.rep3",
+    "PW.bw.p3.rs_rs_m.nc_push.lo32.2p.NA.r0.shard.w2097152.rep1",
+    "PW.bw.p3.rs_rs_m.nc_push.lo32.2p.NA.r0.shard.w2097152.rep2",
+    "PW.bw.p3.rs_rs_m.nc_push.lo32.2p.NA.r0.shard.w2097152.rep3",
+    "PW.bw.p3.rs_rs_m.nc_push.lo63.2p.NA.r0.shard.w2097152.rep1",
+    "PW.bw.p3.rs_rs_m.nc_push.lo63.2p.NA.r0.shard.w2097152.rep2",
+    "PW.bw.p3.rs_rs_m.nc_push.lo63.2p.NA.r0.shard.w2097152.rep3",
+    "PW.bw.p3.rs_rs_m.nc_push.lo8.2p.NA.r0.shard.w2097152.rep1",
+    "PW.bw.p3.rs_rs_m.nc_push.lo8.2p.NA.r0.shard.w2097152.rep2",
+    "PW.bw.p3.rs_rs_m.nc_push.lo8.2p.NA.r0.shard.w2097152.rep3"
+  ],
+  "cannot_say": [
+    "Nothing about wire bytes: a partial write's flit cost is not measured; useful GB/s counts updated bytes only.",
+    "64 B is a different opcode from 8/32/63 B, and under nc_push also a different data placement (ItoMWr pushes into the host cache, WrInv does not); the step to 64 B is not one more byte.",
+    "Holder rows (P1, P3, HDM M, DRAM M) are repeated single-pass service rates over a rebuilt start state; duty and wall useful GB/s are beside them in this file."
+  ]
+}

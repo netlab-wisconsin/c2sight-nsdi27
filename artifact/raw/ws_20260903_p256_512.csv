@@ -1,0 +1,13 @@
+topology,equiv_gibs,notes
+s0->dram_s0,124.7058,note=wsh_bw;mode=private;per_thread=256M;threads=32;share_window=0;imc_cas_rd_per_op=0.9957;rep=1
+s0->dram_s1,87.5507,note=wsh_bw;mode=private;per_thread=256M;threads=32;share_window=0;imc_cas_rd_per_op=1.0077;rep=1
+s0->dram_s0,124.3332,note=wsh_bw;mode=private;per_thread=512M;threads=32;share_window=0;imc_cas_rd_per_op=0.9983;rep=1
+s0->dram_s1,85.5060,note=wsh_bw;mode=private;per_thread=512M;threads=32;share_window=0;imc_cas_rd_per_op=1.0091;rep=1
+s0->dram_s0,124.4977,note=wsh_bw;mode=private;per_thread=256M;threads=32;share_window=0;imc_cas_rd_per_op=0.9959;rep=2
+s0->dram_s1,87.4654,note=wsh_bw;mode=private;per_thread=256M;threads=32;share_window=0;imc_cas_rd_per_op=1.0061;rep=2
+s0->dram_s0,124.3424,note=wsh_bw;mode=private;per_thread=512M;threads=32;share_window=0;imc_cas_rd_per_op=0.9982;rep=2
+s0->dram_s1,85.5182,note=wsh_bw;mode=private;per_thread=512M;threads=32;share_window=0;imc_cas_rd_per_op=1.0097;rep=2
+s0->dram_s0,123.8897,note=wsh_bw;mode=private;per_thread=256M;threads=32;share_window=0;imc_cas_rd_per_op=0.9975;rep=3
+s0->dram_s1,87.4761,note=wsh_bw;mode=private;per_thread=256M;threads=32;share_window=0;imc_cas_rd_per_op=1.0073;rep=3
+s0->dram_s0,124.4280,note=wsh_bw;mode=private;per_thread=512M;threads=32;share_window=0;imc_cas_rd_per_op=0.9981;rep=3
+s0->dram_s1,85.5294,note=wsh_bw;mode=private;per_thread=512M;threads=32;share_window=0;imc_cas_rd_per_op=1.0092;rep=3

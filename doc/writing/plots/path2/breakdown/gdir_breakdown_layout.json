@@ -1,0 +1,743 @@
+{
+  "canvas_inches": [
+    6.6,
+    6.6777
+  ],
+  "segment_font_pt": 26.0,
+  "furniture_font_pt": 26.0,
+  "legend_font_pt": 26.0,
+  "y_min_ns": 200,
+  "y_max_ns": 760,
+  "segment_frame": "model ns; drawn at y_min_ns + start_ns",
+  "paper_chain": {
+    "CHA": "first TORPipe 22; any Routing 30 not next to a memory write",
+    "UPI RT": "upi 32 + tor 22 + upi 32",
+    "MemWr": "Routing 30 + memory write 30, either order",
+    "MemRd": "the shared table's gdir 67, renamed"
+  },
+  "strips_dropped": [
+    "uncore",
+    "data_fwd",
+    "rdir"
+  ],
+  "legend": [
+    "CHA",
+    "DevOp",
+    "MemRd",
+    "UPI RT",
+    "CXLCross",
+    "MemWr"
+  ],
+  "points_per_ns": 0.734232857142857,
+  "strip_width": 0.13,
+  "omission_note": "",
+  "png_dpi": 300,
+  "layout_checks": "PASS",
+  "bars": [
+    {
+      "corner": "S1.CXL_W-nc_push",
+      "opcode": "ItoMWr",
+      "center_x": 0.0,
+      "orientation": "vertical",
+      "height_scale": "linear_ns",
+      "model_ns": 288.0,
+      "residual_drawn_ns": 0.0,
+      "total_height_ns": 288.0,
+      "bar_width": 0.95,
+      "segments": [
+        {
+          "bucket": "CXLCross",
+          "keys": [
+            "link"
+          ],
+          "start_ns": 0.0,
+          "height_ns": 45.0,
+          "members": [
+            {
+              "bucket": "link",
+              "start_ns": 0.0,
+              "height_ns": 45.0
+            }
+          ]
+        },
+        {
+          "bucket": "CHA",
+          "keys": [
+            "tor"
+          ],
+          "start_ns": 45.0,
+          "height_ns": 22.0,
+          "members": [
+            {
+              "bucket": "tor",
+              "start_ns": 45.0,
+              "height_ns": 22.0
+            }
+          ]
+        },
+        {
+          "bucket": "UPI RT",
+          "keys": [
+            "upi",
+            "tor",
+            "upi"
+          ],
+          "start_ns": 67.0,
+          "height_ns": 86.0,
+          "members": [
+            {
+              "bucket": "upi",
+              "start_ns": 67.0,
+              "height_ns": 32.0
+            },
+            {
+              "bucket": "tor",
+              "start_ns": 99.0,
+              "height_ns": 22.0
+            },
+            {
+              "bucket": "upi",
+              "start_ns": 121.0,
+              "height_ns": 32.0
+            }
+          ]
+        },
+        {
+          "bucket": "CHA",
+          "keys": [
+            "comp"
+          ],
+          "start_ns": 153.0,
+          "height_ns": 30.0,
+          "members": [
+            {
+              "bucket": "comp",
+              "start_ns": 153.0,
+              "height_ns": 30.0
+            }
+          ]
+        },
+        {
+          "bucket": "CXLCross",
+          "keys": [
+            "link"
+          ],
+          "start_ns": 183.0,
+          "height_ns": 45.0,
+          "members": [
+            {
+              "bucket": "link",
+              "start_ns": 183.0,
+              "height_ns": 45.0
+            }
+          ]
+        },
+        {
+          "bucket": "DevOp",
+          "keys": [
+            "push"
+          ],
+          "start_ns": 228.0,
+          "height_ns": 60.0,
+          "members": [
+            {
+              "bucket": "push",
+              "start_ns": 228.0,
+              "height_ns": 60.0
+            }
+          ]
+        }
+      ],
+      "strips": [],
+      "strips_dropped": [
+        {
+          "bucket": "uncore",
+          "start_ns": 45.0,
+          "height_ns": 11.0,
+          "level": 0
+        },
+        {
+          "bucket": "rdir",
+          "start_ns": 99.0,
+          "height_ns": 11.0,
+          "level": 0
+        },
+        {
+          "bucket": "data_fwd",
+          "start_ns": 168.0,
+          "height_ns": 15.0,
+          "level": 0
+        }
+      ],
+      "tor_start_ns": 56.0,
+      "tor_residency_ns": 197.53,
+      "tick_x": 0.0
+    },
+    {
+      "corner": "S1.CXL_W-nc",
+      "opcode": "WOWrInvF",
+      "center_x": 2.066666666666667,
+      "orientation": "vertical",
+      "height_scale": "linear_ns",
+      "model_ns": 288.0,
+      "residual_drawn_ns": 0.0,
+      "total_height_ns": 288.0,
+      "bar_width": 0.95,
+      "segments": [
+        {
+          "bucket": "CXLCross",
+          "keys": [
+            "link"
+          ],
+          "start_ns": 0.0,
+          "height_ns": 45.0,
+          "members": [
+            {
+              "bucket": "link",
+              "start_ns": 0.0,
+              "height_ns": 45.0
+            }
+          ]
+        },
+        {
+          "bucket": "CHA",
+          "keys": [
+            "tor"
+          ],
+          "start_ns": 45.0,
+          "height_ns": 22.0,
+          "members": [
+            {
+              "bucket": "tor",
+              "start_ns": 45.0,
+              "height_ns": 22.0
+            }
+          ]
+        },
+        {
+          "bucket": "UPI RT",
+          "keys": [
+            "upi",
+            "tor",
+            "upi"
+          ],
+          "start_ns": 67.0,
+          "height_ns": 86.0,
+          "members": [
+            {
+              "bucket": "upi",
+              "start_ns": 67.0,
+              "height_ns": 32.0
+            },
+            {
+              "bucket": "tor",
+              "start_ns": 99.0,
+              "height_ns": 22.0
+            },
+            {
+              "bucket": "upi",
+              "start_ns": 121.0,
+              "height_ns": 32.0
+            }
+          ]
+        },
+        {
+          "bucket": "MemWr",
+          "keys": [
+            "comp",
+            "mem_wr"
+          ],
+          "start_ns": 153.0,
+          "height_ns": 60.0,
+          "members": [
+            {
+              "bucket": "comp",
+              "start_ns": 153.0,
+              "height_ns": 30.0
+            },
+            {
+              "bucket": "mem_wr",
+              "start_ns": 183.0,
+              "height_ns": 30.0
+            }
+          ]
+        },
+        {
+          "bucket": "CXLCross",
+          "keys": [
+            "link"
+          ],
+          "start_ns": 213.0,
+          "height_ns": 45.0,
+          "members": [
+            {
+              "bucket": "link",
+              "start_ns": 213.0,
+              "height_ns": 45.0
+            }
+          ]
+        },
+        {
+          "bucket": "DevOp",
+          "keys": [
+            "extcmp"
+          ],
+          "start_ns": 258.0,
+          "height_ns": 30.0,
+          "members": [
+            {
+              "bucket": "extcmp",
+              "start_ns": 258.0,
+              "height_ns": 30.0
+            }
+          ]
+        }
+      ],
+      "strips": [
+        {
+          "bucket": "link",
+          "start_ns": 67.0,
+          "height_ns": 45.0,
+          "level": 0,
+          "packed_level": 1
+        },
+        {
+          "bucket": "link",
+          "start_ns": 112.0,
+          "height_ns": 45.0,
+          "level": 0,
+          "packed_level": 1
+        },
+        {
+          "bucket": "push",
+          "start_ns": 112.0,
+          "height_ns": 60.0,
+          "level": 1,
+          "packed_level": 2
+        }
+      ],
+      "strips_dropped": [
+        {
+          "bucket": "uncore",
+          "start_ns": 45.0,
+          "height_ns": 11.0,
+          "level": 0
+        },
+        {
+          "bucket": "rdir",
+          "start_ns": 99.0,
+          "height_ns": 11.0,
+          "level": 0
+        }
+      ],
+      "tor_start_ns": 56.0,
+      "tor_residency_ns": 156.461,
+      "tick_x": 2.0666666666666664
+    },
+    {
+      "corner": "ls_none_i.nc_push.lo63",
+      "opcode": "WrInv",
+      "center_x": 4.133333333333334,
+      "orientation": "vertical",
+      "height_scale": "linear_ns",
+      "model_ns": 535.0,
+      "residual_drawn_ns": 0.0,
+      "total_height_ns": 535.0,
+      "bar_width": 0.95,
+      "segments": [
+        {
+          "bucket": "CXLCross",
+          "keys": [
+            "link"
+          ],
+          "start_ns": 0.0,
+          "height_ns": 45,
+          "members": [
+            {
+              "bucket": "link",
+              "start_ns": 0.0,
+              "height_ns": 45
+            }
+          ]
+        },
+        {
+          "bucket": "CHA",
+          "keys": [
+            "tor"
+          ],
+          "start_ns": 45.0,
+          "height_ns": 22,
+          "members": [
+            {
+              "bucket": "tor",
+              "start_ns": 45.0,
+              "height_ns": 22
+            }
+          ]
+        },
+        {
+          "bucket": "UPI RT",
+          "keys": [
+            "upi",
+            "tor",
+            "upi"
+          ],
+          "start_ns": 67.0,
+          "height_ns": 86,
+          "members": [
+            {
+              "bucket": "upi",
+              "start_ns": 67.0,
+              "height_ns": 32
+            },
+            {
+              "bucket": "tor",
+              "start_ns": 99.0,
+              "height_ns": 22
+            },
+            {
+              "bucket": "upi",
+              "start_ns": 121.0,
+              "height_ns": 32
+            }
+          ]
+        },
+        {
+          "bucket": "CHA",
+          "keys": [
+            "comp"
+          ],
+          "start_ns": 153.0,
+          "height_ns": 30,
+          "members": [
+            {
+              "bucket": "comp",
+              "start_ns": 153.0,
+              "height_ns": 30
+            }
+          ]
+        },
+        {
+          "bucket": "CXLCross",
+          "keys": [
+            "link"
+          ],
+          "start_ns": 183.0,
+          "height_ns": 45,
+          "members": [
+            {
+              "bucket": "link",
+              "start_ns": 183.0,
+              "height_ns": 45
+            }
+          ]
+        },
+        {
+          "bucket": "DevOp",
+          "keys": [
+            "push"
+          ],
+          "start_ns": 228.0,
+          "height_ns": 60,
+          "members": [
+            {
+              "bucket": "push",
+              "start_ns": 228.0,
+              "height_ns": 60
+            }
+          ]
+        },
+        {
+          "bucket": "CXLCross",
+          "keys": [
+            "link"
+          ],
+          "start_ns": 288.0,
+          "height_ns": 45,
+          "members": [
+            {
+              "bucket": "link",
+              "start_ns": 288.0,
+              "height_ns": 45
+            }
+          ]
+        },
+        {
+          "bucket": "MemRd",
+          "keys": [
+            "gdir"
+          ],
+          "start_ns": 333.0,
+          "height_ns": 67,
+          "members": [
+            {
+              "bucket": "gdir",
+              "start_ns": 333.0,
+              "height_ns": 67
+            }
+          ]
+        },
+        {
+          "bucket": "MemWr",
+          "keys": [
+            "mem_wr",
+            "comp"
+          ],
+          "start_ns": 400.0,
+          "height_ns": 60,
+          "members": [
+            {
+              "bucket": "mem_wr",
+              "start_ns": 400.0,
+              "height_ns": 30
+            },
+            {
+              "bucket": "comp",
+              "start_ns": 430.0,
+              "height_ns": 30
+            }
+          ]
+        },
+        {
+          "bucket": "CXLCross",
+          "keys": [
+            "link"
+          ],
+          "start_ns": 460.0,
+          "height_ns": 45,
+          "members": [
+            {
+              "bucket": "link",
+              "start_ns": 460.0,
+              "height_ns": 45
+            }
+          ]
+        },
+        {
+          "bucket": "DevOp",
+          "keys": [
+            "extcmp"
+          ],
+          "start_ns": 505.0,
+          "height_ns": 30,
+          "members": [
+            {
+              "bucket": "extcmp",
+              "start_ns": 505.0,
+              "height_ns": 30
+            }
+          ]
+        }
+      ],
+      "strips": [],
+      "strips_dropped": [
+        {
+          "bucket": "uncore",
+          "start_ns": 45.0,
+          "height_ns": 11.0,
+          "level": 0
+        },
+        {
+          "bucket": "rdir",
+          "start_ns": 99.0,
+          "height_ns": 11.0,
+          "level": 0
+        }
+      ],
+      "tor_start_ns": 56.0,
+      "tor_residency_ns": 410.84148550724643,
+      "tick_x": 4.133333333333334
+    },
+    {
+      "corner": "ls_none_i.nc.lo63",
+      "opcode": "WOWrInv",
+      "center_x": 6.2,
+      "orientation": "vertical",
+      "height_scale": "linear_ns",
+      "model_ns": 385.0,
+      "residual_drawn_ns": 0.0,
+      "total_height_ns": 385.0,
+      "bar_width": 0.95,
+      "segments": [
+        {
+          "bucket": "CXLCross",
+          "keys": [
+            "link"
+          ],
+          "start_ns": 0.0,
+          "height_ns": 45.0,
+          "members": [
+            {
+              "bucket": "link",
+              "start_ns": 0.0,
+              "height_ns": 45.0
+            }
+          ]
+        },
+        {
+          "bucket": "CHA",
+          "keys": [
+            "tor"
+          ],
+          "start_ns": 45.0,
+          "height_ns": 22.0,
+          "members": [
+            {
+              "bucket": "tor",
+              "start_ns": 45.0,
+              "height_ns": 22.0
+            }
+          ]
+        },
+        {
+          "bucket": "UPI RT",
+          "keys": [
+            "upi",
+            "tor",
+            "upi"
+          ],
+          "start_ns": 67.0,
+          "height_ns": 86.0,
+          "members": [
+            {
+              "bucket": "upi",
+              "start_ns": 67.0,
+              "height_ns": 32.0
+            },
+            {
+              "bucket": "tor",
+              "start_ns": 99.0,
+              "height_ns": 22.0
+            },
+            {
+              "bucket": "upi",
+              "start_ns": 121.0,
+              "height_ns": 32.0
+            }
+          ]
+        },
+        {
+          "bucket": "CHA",
+          "keys": [
+            "comp"
+          ],
+          "start_ns": 153.0,
+          "height_ns": 30.0,
+          "members": [
+            {
+              "bucket": "comp",
+              "start_ns": 153.0,
+              "height_ns": 30.0
+            }
+          ]
+        },
+        {
+          "bucket": "MemRd",
+          "keys": [
+            "gdir"
+          ],
+          "start_ns": 183.0,
+          "height_ns": 67,
+          "members": [
+            {
+              "bucket": "gdir",
+              "start_ns": 183.0,
+              "height_ns": 67
+            }
+          ]
+        },
+        {
+          "bucket": "MemWr",
+          "keys": [
+            "comp",
+            "mem_wr"
+          ],
+          "start_ns": 250.0,
+          "height_ns": 60.0,
+          "members": [
+            {
+              "bucket": "comp",
+              "start_ns": 250.0,
+              "height_ns": 30
+            },
+            {
+              "bucket": "mem_wr",
+              "start_ns": 280.0,
+              "height_ns": 30.0
+            }
+          ]
+        },
+        {
+          "bucket": "CXLCross",
+          "keys": [
+            "link"
+          ],
+          "start_ns": 310.0,
+          "height_ns": 45.0,
+          "members": [
+            {
+              "bucket": "link",
+              "start_ns": 310.0,
+              "height_ns": 45.0
+            }
+          ]
+        },
+        {
+          "bucket": "DevOp",
+          "keys": [
+            "extcmp"
+          ],
+          "start_ns": 355.0,
+          "height_ns": 30.0,
+          "members": [
+            {
+              "bucket": "extcmp",
+              "start_ns": 355.0,
+              "height_ns": 30.0
+            }
+          ]
+        }
+      ],
+      "strips": [
+        {
+          "bucket": "link",
+          "start_ns": 67.0,
+          "height_ns": 45.0,
+          "level": 0,
+          "packed_level": 1
+        },
+        {
+          "bucket": "link",
+          "start_ns": 112.0,
+          "height_ns": 45.0,
+          "level": 0,
+          "packed_level": 1
+        },
+        {
+          "bucket": "push",
+          "start_ns": 112.0,
+          "height_ns": 60.0,
+          "level": 1,
+          "packed_level": 2
+        }
+      ],
+      "strips_dropped": [
+        {
+          "bucket": "uncore",
+          "start_ns": 45.0,
+          "height_ns": 11.0,
+          "level": 0
+        },
+        {
+          "bucket": "rdir",
+          "start_ns": 99.0,
+          "height_ns": 11.0,
+          "level": 0
+        }
+      ],
+      "tor_start_ns": 56.0,
+      "tor_residency_ns": 247.89462560386474,
+      "tick_x": 6.199999999999999
+    }
+  ]
+}

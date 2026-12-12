@@ -1,0 +1,13 @@
+panel,key,label,blue_metric,orange_metric,blue,orange,blue_p25,blue_p75,orange_p25,orange_p75,n,norm,raw_pmon,source
+A,S1.S0_M.S1_R,"Host
+Core",HITME_HIT (entry present),HITME_HIT (no entry),1.0500,0.0100,1.0000,1.0600,0.0100,0.0300,3,per_timed_op,0,doc/writing/plots/path1/breakdown/data/fwd_result.csv
+A,S1.S0_M.CXL_R-shared,"Dev
+RdCode",HITME_HIT (entry present),HITME_HIT (no entry),1.1200,0.0900,1.0000,1.1200,0.0400,0.1200,3,per_timed_op,1,doc/writing/plots/path1/breakdown/data/fwd_result.csv
+A,S1.S0_M.CXL_R-nc,"Dev
+RdCur",HITME_HIT (entry present),HITME_HIT (no entry),1.1200,0.1000,1.1100,1.1800,0.0700,0.1200,3,per_timed_op,1,doc/writing/plots/path1/breakdown/data/fwd_result.csv
+B,core,"Host
+Core",HITME_HIT.ANY,IMC_READS_COUNT.NORMAL,0.9991,0.0009,,,,,3,per_rrq_insert,0,log/ldir_sf_busy/attr_E_20260826_0818/E1_core/sfb_interC__alloc_host
+B,c,"Dev
+RdCode",HITME_HIT.ANY,IMC_READS_COUNT.NORMAL,0.0010,0.8753,,,,,1,per_rrq_insert,0,log/ldir_sf_busy/attr_E_20260826_0818/E1_c/sfb_interCD_c__alloc_host
+B,nc,"Dev
+RdCur",HITME_HIT.ANY,IMC_READS_COUNT.NORMAL,0.0006,0.7611,,,,,1,per_rrq_insert,0,log/ldir_sf_busy/attr_E_20260826_0818/E1_nc/sfb_interCD_nc__alloc_host

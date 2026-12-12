@@ -1,0 +1,83 @@
+{
+  "campaign": "cxl_corner_pmon_refresh/C_20260908/phaseC",
+  "manifest_git_sha": "b5534180",
+  "projected_by": "artifact/project_query.py",
+  "fixed": {
+    "schema_version": "1",
+    "pass_id": "dir",
+    "socket": "S1",
+    "pmu": "cha",
+    "box": "15",
+    "event": "dir_lookup_snp",
+    "segment": "op",
+    "construction_id": "m=dram;i=plain;s=two_core;v1"
+  },
+  "pool_id": "LS_cha15_box0",
+  "source_sha256": {
+    "manifest.json": "0efdd107b40ca7601ee6d12c057b347d995e361f105fba585dc775f932a5cc64",
+    "windows.csv": "7fa9ca0f03737b3d0842637f2dcf3c8da57e2519e7c71ef74532528553f13c01",
+    "summary.csv": "79ad6970d5008aa29325b2a6fe93452fba73f04b6d3bb6f651e020b70e59e813"
+  },
+  "historical_summary": {
+    "D019": {
+      "corner": "S1.S0_M.CXL_R-nc",
+      "n_blocks": "5",
+      "n_pairs": "150",
+      "n_completed": "2400",
+      "work_per_op": "1.337917",
+      "idle_per_op": "0.19875",
+      "net_mean": "0.991177",
+      "ci95_lo": "0.306252",
+      "ci95_hi": "1.676102",
+      "epsilon": "0.1",
+      "status": "detected",
+      "gate_flags": "G_WINDOW_NULL",
+      "quotable": "1"
+    },
+    "D020": {
+      "corner": "S1.S0_M.CXL_R-shared",
+      "n_blocks": "5",
+      "n_pairs": "150",
+      "n_completed": "2400",
+      "work_per_op": "1.116667",
+      "idle_per_op": "0.2825",
+      "net_mean": "0.752033",
+      "ci95_lo": "0.477516",
+      "ci95_hi": "1.026549",
+      "epsilon": "0.1",
+      "status": "detected",
+      "gate_flags": "G_WINDOW_NULL",
+      "quotable": "1"
+    },
+    "D025": {
+      "corner": "S1.S0_E.CXL_R-nc",
+      "n_blocks": "5",
+      "n_pairs": "150",
+      "n_completed": "2400",
+      "work_per_op": "2.239167",
+      "idle_per_op": "1.449167",
+      "net_mean": "1.104911",
+      "ci95_lo": "-0.431937",
+      "ci95_hi": "2.641759",
+      "epsilon": "0.1",
+      "status": "unresolved",
+      "gate_flags": "G_WINDOW_NULL|G_PRECISION",
+      "quotable": "0"
+    },
+    "D026": {
+      "corner": "S1.S0_E.CXL_R-shared",
+      "n_blocks": "5",
+      "n_pairs": "150",
+      "n_completed": "2400",
+      "work_per_op": "1.406667",
+      "idle_per_op": "1.05625",
+      "net_mean": "0.386882",
+      "ci95_lo": "-0.489929",
+      "ci95_hi": "1.263693",
+      "epsilon": "0.1",
+      "status": "unresolved",
+      "gate_flags": "G_WINDOW_NULL|G_PRECISION",
+      "quotable": "0"
+    }
+  }
+}

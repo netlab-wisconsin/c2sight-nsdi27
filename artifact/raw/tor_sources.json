@@ -1,0 +1,57 @@
+{
+  "log/breakdown_tor_residency/rdcurr_matched_20260916": {
+    "git_sha": "0310cceeb5748245f5aaead2c8b1a554ca33c1b1",
+    "result_sha256": "80816fe716ffbc6f91fae61f045b4f18ceede7dfd0fa488d0d6f900b03f24fd3",
+    "manifest_sha256": "1865ad14559fa1fad2c9786d4493fa28295e8326a56a20c92188c1ac2f1b4809"
+  },
+  "log/breakdown_tor_residency/v2_matched_20260903": {
+    "git_sha": "685d957bd2e9efa8d794ef93e46d822d619c67dd",
+    "result_sha256": "a51272a9bf2cdf5b049ffb7525c2cfb78829ae4d97d3d2b3dac21018054506cb",
+    "manifest_sha256": "bf7f20f079f2554b56ce29bec4db6545261b4cab337fa7e56a0817027a43d798"
+  },
+  "log/host_bw_lat/selfload_rd_s1mem_20260904_rev2_ingress": {
+    "git_sha": "60252ad9",
+    "result_sha256": "fe9cfa9a1ed1cea6ec278ee71091f0bdc804135bdd5a88bb8b592bdba676898b",
+    "manifest_sha256": "3718eff6e49a209eca8aea82530a463999ab59564952b6e3feb0de91ff2b30ca"
+  },
+  "log/host_bw_lat/selfload_rd_s1mem_20260904_rev2_occ": {
+    "git_sha": "60252ad9",
+    "result_sha256": "8c383cd0a253de11cb308203ea5abf9d22a5012b5a69f6d6c1b136cd87701f0e",
+    "manifest_sha256": "8d1f6077b389422ed5b8295c6786353cac4a78b3db800367c86082280462a83f"
+  },
+  "log/host_bw_lat/selfload_rd_s1mem_20260904_rev2_tor_drd": {
+    "git_sha": "60252ad9",
+    "result_sha256": "b4d7ad686fed3190ef4192973ce0a660dc558e8432ea7bb319b89188fcb5b7da",
+    "manifest_sha256": "e486ce543291870ab78762a9ab3c9a7cc1b3e43dfba6ccf84e1d953510157246"
+  },
+  "log/host_bw_lat/selfload_rd_s1mem_20260904_rev2_tor_own": {
+    "git_sha": "60252ad9",
+    "result_sha256": "66f17e618827a018a0028bdeb4213e977597841e53e8c9c1b318dcb634874902",
+    "manifest_sha256": "d109f31861ee2ea55f5af043dc6000d56f44cf0a835429183eb5d2d94b83678e"
+  },
+  "log/host_bw_lat/selfload_rd_s0mem_20260904_rev2_ingress": {
+    "git_sha": "60252ad9",
+    "result_sha256": "4c5576a422c5ca5901a1edcc47478a2e4b27f245db5cd66eddc701ecd21ece92",
+    "manifest_sha256": "ae7e025c15587ed4f00627f76d1483542b2fe50cb3402fb9e0506ebe1b5d90d7"
+  },
+  "log/host_bw_lat/selfload_rd_s0mem_20260904_rev2_occ": {
+    "git_sha": "60252ad9",
+    "result_sha256": "66079bd9861028a6152c53013982099b43b4fe795b540fcd7eed7c55cee3553b",
+    "manifest_sha256": "3e37e855d83b1f12e7ca4a5a509c06592a33a0ae1a014b7f6deab301b42bc932"
+  },
+  "log/host_bw_lat/selfload_rd_s0mem_20260904_rev2_tor_drd": {
+    "git_sha": "60252ad9",
+    "result_sha256": "8c7fb52a47028a3eec456c5794d88bd3eb2cc6bc91d1ae6e73898fc5ee8183c9",
+    "manifest_sha256": "023a472871f4516eef4a0569c746f8c84274ae27b0bfbe3a5a45c5032664b305"
+  },
+  "log/host_bw_lat/selfload_rd_s0mem_20260904_rev2_tor_own": {
+    "git_sha": "60252ad9",
+    "result_sha256": "db4f70f3d64f1808cbf9758a248b906f1ba37d586cb55b3aaab496bb383ba8e3",
+    "manifest_sha256": "2107c9befc634746613f83c789a84294df7c91cde83af0ef5bd3ccfb279da9d1"
+  },
+  "log/host_bw_lat/selfload_rd_s0mem_20260904_rev2_torq_remote": {
+    "git_sha": "60252ad9",
+    "result_sha256": "1e8b5cd8af0636a0b159a4990cb5c321f617854af82c5811f1979a700d788c39",
+    "manifest_sha256": "74d1a146b4b1f6e792e964fdb56baef23c7c5ada132ab762388982b23679e2ea"
+  }
+}

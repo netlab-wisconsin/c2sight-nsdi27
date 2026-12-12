@@ -1,0 +1,17 @@
+target_id,page_mode,candidate_state,pool_size,initial_order,initial_stride,initial_K,initial_evict_pct,final_N,final_evict_pct,minus1_evict_pct,empty_evict_pct,hot_ns,llc_ns,cold_ns,drop_threshold_ns,verdict
+0,1G,llc,32768,same_2m_offset,32768,16,0.0,0,0.0,0.0,0.0,31,60,126,130,candidate_construction_failed
+1,1G,llc,32768,same_2m_offset,32768,511,27.3,0,0.0,0.0,0.0,32,59,126,130,candidate_construction_failed
+2,1G,llc,32768,same_2m_offset,32768,511,18.2,0,0.0,0.0,0.0,32,55,121,130,candidate_construction_failed
+3,1G,llc,32768,same_2m_offset,32768,64,18.2,0,0.0,0.0,0.0,32,59,123,130,candidate_construction_failed
+4,1G,llc,32768,same_2m_offset,32768,16,0.0,0,0.0,0.0,0.0,32,56,124,130,candidate_construction_failed
+5,1G,llc,32768,same_2m_offset,32768,64,27.3,0,0.0,0.0,0.0,32,59,125,130,candidate_construction_failed
+6,1G,llc,32768,same_2m_offset,32768,16,0.0,0,0.0,0.0,0.0,32,58,124,130,candidate_construction_failed
+7,1G,llc,32768,same_2m_offset,32768,511,36.4,0,0.0,0.0,0.0,32,54,122,130,candidate_construction_failed
+8,1G,llc,32768,same_2m_offset,32768,16,0.0,0,0.0,0.0,0.0,32,56,125,130,candidate_construction_failed
+9,1G,llc,32768,same_2m_offset,32768,16,0.0,0,0.0,0.0,0.0,32,57,123,130,candidate_construction_failed
+10,1G,llc,32768,same_2m_offset,32768,64,18.2,0,0.0,0.0,0.0,31,57,125,130,candidate_construction_failed
+11,1G,llc,32768,same_2m_offset,32768,16,0.0,0,0.0,0.0,0.0,31,54,126,130,candidate_construction_failed
+12,1G,llc,32768,same_2m_offset,32768,511,27.3,0,0.0,0.0,0.0,31,56,122,130,candidate_construction_failed
+13,1G,llc,32768,same_2m_offset,32768,16,0.0,0,0.0,0.0,0.0,32,54,119,130,candidate_construction_failed
+14,1G,llc,32768,same_2m_offset,32768,16,0.0,0,0.0,0.0,0.0,31,54,123,130,candidate_construction_failed
+15,1G,llc,32768,same_2m_offset,32768,16,0.0,0,0.0,0.0,0.0,31,55,124,130,candidate_construction_failed

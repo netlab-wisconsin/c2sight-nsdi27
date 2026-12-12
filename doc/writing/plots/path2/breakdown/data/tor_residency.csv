@@ -1,0 +1,17 @@
+bar,path,corner,requester,opcode,holder,home,class_req,socket_req,cha,R_req_ns,R_req_lo_ns,R_req_hi_ns,ins_req,class_home,socket_home,R_home_ns,ins_home,R_drd_ns,R_snp_ns,e2e_ns,e2e_ref_ns,e2e_delta_pct,instrument_ok_req,instrument_ok_home,quotable_req,quotable_home,gate_latency,notes,run_dir
+InterD ItoMWr,2,S1.S0_I.CXL_W-nc_push,device,ItoMWr,none,S1,PRQ_NON_IOSF,S1,C15,197.53,197.448,197.704,1,,,,,,,455,455,+0.0,1,0,1,0,1,,log/breakdown_tor_residency/v2_matched_20260903
+InterD RdCurr,2,S1.S0_I.CXL_R-nc,device,RdCurr,none,S1,PRQ_NON_IOSF,S1,C15,101.535,101.487,103.396,1,,,,,,,410,412,-0.5,1,0,1,0,1,,log/breakdown_tor_residency/rdcurr_matched_20260916
+InterD RdOwn,2,S1.S0_I.CXL_R-owned,device,RdOwn,none,S1,PRQ_NON_IOSF,S1,C15,111.417,111.252,112.439,1,,,,,,,540,540,+0.0,1,0,1,0,1,,log/breakdown_tor_residency/v2_matched_20260903
+InterD RdOwnNoData,2,S1.S0_I.CXL_W-owned,device,RdOwnNoData,none,S1,PRQ_NON_IOSF,S1,C15,98.809,98.465,98.87,1,,,,,,,477,477,+0.0,1,0,1,0,1,,log/breakdown_tor_residency/v2_matched_20260903
+InterD RdShared,2,S1.S0_I.CXL_R-shared,device,RdShared,none,S1,PRQ_NON_IOSF,S1,C15,111.613,110.274,114.496,1,,,,,,,540,537,+0.6,1,0,1,0,1,,log/breakdown_tor_residency/v2_matched_20260903
+InterD WOWrInvF,2,S1.S0_I.CXL_W-nc,device,WOWrInvF,none,S1,PRQ_NON_IOSF,S1,C15,156.461,155.722,156.696,1,,,,,,,485,485,+0.0,1,0,1,0,1,,log/breakdown_tor_residency/v2_matched_20260903
+IntraC,2,S1.S0_I.S1_R,S1,R,none,S1,IA,S1,C15,114.431,110.795,114.765,0.99,,,,,114.326,,116,117,-0.9,1,0,1,0,1,,log/breakdown_tor_residency/v2_matched_20260903
+IntraC W,2,S1.S0_I.S1_W,S1,W,none,S1,IA,S1,C15,111.961,105.23,113.765,1,,,,,,,156.5,137,+14.2,1,0,0,0,0,e2e +14.2 % vs the figure (G4),log/breakdown_tor_residency/v2_matched_20260903
+InterC,4,S0.S0_I.S1_R,S1,R,none,S0,IA,S1,C15,165.039,161.537,165.361,1,RRQ,S0,102.422,1,163.22,,178,178,+0.0,1,1,1,1,1,,log/breakdown_tor_residency/v2_matched_20260903
+InterC W,4,S0.S0_I.S1_W,S1,W,none,S0,IA,S1,C15,161.85,160.373,178.205,0.98,RRQ,S0,98.878,1,,,203,195,+4.1,1,1,1,1,1,,log/breakdown_tor_residency/v2_matched_20260903
+InterC/D ItoMWr,4,S0.S0_I.CXL_W-nc_push,device,ItoMWr,none,S0,PRQ_NON_IOSF,S1,C15,318.913,317.074,319.196,1,RRQ,S0,122.796,1,,,572,570,+0.4,1,1,1,1,1,,log/breakdown_tor_residency/v2_matched_20260903
+InterC/D RdCurr,4,S0.S0_I.CXL_R-nc,device,RdCurr,none,S0,PRQ_NON_IOSF,S1,C15,151.326,150.878,152.03,1,RRQ,S0,93.013,1.01,,,463.5,465,-0.3,1,1,1,1,1,,log/breakdown_tor_residency/rdcurr_matched_20260916
+InterC/D RdOwn,4,S0.S0_I.CXL_R-owned,device,RdOwn,none,S0,PRQ_NON_IOSF,S1,C15,159.809,159.73,166.704,1,RRQ,S0,103.101,0.99,,,592,597,-0.8,1,1,1,1,1,,log/breakdown_tor_residency/v2_matched_20260903
+InterC/D RdOwnNoData,4,S0.S0_I.CXL_W-owned,device,RdOwnNoData,none,S0,PRQ_NON_IOSF,S1,C15,221.587,220.8,222.948,1,RRQ,S0,123.224,0.99,,,593.5,595,-0.3,1,1,1,1,1,,log/breakdown_tor_residency/v2_matched_20260903
+InterC/D RdShared,4,S0.S0_I.CXL_R-shared,device,RdShared,none,S0,PRQ_NON_IOSF,S1,C15,162.17,157.895,164.157,1,RRQ,S0,102.63,0.98,,,592,592,+0.0,1,1,1,1,1,,log/breakdown_tor_residency/v2_matched_20260903
+InterC/D WOWrInvF,4,S0.S0_I.CXL_W-nc,device,WOWrInvF,none,S0,PRQ_NON_IOSF,S1,C15,278.57,277.039,279.6,1,RRQ,S0,10.714,0.98,,,610,607,+0.5,1,1,1,1,1,,log/breakdown_tor_residency/v2_matched_20260903

@@ -1,0 +1,288 @@
+[
+  {
+    "style": "paper",
+    "width_in": 6.6,
+    "height_in": 8.620000000000001,
+    "font_size": 20.0,
+    "ink_overflow": [],
+    "scale": "true ns; insufficient-width digits omitted",
+    "bars": [
+      {
+        "topology": "ls_ls_m",
+        "op": "NC",
+        "measured_ns": 537.5,
+        "model_ns": 530.0,
+        "residual_ns": 7.5,
+        "hidden_head_ns": 200,
+        "full64_control_ns": 537.5,
+        "tor_residency_ns": null,
+        "prq_lo8_proxy_ns": 237.44217051630437
+      },
+      {
+        "topology": "ls_ls_m",
+        "op": "NCP",
+        "measured_ns": 740.0,
+        "model_ns": 619,
+        "residual_ns": 121.0,
+        "hidden_head_ns": 200,
+        "full64_control_ns": 385.0,
+        "tor_residency_ns": null,
+        "prq_lo8_proxy_ns": 389.63060461956525
+      },
+      {
+        "topology": "ls_none_i",
+        "op": "NC",
+        "measured_ns": 545.0,
+        "model_ns": 585.0,
+        "residual_ns": -40.0,
+        "hidden_head_ns": 200,
+        "full64_control_ns": 457.5,
+        "tor_residency_ns": null,
+        "prq_lo8_proxy_ns": 250.46085258152178
+      },
+      {
+        "topology": "ls_none_i",
+        "op": "NCP",
+        "measured_ns": 742.5,
+        "model_ns": 619,
+        "residual_ns": 123.5,
+        "hidden_head_ns": 200,
+        "full64_control_ns": 425.0,
+        "tor_residency_ns": null,
+        "prq_lo8_proxy_ns": 403.8931725543478
+      },
+      {
+        "topology": "ls_rs_m",
+        "op": "NC",
+        "measured_ns": 587.5,
+        "model_ns": 631.0,
+        "residual_ns": -43.5,
+        "hidden_head_ns": 200,
+        "full64_control_ns": 505.0,
+        "tor_residency_ns": null,
+        "prq_lo8_proxy_ns": 319.6789232336957
+      },
+      {
+        "topology": "ls_rs_m",
+        "op": "NCP",
+        "measured_ns": 785.0,
+        "model_ns": 683,
+        "residual_ns": 102.0,
+        "hidden_head_ns": 200,
+        "full64_control_ns": 462.5,
+        "tor_residency_ns": null,
+        "prq_lo8_proxy_ns": 473.8442595108696
+      },
+      {
+        "topology": "rs_none_i",
+        "op": "NC",
+        "measured_ns": 670.0,
+        "model_ns": 701.0,
+        "residual_ns": -31.0,
+        "hidden_head_ns": 200,
+        "full64_control_ns": 580.0,
+        "tor_residency_ns": null,
+        "prq_lo8_proxy_ns": 386.14308763586956
+      },
+      {
+        "topology": "rs_none_i",
+        "op": "NCP",
+        "measured_ns": 780.0,
+        "model_ns": 683,
+        "residual_ns": 97.0,
+        "hidden_head_ns": 200,
+        "full64_control_ns": 535.0,
+        "tor_residency_ns": null,
+        "prq_lo8_proxy_ns": 444.360988451087
+      },
+      {
+        "topology": "hdm_none_i",
+        "op": "NC",
+        "measured_ns": 552.5,
+        "model_ns": 622.0,
+        "residual_ns": -69.5,
+        "hidden_head_ns": 200,
+        "full64_control_ns": 472.5,
+        "tor_residency_ns": null,
+        "prq_lo8_proxy_ns": 11.840353260869566
+      },
+      {
+        "topology": "hdm_none_i",
+        "op": "NCP",
+        "measured_ns": 1292.5,
+        "model_ns": 922,
+        "residual_ns": 370.5,
+        "hidden_head_ns": 200,
+        "full64_control_ns": 657.5,
+        "tor_residency_ns": null,
+        "prq_lo8_proxy_ns": 945.3419667119565
+      },
+      {
+        "topology": "hdm_rs_m",
+        "op": "NC",
+        "measured_ns": 955.0,
+        "model_ns": 1024.0,
+        "residual_ns": -69.0,
+        "hidden_head_ns": 200,
+        "full64_control_ns": 890.0,
+        "tor_residency_ns": null,
+        "prq_lo8_proxy_ns": 432.29050611413044
+      },
+      {
+        "topology": "hdm_rs_m",
+        "op": "NCP",
+        "measured_ns": 1610.0,
+        "model_ns": 1324,
+        "residual_ns": 286.0,
+        "hidden_head_ns": 200,
+        "full64_control_ns": 978.75,
+        "tor_residency_ns": null,
+        "prq_lo8_proxy_ns": 1255.0616508152175
+      }
+    ],
+    "note": "Paper hides the shared 200 ns miss head; end labels retain raw task_cycles."
+  },
+  {
+    "style": "research",
+    "width_in": 6.6,
+    "height_in": 8.620000000000001,
+    "font_size": 20.0,
+    "ink_overflow": [],
+    "scale": "true ns; insufficient-width digits omitted",
+    "bars": [
+      {
+        "topology": "ls_ls_m",
+        "op": "NC",
+        "measured_ns": 537.5,
+        "model_ns": 530.0,
+        "residual_ns": 7.5,
+        "hidden_head_ns": 0,
+        "full64_control_ns": 537.5,
+        "tor_residency_ns": null,
+        "prq_lo8_proxy_ns": 237.44217051630437
+      },
+      {
+        "topology": "ls_ls_m",
+        "op": "NCP",
+        "measured_ns": 740.0,
+        "model_ns": 619,
+        "residual_ns": 121.0,
+        "hidden_head_ns": 0,
+        "full64_control_ns": 385.0,
+        "tor_residency_ns": null,
+        "prq_lo8_proxy_ns": 389.63060461956525
+      },
+      {
+        "topology": "ls_none_i",
+        "op": "NC",
+        "measured_ns": 545.0,
+        "model_ns": 585.0,
+        "residual_ns": -40.0,
+        "hidden_head_ns": 0,
+        "full64_control_ns": 457.5,
+        "tor_residency_ns": null,
+        "prq_lo8_proxy_ns": 250.46085258152178
+      },
+      {
+        "topology": "ls_none_i",
+        "op": "NCP",
+        "measured_ns": 742.5,
+        "model_ns": 619,
+        "residual_ns": 123.5,
+        "hidden_head_ns": 0,
+        "full64_control_ns": 425.0,
+        "tor_residency_ns": null,
+        "prq_lo8_proxy_ns": 403.8931725543478
+      },
+      {
+        "topology": "ls_rs_m",
+        "op": "NC",
+        "measured_ns": 587.5,
+        "model_ns": 631.0,
+        "residual_ns": -43.5,
+        "hidden_head_ns": 0,
+        "full64_control_ns": 505.0,
+        "tor_residency_ns": null,
+        "prq_lo8_proxy_ns": 319.6789232336957
+      },
+      {
+        "topology": "ls_rs_m",
+        "op": "NCP",
+        "measured_ns": 785.0,
+        "model_ns": 683,
+        "residual_ns": 102.0,
+        "hidden_head_ns": 0,
+        "full64_control_ns": 462.5,
+        "tor_residency_ns": null,
+        "prq_lo8_proxy_ns": 473.8442595108696
+      },
+      {
+        "topology": "rs_none_i",
+        "op": "NC",
+        "measured_ns": 670.0,
+        "model_ns": 701.0,
+        "residual_ns": -31.0,
+        "hidden_head_ns": 0,
+        "full64_control_ns": 580.0,
+        "tor_residency_ns": null,
+        "prq_lo8_proxy_ns": 386.14308763586956
+      },
+      {
+        "topology": "rs_none_i",
+        "op": "NCP",
+        "measured_ns": 780.0,
+        "model_ns": 683,
+        "residual_ns": 97.0,
+        "hidden_head_ns": 0,
+        "full64_control_ns": 535.0,
+        "tor_residency_ns": null,
+        "prq_lo8_proxy_ns": 444.360988451087
+      },
+      {
+        "topology": "hdm_none_i",
+        "op": "NC",
+        "measured_ns": 552.5,
+        "model_ns": 622.0,
+        "residual_ns": -69.5,
+        "hidden_head_ns": 0,
+        "full64_control_ns": 472.5,
+        "tor_residency_ns": null,
+        "prq_lo8_proxy_ns": 11.840353260869566
+      },
+      {
+        "topology": "hdm_none_i",
+        "op": "NCP",
+        "measured_ns": 1292.5,
+        "model_ns": 922,
+        "residual_ns": 370.5,
+        "hidden_head_ns": 0,
+        "full64_control_ns": 657.5,
+        "tor_residency_ns": null,
+        "prq_lo8_proxy_ns": 945.3419667119565
+      },
+      {
+        "topology": "hdm_rs_m",
+        "op": "NC",
+        "measured_ns": 955.0,
+        "model_ns": 1024.0,
+        "residual_ns": -69.0,
+        "hidden_head_ns": 0,
+        "full64_control_ns": 890.0,
+        "tor_residency_ns": null,
+        "prq_lo8_proxy_ns": 432.29050611413044
+      },
+      {
+        "topology": "hdm_rs_m",
+        "op": "NCP",
+        "measured_ns": 1610.0,
+        "model_ns": 1324,
+        "residual_ns": 286.0,
+        "hidden_head_ns": 0,
+        "full64_control_ns": 978.75,
+        "tor_residency_ns": null,
+        "prq_lo8_proxy_ns": 1255.0616508152175
+      }
+    ],
+    "note": "Paper hides the shared 200 ns miss head; end labels retain raw task_cycles."
+  }
+]

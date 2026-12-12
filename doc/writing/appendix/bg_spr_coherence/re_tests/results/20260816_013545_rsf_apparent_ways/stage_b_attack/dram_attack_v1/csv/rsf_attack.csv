@@ -1,0 +1,3 @@
+victim_id,victim_va,victim_pa,set,candidates,reps,slow_pct,mean_ns,med_ns,p90_ns,empty_slow_pct,delta_pp,label
+1,0x7a77b3201040,0x22a1c01040,empty,0,63,0.0,129,138,140,0.0,0.0,dram_attack_v1
+1,0x7a77b3201040,0x22a1c01040,aggregate,786432,63,0.0,138,138,164,0.0,0.0,dram_attack_v1

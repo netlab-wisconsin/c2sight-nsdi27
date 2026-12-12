@@ -1,0 +1,31 @@
+{
+ "generated_utc": "2026-09-02T21:46:01.753721+00:00",
+ "git_sha": "4761ca10",
+ "group_a": {
+  "figure_dir": "doc/writing/plots/re_appendix/a8_hitme_warm_cold",
+  "note": "socket-global M2M / iMC counters carry a +-0.6/op ambient floor; the warm side reads -0.34, which is zero measured through that subtraction",
+  "probe": "bin/hitme_warm_cold_probe --step1-local (dir-gating pair)",
+  "run": "doc/writing/plots/re_appendix/a8_hitme_warm_cold/runs/20260814_212434",
+  "sha256": "ae9a59de2a788645738e2b5f73979b5ad664f92efae4ff60bd991791aeb488f2",
+  "source": "doc/writing/plots/re_appendix/a8_hitme_warm_cold/data/a8_metrics.csv"
+ },
+ "group_b": {
+  "corner": "S1.S0_M.S1_R",
+  "figure_dir": "doc/writing/plots/path1/breakdown",
+  "gate_bits": [
+   "0",
+   "128",
+   "2",
+   "6"
+  ],
+  "gate_note": "three of the six reps carry non-zero gate_bits (2, 6, 128); they are kept, exactly as the breakdown figure that owns this freeze keeps them",
+  "reps": {
+   "absent": 3,
+   "present": 3
+  },
+  "sha256": "a1ecb185fe592d0c8f7dc5fecb82168df3ef4ae1f5e8ba9e84dce5f23006ea8d",
+  "source": "doc/writing/plots/path1/breakdown/data/fwd_result.csv",
+  "split": "hitme_hit >= 0.5, which is 3 reps each way; the hitme_verdict column would give 1 vs 3 and call two reps with hitme_hit 1.05 and 1.00 ambiguous"
+ },
+ "results_owner": "doc/opened_issues/fwd_hitme_breakdown/README.md and doc/writing/plots/re_appendix/a8_hitme_warm_cold/log.md"
+}

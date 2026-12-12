@@ -1,0 +1,26 @@
+{
+  "bars": [
+    "InterD RdCurr",
+    "InterC/D RdCurr"
+  ],
+  "corners": [
+    "S1.CXL_R-nc",
+    "S0.CXL_R-nc"
+  ],
+  "paths": {
+    "Path 2": [
+      "S1.CXL_R-nc"
+    ],
+    "Path 4": [
+      "S0.CXL_R-nc"
+    ]
+  },
+  "run_dir": "results/cacheline_state_lat_20260615_new_s_construction",
+  "measured_from": "chart/chart_I_R.csv median_ns, minus dropped_ns (3, the device bars' fe)",
+  "segments_from": "../hypothesis_segments.csv, the `crit` rows of the two bars: the RdShared chain without hmc_fill",
+  "chart_sha256": "d8fc81b42204653feca69b3d99cdefd5b018b004cfdfd58ce1dff449aab05a2d",
+  "hypothesis_sha256": "fd67aac5d2a89f903c74a8c92f12efac0d7408bb66dd0cf6fedfd88d81cbf2e4",
+  "frozen_utc": "2026-09-07T07:00:38Z",
+  "git_sha": "bd559c3772ae33d17e388333faf2e828967f5456",
+  "why": "the RdCurr bars asked for on 2026-09-07; this directory's own freeze until ../../path2/breakdown adopts the bar"
+}

@@ -1,0 +1,47 @@
+{
+  "imc_mux_estimate": {
+    "audit": "doc/opened_issues/host_bw_lat/imc_mux_audit.md",
+    "affected_runs_cited": [
+      "log/host_hdm_bw_lat/decomp1_occ",
+      "log/host_hdm_bw_lat/decomp1_ingress",
+      "log/host_hdm_bw_lat/decomp1_tor_drd"
+    ],
+    "reached_by": "the P2 `Host R (HDM)` bar, via _archive/path2_bw_lat_curve/data/breakdown_segments.csv",
+    "factor": 1.5,
+    "factor_is": "a model; raw/ never recorded the perf timing fields",
+    "drawn_here": "NOTHING affected.  Every segment of that bar is a TOR or ingress residency (occupancy / inserts inside one handle), which the audit measures as invariant to four significant figures across the fix",
+    "fixed_runs_cited": [
+      "log/host_bw_lat/decomp_s1mem_20260902_e2b_* (imc_mux_frac 0.66669)",
+      "log/host_bw_lat/decomp_s0mem_20260902_e2b_* (0.66667)",
+      "log/host_bw_lat/wbladder_s1mem_20260903_* (0.66673)",
+      "log/host_bw_lat/wbladder_s0mem_20260903_* (0.66674)"
+    ]
+  },
+  "generated_utc": "2026-09-03T07:40:48.826772Z",
+  "script": "doc/writing/plots/path1/queue_bar/extract_queue_bar.py",
+  "uncore_ghz": 2.3,
+  "imc_dclk_ghz_assumed": 2.4,
+  "work_order": "doc/writing/plots/2026-09-02-understanding-rev-figures-work-order.zh.md F5",
+  "sources": {
+    "path1": {
+      "doc/writing/plots/path1/bwlat/data/summary_ldir_intraC.csv": "15331d2fc818d8f48d6ad88b0bb00ee581ad08872db8cee496b5328dfdfad122",
+      "doc/writing/plots/path1/bwlat/data/unrel/summary_nc_ldir_interD.csv": "4d3c44ebc0ad63cbec2c333afd6910c9658dc6dcd6aef9433c1928147c66dd67"
+    },
+    "path2": {
+      "log/host_bw_lat/decomp_s1mem_20260902_e2b_analysis/decomp_summary.csv": "621ead2a20cd1ac27a729ca7064fde753961ac47d0558281249859d3a9e216c4",
+      "doc/writing/plots/_archive/path2_bw_lat_curve/data/breakdown_segments.csv": "f34f6392d43d51d8a88ff6d75c3edf9339ec4d04d463a8245278d9b8ed7b9b73",
+      "log/host_bw_lat/wbladder_s1mem_20260903_analysis/wr_decomp_summary.csv": "c9a4ae0b05d8e8c1ee87959c943669e9956f88b447dd40896fb3e8aa3ec747ee",
+      "doc/writing/plots/_archive/path2_bw_lat_curve/data/device_decomp.csv": "1d52ec4dcced9a0901538776abb94a185b967d20314d8a2da8eead63f477fa80"
+    },
+    "path3": {
+      "doc/writing/plots/path1/bwlat/data/summary_ldir_interC.csv": "f1af29c4d37ddc3f5a73e2877e6d3f4141008ed6d5303815512c8855b129b304",
+      "doc/writing/plots/path1/bwlat/data/unrel/summary_nc_ldir_interCD.csv": "61828d660968ed7555ccf438961662a9dfea649a509020e6477f50fb6bbb68f3"
+    },
+    "path4": {
+      "log/host_bw_lat/decomp_s0mem_20260902_e2b_analysis/decomp_summary.csv": "18eb2b9a51ee19bcfbec6b833cf53a3cd33d41a609c105de57bed87a9355fdd0",
+      "log/host_bw_lat/wbladder_s0mem_20260903_analysis/wr_decomp_summary.csv": "9dc9c29a120472422651d14d31b6a9d199f6fc601fc88484e143967994c068d9"
+    }
+  },
+  "git_sha": "685d957b",
+  "git_dirty": true
+}

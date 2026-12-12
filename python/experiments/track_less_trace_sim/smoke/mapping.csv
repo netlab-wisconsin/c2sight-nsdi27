@@ -1,0 +1,41 @@
+row_id,block,model_metric,model_socket,model_class,site,pmon_expr,relation,unit,tol,witness,applies,note
+M01,A,tor_alloc.count,req,PRQ,req_cha,tor_ins_prq,count,per_op,0.15,pmon_hard,all,ds 5.1 row 1; also the G1 self-check
+M02,A,tor_residency.mean,req,PRQ,req_cha,ratio:tor_occ_prq/tor_ins_prq,residency,ns,20,pmon_hard,all,anchor R_req
+M03,A,tor_alloc.count,home,RRQ,home_cha,tor_ins_rrq_any,count,per_op,0.15,pmon_hard,far,PASS_P; RRQ needs TOR_XTRA_NOFILT
+M04,A,tor_residency.mean,home,RRQ,home_cha,ratio:tor_occ_rrq_any/tor_ins_rrq_any,residency,ns,20,pmon_hard,far,anchor R_home
+M05,A,tor_alloc.count,other,IPQ,other_cha,tor_ins_ipq,count,per_op,0.15,pmon_hard,all,ds E1 lives here
+M06,A,tor_residency.mean,other,IPQ,other_cha,ratio:tor_occ_ipq/tor_ins_ipq,residency,ns,20,pmon_rec,all,the model IPQ residency is one leg of a UPI round trip and is not calibrated on its own
+M07,A,dir_lookup.count,home,,home_cha,dir_lookup_snp+dir_lookup_nosnp,count,per_op,0.15,pmon_hard,all,the model does not split snp/nosnp; both halves are recorded by M17/M18
+M08,A,dir_update.count,home,,home_cha,dir_update,count,per_op,0.15,pmon_rec,all,ds E3: CHA DIR_UPDATE reads ~0 even on a host write control; needs an M2M pass to become hard
+M09,A,imc_read.count,home,,home_imc,,count,per_op,0.15,none,all,ds D6/E6: no per-op iMC read witness before Phase B
+M10,A,imc_write-imc_write@metadata,home,,home_imc,imc_writes,count,per_op,0.15,pmon_hard,all,CHA IMC_WRITES_COUNT (verified live on WOWrInvF) sees CHA-issued writes (cause data or shared = data+dir); the far E/M fill's directory-only write (D8 rev 2026-09-08; model cause `metadata`) is an iMC-internal RMW it cannot see and is subtracted
+M10s,A,imc_write@metadata,home,metadata,home_imc,,record,per_op,,none,all,the far E/M fill's directory-only write (D8 rev): no CHA counter; socket-wide imc_cas_wr / imc_cas_rd_uf are the only witnesses (pmon_rec, Phase B Task 5)
+M11,A,sf_lookup.count,req,,req_cha,,count,per_op,0.15,none,all,structural 1/op; no CHA event counts an SF lookup
+M12,A,sf_insert.count+sf_update.count,req,,req_cha,,count,per_op,0.15,none,all,ds D7: the only witness is block C; unknown until Phase B
+M13,A,llc_lookup.count,home,,home_cha,llc_s+llc_e+llc_m+llc_f,count,per_op,0.15,pmon_rec,all,LLC_LOOKUP state filters count HITS; a cold line has none, so this cannot witness a lookup
+M14,A,llc_deposit.count,req,,req_cha,,count,per_op,0.15,none,all,ds 5.1: indirect, via block C C6/C12
+M15,A,rsf_lookup.count,home,,home_cha,,count,per_op,0.15,none,far,RSF has no PMON at all (model blind spot 7)
+M16,A,rsf_insert.count,home,,home_cha,,count,per_op,0.15,none,far,RSF has no PMON at all (model blind spot 7)
+M17,A,,na,,home_cha,dir_lookup_snp,record,per_op,,pmon_rec,all,the snp half of M07
+M18,A,,na,,home_cha,dir_lookup_nosnp,record,per_op,,pmon_rec,all,the nosnp half of M07; ds E11 reads this on block C
+M19,A,,na,,home_cha,osb_bcst,record,per_op,,pmon_rec,all,ds E1: the home's opportunistic snoop broadcast; the model has no node for it
+M20,A,,na,,home_cha,snoops_sent_all,record,per_op,,pmon_rec,all,ds E1
+M21,A,,na,,home_cha,snoop_resp_lnd,record,per_op,,pmon_rec,all,ds E1
+M22,A,,na,,home_cha,req_rd_local,record,per_op,,pmon_rec,all,opcode discriminator, not a traffic count
+M23,A,,na,,home_cha,req_rd_remote,record,per_op,,pmon_rec,all,opcode discriminator
+M24,A,,na,,home_cha,req_wr_local,record,per_op,,pmon_rec,all,opcode discriminator
+M25,A,,na,,home_cha,req_wr_remote,record,per_op,,pmon_rec,all,opcode discriminator
+M26,A,,na,,home_cha,hitme_lookup,record,per_op,,pmon_rec,all,v1 does not model HitMe
+M27,A,,na,,home_cha,hitme_hit,record,per_op,,pmon_rec,all,v1 does not model HitMe
+M28,A,,na,,home_cha,sf_h,record,per_op,,pmon_rec,all,v1 does not model HitMe
+M29,A,access_latency.mean,na,all,na,e2e_median_ns,e2e,ns,e2e,pmon_hard,all,same gate as the anchor test
+M30,A,,na,,other_cha,tor_ipq,record,per_op,,pmon_rec,all,ds E1 cross-check: the unfiltered IPQ occupancy class at the non-home socket
+C01,C,sf_insert,req,,req_cha,sf_s+sf_e+sf_h,count,per_op,0.15,pmon_hard,all,block C witness 1: an LLC_LOOKUP that HIT an existing SF entry
+C02,C,sf_insert,req,,home_cha,snoops_sent_all,count,per_op,0.15,pmon_hard,all,block C witness 2: the home sent the device a snoop
+C03,C,sf_insert,req,,na,clst_h2d_per_op,count,per_op,0.15,pmon_hard,all,block C witness 3: the FPGA saw the H2D snoop
+C04,C,,na,,home_cha,dir_lookup_snp,record,per_op,,pmon_rec,far,ds E11 / C-model D8: the memory directory found the LS copy
+C05,C,,na,,home_cha,dir_lookup_nosnp,record,per_op,,pmon_rec,far,ds E11 / C-model D8: the directory did NOT, so something else tracked it
+C06,C,,na,,home_cha,llc_m,record,per_op,,pmon_rec,all,ds E10: after ItoMWr the line should be M in the LS LLC
+C07,C,,na,,home_cha,sf_s,record,per_op,,pmon_rec,all,which SF state the entry landed in (recorded, never judged)
+C08,C,,na,,home_cha,sf_e,record,per_op,,pmon_rec,all,which SF state the entry landed in (recorded, never judged)
+C09,C,access_latency.mean,na,all,na,e2e_median_ns,record,ns,,pmon_rec,all,the timed op is a HOST read; the model has no host requester, so this is recorded only

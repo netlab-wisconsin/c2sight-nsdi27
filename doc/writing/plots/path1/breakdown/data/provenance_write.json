@@ -1,0 +1,52 @@
+{
+ "run_id": "cacheline_state_lat_20260615_new_s_construction",
+ "run_dir": "results/cacheline_state_lat_20260615_new_s_construction",
+ "git_sha": "685d957bd2e9efa8d794ef93e46d822d619c67dd",
+ "sources": [
+  {
+   "path": "results/cacheline_state_lat_20260615_new_s_construction/chart/chart_M_W.csv",
+   "sha256": "3f5b4b5ea408e091e482ea09961500eff1292d3c73eb4da34a43f5916fd0bbcf"
+  }
+ ],
+ "spec": "understanding/log.md D8c + D8d (the ExtCmp round trip, 2026-09-03)",
+ "wowrinvf_recipe": {
+  "path1": "push 56 + CXL Cross 168 (the data-and-ExtCmp round trip); Mem Wr 50 as a parallel strip from the end of Snp",
+  "path3": "GDir Update 50 (D8i) + push 56; Mem Wr 50 as a parallel strip from the end of the GDir Update; the round trip is hidden under the far snoop and not drawn"
+ },
+ "opcodes": [
+  "ItoMWr",
+  "WOWrInvF",
+  "RdOwnNoData"
+ ],
+ "canon": {
+  "mem_wr": 50,
+  "hmc_install": 85,
+  "push": 56.0,
+  "gdir_upd": 50
+ },
+ "gdir_update": {
+  "ns": 50,
+  "bars": "the three Path-3 device write bars (and InterC/D RdShared via reduce_fwd_hitme); not RdOwn, not the host bars, not Path 1",
+  "recipe": "canon event 11-12 (one exposed DRAM write), not fitted",
+  "evidence": "doc/opened_issues/path3_holder_writeback.md",
+  "named": "2026-09-03, user (D8i)"
+ },
+ "derived_from_read_charts": {
+  "hmc_rd": 120.0,
+  "link": 168.0,
+  "note": "run-internal differentials, identical to the read bars'"
+ },
+ "segments_from": "extract_write_data.py (canon event_latency.md s5)",
+ "dev_data_push": {
+  "ns": 56.0,
+  "anchor_bar": "InterD ItoMWr",
+  "anchor_corner": "S1.S1_M.CXL_W-nc_push",
+  "recipe": "full - DEV_DROP(3) - (hmc_rd + link + T_TOR + T_SNP)",
+  "cross_check_ns": 57.0,
+  "cross_check": "install_m - (S1.S1_M.CXL_R-shared - S1.S1_M.CXL_W-nc_push), drop-independent",
+  "named": "2026-09-02, user (was the unnamed residual block)"
+ },
+ "dev_drop_ns": 3,
+ "host_drop_ns": 25,
+ "mapping_epoch": null
+}

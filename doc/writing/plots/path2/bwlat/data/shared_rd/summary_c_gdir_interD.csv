@@ -1,0 +1,6 @@
+row,curve,hint,rung,press_k,achieved_bw_gb_s_median,achieved_bw_gb_s_p25,achieved_bw_gb_s_p75,press_cover_median,lat_p50_ns_median,lat_p50_ns_p25,lat_p50_ns_p75,lat_samp_p25_ns,lat_samp_p50_ns,lat_samp_p75_ns,lat_samp_n,lat_p95_ns_median,press_lead_min_b_median,win_kept_median,reps,invalid,run_ids,lat_mean_ns_median
+gdir_interD,shared_rd,c,off,0,0.0000,0.0000,0.0000,0.0000,873.3,873.3,873.3,807.5,873.3,875.4,4500,878.1,0,1500,3,0,dev_gdir_gdir_interD_shared_shared_main_20260821_1738,810.9
+gdir_interD,shared_rd,c,1,1,0.0811,0.0811,0.0811,1.0000,779.5,764.8,794.1,748.0,806.7,809.8,3000,843.4,131072,1500,2,1,dev_gdir_gdir_interD_shared_shared_main_20260821_1738,758.0
+gdir_interD,shared_rd,c,2,2,0.0405,0.0405,0.0405,0.5000,815.4,814.8,843.6,806.9,856.6,874.8,4500,877.3,262272,1500,3,0,dev_gdir_gdir_interD_shared_shared_main_20260821_1738,828.5
+gdir_interD,shared_rd,c,4,4,0.0183,0.0183,0.0183,0.2500,808.7,808.4,809.0,752.0,808.7,874.6,3030,876.7,245312,1009,3,0,dev_gdir_gdir_interD_shared_shared_main_20260821_1738,795.7
+gdir_interD,shared_rd,c,8,8,0.0122,0.0122,0.0122,0.1250,870.6,856.7,870.9,806.9,870.6,874.8,2989,877.3,262080,997,3,0,dev_gdir_gdir_interD_shared_shared_main_20260821_1738,824.2

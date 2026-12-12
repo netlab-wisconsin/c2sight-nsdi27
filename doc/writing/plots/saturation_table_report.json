@@ -1,0 +1,584 @@
+{
+  "3": {
+    "path": "3",
+    "sources": [
+      "doc/writing/plots/path1/saturation/data/host_curves.csv",
+      "doc/writing/plots/path1/saturation/data/host_curves_wr.csv",
+      "doc/writing/plots/path1/saturation/data/device_op_saturation.csv",
+      "doc/writing/plots/path1/saturation/data/partial_write_saturation.csv"
+    ],
+    "rows": [
+      {
+        "condition": null,
+        "op": "RdS",
+        "cells": {
+          "GB/s": "8.6"
+        },
+        "payload_bytes": 64
+      },
+      {
+        "condition": null,
+        "op": "RdC",
+        "cells": {
+          "GB/s": "50.5"
+        },
+        "payload_bytes": 64
+      },
+      {
+        "condition": null,
+        "op": "RdO",
+        "cells": {
+          "GB/s": "8.5"
+        },
+        "payload_bytes": 64
+      },
+      {
+        "condition": null,
+        "op": "RdOND",
+        "cells": {
+          "GB/s": "10.5"
+        },
+        "payload_bytes": 64
+      },
+      {
+        "condition": null,
+        "op": "WrInv",
+        "cells": {
+          "GB/s": "25.0"
+        },
+        "payload_bytes": 63
+      },
+      {
+        "condition": null,
+        "op": "ItoMWr",
+        "cells": {
+          "GB/s": "45.9"
+        },
+        "payload_bytes": 64
+      },
+      {
+        "condition": null,
+        "op": "WOWrInv",
+        "cells": {
+          "GB/s": "24.8"
+        },
+        "payload_bytes": 63
+      },
+      {
+        "condition": null,
+        "op": "WOWrInvF",
+        "cells": {
+          "GB/s": "25.2"
+        },
+        "payload_bytes": 64
+      }
+    ],
+    "table_width_in": 2.9349999999999996,
+    "canvas_height_in": 3.6479999999999997,
+    "host_box_right": 0.5351515151515152,
+    "table_left": 0.5503030303030303,
+    "units": "useful GB/s",
+    "y_limit_own": [
+      0.0,
+      125.0
+    ],
+    "y_limit_used": [
+      0.0,
+      200.0
+    ],
+    "maxima": [
+      {
+        "series": "InterC R",
+        "threads": 12,
+        "gb_s": 93.791,
+        "labelled": true
+      },
+      {
+        "series": "InterC W",
+        "threads": 16,
+        "gb_s": 44.248,
+        "labelled": true
+      }
+    ],
+    "text_size_pt": 26.0,
+    "text_to_curve_gap_pt": 3.022479679999985,
+    "legend": "inset",
+    "original_stem": "path3_bw_saturation"
+  },
+  "hb": {
+    "path": "hb",
+    "sources": [
+      "doc/writing/plots/host_bias/saturation/data/host_curves.csv",
+      "doc/writing/plots/host_bias/saturation/data/device_marks.csv",
+      "doc/writing/plots/host_bias/saturation/data/partial_write_saturation.csv"
+    ],
+    "rows": [
+      {
+        "condition": "HDM\nM",
+        "op": "RdC",
+        "cells": {
+          "BW (GB/s)": "8.2"
+        },
+        "payload_bytes": 64
+      },
+      {
+        "condition": "HDM\nM",
+        "op": "WrInv",
+        "cells": {
+          "BW (GB/s)": "1.1"
+        },
+        "payload_bytes": 63
+      },
+      {
+        "condition": "HDM\nM",
+        "op": "ItoMWr",
+        "cells": {
+          "BW (GB/s)": "12.2"
+        },
+        "payload_bytes": 64
+      },
+      {
+        "condition": "HDM\nM",
+        "op": "WOWrInv",
+        "cells": {
+          "BW (GB/s)": "1.1"
+        },
+        "payload_bytes": 63
+      },
+      {
+        "condition": "HDM\nM",
+        "op": "WOWrInvF",
+        "cells": {
+          "BW (GB/s)": "9.7"
+        },
+        "payload_bytes": 64
+      },
+      {
+        "condition": "HDM\nI",
+        "op": "RdC",
+        "cells": {
+          "BW (GB/s)": "19.6"
+        },
+        "payload_bytes": 64
+      },
+      {
+        "condition": "HDM\nI",
+        "op": "WrInv",
+        "cells": {
+          "BW (GB/s)": "1.2"
+        },
+        "payload_bytes": 63
+      },
+      {
+        "condition": "HDM\nI",
+        "op": "ItoMWr",
+        "cells": {
+          "BW (GB/s)": "15.4"
+        },
+        "payload_bytes": 64
+      },
+      {
+        "condition": "HDM\nI",
+        "op": "WOWrInv",
+        "cells": {
+          "BW (GB/s)": "1.2"
+        },
+        "payload_bytes": 63
+      },
+      {
+        "condition": "HDM\nI",
+        "op": "WOWrInvF",
+        "cells": {
+          "BW (GB/s)": "17.0"
+        },
+        "payload_bytes": 64
+      },
+      {
+        "condition": "DRAM\nM",
+        "op": "RdC",
+        "cells": {
+          "BW (GB/s)": "30.6"
+        },
+        "payload_bytes": 64
+      },
+      {
+        "condition": "DRAM\nM",
+        "op": "WrInv",
+        "cells": {
+          "BW (GB/s)": "24.3"
+        },
+        "payload_bytes": 63
+      },
+      {
+        "condition": "DRAM\nM",
+        "op": "ItoMWr",
+        "cells": {
+          "BW (GB/s)": "32.0"
+        },
+        "payload_bytes": 64
+      },
+      {
+        "condition": "DRAM\nM",
+        "op": "WOWrInv",
+        "cells": {
+          "BW (GB/s)": "24.4"
+        },
+        "payload_bytes": 63
+      },
+      {
+        "condition": "DRAM\nM",
+        "op": "WOWrInvF",
+        "cells": {
+          "BW (GB/s)": "25.1"
+        },
+        "payload_bytes": 64
+      }
+    ],
+    "table_width_in": 3.0675,
+    "canvas_height_in": 5.1,
+    "host_box_right": 0.5150757575757576,
+    "table_left": 0.5302272727272728,
+    "units": "useful GB/s",
+    "y_limit_own": [
+      0.0,
+      75.0
+    ],
+    "y_limit_used": [
+      0.0,
+      75.0
+    ],
+    "maxima": [
+      {
+        "series": "HDM M",
+        "threads": 7,
+        "gb_s": 19.143
+      },
+      {
+        "series": "HDM I",
+        "threads": 7,
+        "gb_s": 19.202
+      },
+      {
+        "series": "DRAM M",
+        "threads": 11,
+        "gb_s": 47.095
+      }
+    ],
+    "text_size_pt": 20.0,
+    "text_to_curve_gap_pt": 2.0092800000000146,
+    "original_stem": "hb_bw_saturation"
+  },
+  "2": {
+    "path": "2",
+    "sources": [
+      "doc/writing/plots/path2/saturation/data/host_selfload.csv",
+      "doc/writing/plots/path2/saturation/data/device_op_saturation.csv",
+      "doc/writing/plots/path2/saturation/data/partial_write_saturation.csv"
+    ],
+    "rows": [
+      {
+        "condition": null,
+        "op": "RdS",
+        "cells": {
+          "GB/s": "8.1"
+        },
+        "payload_bytes": 64
+      },
+      {
+        "condition": null,
+        "op": "RdC",
+        "cells": {
+          "GB/s": "51.0"
+        },
+        "payload_bytes": 64
+      },
+      {
+        "condition": null,
+        "op": "RdO",
+        "cells": {
+          "GB/s": "8.1"
+        },
+        "payload_bytes": 64
+      },
+      {
+        "condition": null,
+        "op": "RdOND",
+        "cells": {
+          "GB/s": "9.8"
+        },
+        "payload_bytes": 64
+      },
+      {
+        "condition": null,
+        "op": "WrInv",
+        "cells": {
+          "GB/s": "25.1"
+        },
+        "payload_bytes": 63
+      },
+      {
+        "condition": null,
+        "op": "ItoMWr",
+        "cells": {
+          "GB/s": "46.8"
+        },
+        "payload_bytes": 64
+      },
+      {
+        "condition": null,
+        "op": "WOWrInv",
+        "cells": {
+          "GB/s": "25.1"
+        },
+        "payload_bytes": 63
+      },
+      {
+        "condition": null,
+        "op": "WOWrInvF",
+        "cells": {
+          "GB/s": "25.5"
+        },
+        "payload_bytes": 64
+      }
+    ],
+    "table_width_in": 2.9349999999999996,
+    "canvas_height_in": 3.96,
+    "host_box_right": 0.5351515151515152,
+    "table_left": 0.5503030303030303,
+    "units": "useful GB/s",
+    "y_limit_own": [
+      0.0,
+      220.0
+    ],
+    "y_limit_used": [
+      0.0,
+      220.0
+    ],
+    "maxima": [
+      {
+        "series": "IntraC R",
+        "threads": 16,
+        "gb_s": 137.4242,
+        "labelled": true
+      },
+      {
+        "series": "IntraC NT W",
+        "threads": 6,
+        "gb_s": 117.5052,
+        "labelled": false
+      }
+    ],
+    "text_size_pt": 26.0,
+    "text_to_curve_gap_pt": 4.149999999999992,
+    "legend": "strip",
+    "original_stem": "path2_bw_saturation"
+  },
+  "4": {
+    "path": "4",
+    "sources": [
+      "doc/writing/plots/path2/saturation/data/host_selfload.csv",
+      "doc/writing/plots/path2/saturation/data/device_op_saturation.csv",
+      "doc/writing/plots/path2/saturation/data/partial_write_saturation.csv"
+    ],
+    "rows": [
+      {
+        "condition": null,
+        "op": "RdS",
+        "cells": {
+          "GB/s": "8.1"
+        },
+        "payload_bytes": 64
+      },
+      {
+        "condition": null,
+        "op": "RdC",
+        "cells": {
+          "GB/s": "50.9"
+        },
+        "payload_bytes": 64
+      },
+      {
+        "condition": null,
+        "op": "RdO",
+        "cells": {
+          "GB/s": "8.1"
+        },
+        "payload_bytes": 64
+      },
+      {
+        "condition": null,
+        "op": "RdOND",
+        "cells": {
+          "GB/s": "9.9"
+        },
+        "payload_bytes": 64
+      },
+      {
+        "condition": null,
+        "op": "WrInv",
+        "cells": {
+          "GB/s": "25.1"
+        },
+        "payload_bytes": 63
+      },
+      {
+        "condition": null,
+        "op": "ItoMWr",
+        "cells": {
+          "GB/s": "38.1"
+        },
+        "payload_bytes": 64
+      },
+      {
+        "condition": null,
+        "op": "WOWrInv",
+        "cells": {
+          "GB/s": "25.0"
+        },
+        "payload_bytes": 63
+      },
+      {
+        "condition": null,
+        "op": "WOWrInvF",
+        "cells": {
+          "GB/s": "25.5"
+        },
+        "payload_bytes": 64
+      }
+    ],
+    "table_width_in": 2.9349999999999996,
+    "canvas_height_in": 3.96,
+    "host_box_right": 0.5351515151515152,
+    "table_left": 0.5503030303030303,
+    "units": "useful GB/s",
+    "y_limit_own": [
+      0.0,
+      155.0
+    ],
+    "y_limit_used": [
+      0.0,
+      155.0
+    ],
+    "maxima": [
+      {
+        "series": "InterC R",
+        "threads": 31,
+        "gb_s": 96.0059,
+        "labelled": true
+      },
+      {
+        "series": "InterC NT W",
+        "threads": 6,
+        "gb_s": 94.8042,
+        "labelled": false
+      }
+    ],
+    "text_size_pt": 26.0,
+    "text_to_curve_gap_pt": 4.149999999999992,
+    "legend": "strip",
+    "original_stem": "path4_bw_saturation"
+  },
+  "1": {
+    "path": "1",
+    "sources": [
+      "doc/writing/plots/path1/saturation/data/host_curves.csv",
+      "doc/writing/plots/path1/saturation/data/host_curves_wr.csv",
+      "doc/writing/plots/path1/saturation/data/device_op_saturation.csv",
+      "doc/writing/plots/path1/saturation/data/partial_write_saturation.csv"
+    ],
+    "rows": [
+      {
+        "condition": null,
+        "op": "RdS",
+        "cells": {
+          "GB/s": "8.6"
+        },
+        "payload_bytes": 64
+      },
+      {
+        "condition": null,
+        "op": "RdC",
+        "cells": {
+          "GB/s": "50.6"
+        },
+        "payload_bytes": 64
+      },
+      {
+        "condition": null,
+        "op": "RdO",
+        "cells": {
+          "GB/s": "8.5"
+        },
+        "payload_bytes": 64
+      },
+      {
+        "condition": null,
+        "op": "RdOND",
+        "cells": {
+          "GB/s": "10.3"
+        },
+        "payload_bytes": 64
+      },
+      {
+        "condition": null,
+        "op": "WrInv",
+        "cells": {
+          "GB/s": "24.9"
+        },
+        "payload_bytes": 63
+      },
+      {
+        "condition": null,
+        "op": "ItoMWr",
+        "cells": {
+          "GB/s": "46.4"
+        },
+        "payload_bytes": 64
+      },
+      {
+        "condition": null,
+        "op": "WOWrInv",
+        "cells": {
+          "GB/s": "24.9"
+        },
+        "payload_bytes": 63
+      },
+      {
+        "condition": null,
+        "op": "WOWrInvF",
+        "cells": {
+          "GB/s": "25.3"
+        },
+        "payload_bytes": 64
+      }
+    ],
+    "table_width_in": 2.9349999999999996,
+    "canvas_height_in": 3.8,
+    "host_box_right": 0.5351515151515152,
+    "table_left": 0.5503030303030303,
+    "units": "useful GB/s",
+    "y_limit_own": [
+      0.0,
+      300.0
+    ],
+    "y_limit_used": [
+      0.0,
+      474.0
+    ],
+    "maxima": [
+      {
+        "series": "IntraC R",
+        "threads": 14,
+        "gb_s": 247.442
+      },
+      {
+        "series": "IntraC W",
+        "threads": 16,
+        "gb_s": 63.387
+      }
+    ],
+    "text_size_pt": 26.0,
+    "text_to_curve_gap_pt": 4.149999999999992,
+    "original_stem": "path1_bw_saturation"
+  }
+}

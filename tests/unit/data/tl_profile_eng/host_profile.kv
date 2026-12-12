@@ -1,0 +1,36 @@
+# tests/unit/data/tl_profile_eng/host_profile.kv -- the engine unit tests'
+# host.  Every service latency in modules.csv is a round cycle count so the
+# expected tick of every event can be worked out by hand.  NOT a model of the rig.
+schema_version=1
+profile_id=test_eng
+n_cha_ls=4
+n_cha_rs=4
+n_imc_ls=2
+n_imc_rs=2
+sf_sets=4
+sf_ways=2
+sf_replacement=lru
+sf_seed=1
+llc_sets=2
+llc_ways=2
+llc_replacement=lru
+dir_update_on_device_fill=0
+dir_clear_on_clean_evict=0
+page_map=identity
+page_bytes=4096
+page_seed=1
+pa_bits=36
+cha_map=mod
+cha_seed=1
+sf_set_map=mod
+imc_interleave_bytes=256
+tor_capacity_mode=unbounded
+transport_mode=delay_only
+device_ways=4
+device_replacement=lru
+predictor_entries=1024
+promotion_threshold=2
+counter_max=3
+predictor_seed=11
+predictor_epoch_cycles=0
+predictor_epoch_clock=uncore

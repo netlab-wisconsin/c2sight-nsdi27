@@ -1,0 +1,28 @@
+{
+  "figure": "overview/ws_hierarchy",
+  "schema": 1,
+  "runs": [
+    "log/ws_hierarchy/20260903_045219",
+    "log/ws_hierarchy/20260903_p256_512"
+  ],
+  "device_bw_source": "log/dualport_rerun/F3_20260814_010708 (ports=2, hint=shared), frozen by mod_sf/saturation on 2026-08-14 and copied verbatim",
+  "git_sha": "685d957bd2e9efa8d794ef93e46d822d619c67dd",
+  "sources_sha256": {
+    "log/ws_hierarchy/20260903_045219/host_lat_dram_s0/result.csv": "299185df7c3f2c526f492f6f53bdcfaa5b0be951a44cb1560a7c47fc56435659",
+    "log/ws_hierarchy/20260903_045219/host_lat_dram_s1/result.csv": "00979e4a0e1ab77e0853854f1991822508c5bf1ee3d03aa865ef7cf0fc418ed3",
+    "log/ws_hierarchy/20260903_045219/device_lat.csv": "f767f10001fca5db72916136ea58c118d321ecf2a462e6eed8eb2bed4a0ef110",
+    "log/ws_hierarchy/20260903_045219/device_lat_ctrl.csv": "23e925429400ae8b781436746ccf40d6af79f6f00e8e1dee3a9a0d0023eff345",
+    "log/ws_hierarchy/20260903_045219/host_bw.csv": "39554da832cadfa73696a3063e8c82af371842fcaaaf4ec0b70f41c47e850d97",
+    "log/ws_hierarchy/20260903_045219/manifest.json": "5b5fb827fd96caaa4d790ea34e238ccfba066b14022d7c08e7806fe393300660",
+    "log/ws_hierarchy/20260903_p256_512/host_bw.csv": "caeadf22aa47c065239d967961d99ad91017ab0d85e43da1fd315d2e9d6d4109",
+    "log/ws_hierarchy/20260903_p256_512/manifest.json": "3723dacb1804a030c0d5209d0ca86ae52314779ce0953aadcd9432d52f58948e",
+    "doc/writing/plots/_archive/ws_residency/data/device_ws_ladder.csv": "e0f01bbf5c28f2e66804c425da28527c2f00b33c81565870b3455502cbefd6bf"
+  },
+  "units": {
+    "latency": "ns (host: TSC frame; device: FPGA 400 MHz frame)",
+    "bandwidth": "GB/s decimal (host CSV GiB/s x 1.073741824)"
+  },
+  "gates": {
+    "device_lat.duty": 0.99
+  }
+}

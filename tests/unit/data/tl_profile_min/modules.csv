@@ -1,0 +1,6 @@
+module_id,socket,instance,queue_group,service_kind,operation,latency_value,latency_unit,source_clock_hz,enqueue_interval_cycles,dequeue_interval_cycles,evidence,source_path,source_key,notes
+host_ingress,both,cha*,ingress_prq,queued,prq,22,ns,,1,1,derived,doc/writing/plots/breakdown/path13/data/path1_segments.csv,bucket=tor,TOR pipe
+imc_read,both,imc*,imc_rd,queued,read,67,ns,,1,1,derived,doc/writing/plots/breakdown/hypothesis_segments.csv,bucket=gdir,DRAM read incl. dir bits
+cxl_d2h,LS,link,,delay_only,cross,45,ns,,,,derived,doc/writing/plots/breakdown/hypothesis_segments.csv,bucket=link,
+upi_ls2rs,both,upi,,delay_only,cross,77,cycles,2300000000,,,derived,doc/writing/plots/breakdown/path13/data/provenance_tor.json,uncore_ghz=2.3,clock-label conflict D5
+llc_service,both,cha*,llc,queued,deposit,,ns,,1,1,unknown,,,fixture: an unknown row to test TL_LAT_UNKNOWN

@@ -1,0 +1,97 @@
+arm,detail,requester,target,ws_bytes,ports,generator_limited,reps,mops_median,mops_min,mops_max,gibs_median,gibs_min,gibs_max,duty_min,cas_rd_per_op_median,cas_rd_per_op_min,cas_rd_per_op_max
+inter-device,device -> LS DRAM (crosses CXL),device_shared,dram_s1,4096,1,1,1,230.624,230.624,230.624,13.7463,13.7463,13.7463,0.0358,0.0061,0.0061,0.0061
+inter-device,device -> LS DRAM (crosses CXL),device_shared,dram_s1,8192,1,1,1,292.565,292.565,292.565,17.4383,17.4383,17.4383,0.0566,-0.0534,-0.0534,-0.0534
+inter-device,device -> LS DRAM (crosses CXL),device_shared,dram_s1,16384,1,1,1,337.949,337.949,337.949,20.1433,20.1433,20.1433,0.0883,0.005,0.005,0.005
+inter-device,device -> LS DRAM (crosses CXL),device_shared,dram_s1,32768,1,1,1,366.364,366.364,366.364,21.837,21.837,21.837,0.2063,0.0003,0.0003,0.0003
+inter-device,device -> LS DRAM (crosses CXL),device_shared,dram_s1,49152,1,1,1,376.927,376.927,376.927,22.4666,22.4666,22.4666,0.3009,-0.0003,-0.0003,-0.0003
+inter-device,device -> LS DRAM (crosses CXL),device_shared,dram_s1,65536,1,1,2,382.44,382.44,382.44,22.7952,22.7952,22.7952,0.2893,0.006,0.0022,0.0097
+inter-device,device -> LS DRAM (crosses CXL),device_shared,dram_s1,98304,1,1,1,388.114,388.114,388.114,23.1334,23.1334,23.1334,0.5667,-0.009,-0.009,-0.009
+inter-device,device -> LS DRAM (crosses CXL),device_shared,dram_s1,131072,1,1,1,391.014,391.014,391.014,23.3062,23.3062,23.3062,0.6926,0.0089,0.0089,0.0089
+inter-device,device -> LS DRAM (crosses CXL),device_shared,dram_s1,196608,1,0,1,393.954,393.954,393.954,23.4815,23.4815,23.4815,0.9971,0.0014,0.0014,0.0014
+inter-device,device -> LS DRAM (crosses CXL),device_shared,dram_s1,262144,1,0,1,395.438,395.438,395.438,23.5699,23.5699,23.5699,0.9989,-0.0003,-0.0003,-0.0003
+inter-device,device -> LS DRAM (crosses CXL),device_shared,dram_s1,393216,1,0,1,181.63,181.63,181.63,10.826,10.826,10.826,0.9998,0.6372,0.6372,0.6372
+inter-device,device -> LS DRAM (crosses CXL),device_shared,dram_s1,524288,1,0,1,143.703,143.703,143.703,8.5654,8.5654,8.5654,0.9999,0.8502,0.8502,0.8502
+inter-device,device -> LS DRAM (crosses CXL),device_shared,dram_s1,1048576,1,0,1,127.346,127.346,127.346,7.5904,7.5904,7.5904,1.0,0.9955,0.9955,0.9955
+inter-device,device -> LS DRAM (crosses CXL),device_shared,dram_s1,2097152,1,0,2,127.048,127.032,127.064,7.5727,7.5717,7.5736,1.0,1.036,1.0002,1.0718
+inter-device,device -> LS DRAM (crosses CXL),device_shared,dram_s1,4194304,1,0,1,127.342,127.342,127.342,7.5902,7.5902,7.5902,1.0,0.9886,0.9886,0.9886
+inter-device,device -> LS DRAM (crosses CXL),device_shared,dram_s1,8388608,1,0,1,127.299,127.299,127.299,7.5876,7.5876,7.5876,1.0,0.985,0.985,0.985
+inter-device,device -> LS DRAM (crosses CXL),device_shared,dram_s1,16777216,1,0,1,127.178,127.178,127.178,7.5804,7.5804,7.5804,1.0,1.0123,1.0123,1.0123
+inter-device,device -> LS DRAM (crosses CXL),device_shared,dram_s1,33554432,1,0,2,127.285,127.196,127.374,7.5868,7.5815,7.5921,1.0,1.0139,1.0113,1.0165
+inter-device,device -> LS DRAM (crosses CXL),device_shared,dram_s1,67108864,1,0,1,127.162,127.162,127.162,7.5795,7.5795,7.5795,1.0,0.9914,0.9914,0.9914
+inter-device,device -> LS DRAM (crosses CXL),device_shared,dram_s1,100663296,1,0,2,127.37,127.17,127.57,7.5918,7.5799,7.6037,1.0,0.9782,0.9625,0.9938
+inter-device,device -> LS DRAM (crosses CXL),device_shared,dram_s1,134217728,1,0,2,127.204,127.17,127.237,7.5819,7.5799,7.5839,1.0,1.0004,1.0002,1.0005
+inter-device,device -> LS DRAM (crosses CXL),device_shared,dram_s1,201326592,1,0,2,127.344,127.235,127.454,7.5903,7.5838,7.5968,1.0,0.9992,0.9992,0.9993
+inter-device,device -> LS DRAM (crosses CXL),device_shared,dram_s1,268435456,1,0,2,127.184,127.125,127.243,7.5808,7.5773,7.5843,1.0,0.9685,0.9614,0.9755
+inter-device,device -> LS DRAM (crosses CXL),device_shared,dram_s1,402653184,1,0,2,127.352,127.277,127.427,7.5908,7.5863,7.5952,1.0,0.9938,0.9915,0.996
+inter-device,device -> LS DRAM (crosses CXL),device_shared,dram_s1,536870912,1,0,2,127.212,127.145,127.278,7.5824,7.5785,7.5864,1.0,0.9988,0.9978,0.9997
+inter-socket-device,device -> RS DRAM (crosses CXL + UPI),device_shared,dram_s0,4096,1,1,1,230.625,230.625,230.625,13.7463,13.7463,13.7463,0.0424,,,
+inter-socket-device,device -> RS DRAM (crosses CXL + UPI),device_shared,dram_s0,8192,1,1,1,292.565,292.565,292.565,17.4383,17.4383,17.4383,0.064,,,
+inter-socket-device,device -> RS DRAM (crosses CXL + UPI),device_shared,dram_s0,16384,1,1,1,337.949,337.949,337.949,20.1433,20.1433,20.1433,0.1119,,,
+inter-socket-device,device -> RS DRAM (crosses CXL + UPI),device_shared,dram_s0,32768,1,1,1,366.364,366.364,366.364,21.837,21.837,21.837,0.1512,,,
+inter-socket-device,device -> RS DRAM (crosses CXL + UPI),device_shared,dram_s0,65536,1,1,2,382.438,382.437,382.44,22.7951,22.795,22.7952,0.3888,,,
+inter-socket-device,device -> RS DRAM (crosses CXL + UPI),device_shared,dram_s0,131072,1,1,1,391.014,391.014,391.014,23.3062,23.3062,23.3062,0.5781,,,
+inter-socket-device,device -> RS DRAM (crosses CXL + UPI),device_shared,dram_s0,196608,1,1,1,393.954,393.954,393.954,23.4815,23.4815,23.4815,0.8322,,,
+inter-socket-device,device -> RS DRAM (crosses CXL + UPI),device_shared,dram_s0,262144,1,0,1,395.438,395.438,395.438,23.5699,23.5699,23.5699,0.9978,,,
+inter-socket-device,device -> RS DRAM (crosses CXL + UPI),device_shared,dram_s0,393216,1,0,1,182.133,182.133,182.133,10.856,10.856,10.856,0.9998,,,
+inter-socket-device,device -> RS DRAM (crosses CXL + UPI),device_shared,dram_s0,524288,1,0,1,143.37,143.37,143.37,8.5455,8.5455,8.5455,0.9999,,,
+inter-socket-device,device -> RS DRAM (crosses CXL + UPI),device_shared,dram_s0,1048576,1,0,1,126.93,126.93,126.93,7.5656,7.5656,7.5656,1.0,,,
+inter-socket-device,device -> RS DRAM (crosses CXL + UPI),device_shared,dram_s0,2097152,1,0,2,126.76,126.759,126.76,7.5555,7.5554,7.5555,1.0,,,
+inter-socket-device,device -> RS DRAM (crosses CXL + UPI),device_shared,dram_s0,4194304,1,0,1,127.087,127.087,127.087,7.575,7.575,7.575,1.0,,,
+inter-socket-device,device -> RS DRAM (crosses CXL + UPI),device_shared,dram_s0,8388608,1,0,1,126.904,126.904,126.904,7.5641,7.5641,7.5641,1.0,,,
+inter-socket-device,device -> RS DRAM (crosses CXL + UPI),device_shared,dram_s0,16777216,1,0,1,126.841,126.841,126.841,7.5603,7.5603,7.5603,1.0,,,
+inter-socket-device,device -> RS DRAM (crosses CXL + UPI),device_shared,dram_s0,33554432,1,0,2,127.044,126.999,127.089,7.5724,7.5698,7.5751,1.0,,,
+inter-socket-device,device -> RS DRAM (crosses CXL + UPI),device_shared,dram_s0,67108864,1,0,1,126.975,126.975,126.975,7.5683,7.5683,7.5683,1.0,,,
+inter-socket-device,device -> RS DRAM (crosses CXL + UPI),device_shared,dram_s0,100663296,1,0,2,127.156,126.928,127.383,7.5791,7.5655,7.5926,1.0,,,
+inter-socket-device,device -> RS DRAM (crosses CXL + UPI),device_shared,dram_s0,134217728,1,0,2,127.043,126.97,127.116,7.5724,7.568,7.5767,1.0,,,
+inter-socket-device,device -> RS DRAM (crosses CXL + UPI),device_shared,dram_s0,201326592,1,0,2,127.169,127.074,127.264,7.5799,7.5742,7.5855,1.0,,,
+inter-socket-device,device -> RS DRAM (crosses CXL + UPI),device_shared,dram_s0,268435456,1,0,2,126.975,126.915,127.036,7.5683,7.5647,7.5719,1.0,,,
+inter-socket-device,device -> RS DRAM (crosses CXL + UPI),device_shared,dram_s0,402653184,1,0,2,127.214,127.169,127.259,7.5826,7.5799,7.5852,1.0,,,
+inter-socket-device,device -> RS DRAM (crosses CXL + UPI),device_shared,dram_s0,536870912,1,0,2,126.985,126.972,126.998,7.5689,7.5681,7.5697,1.0,,,
+inter-device,device -> LS DRAM (crosses CXL),device_shared,dram_s1,4096,2,1,3,319.99,319.99,319.99,19.0729,19.0729,19.0729,0.0071,0.0056,-0.0059,0.0123
+inter-device,device -> LS DRAM (crosses CXL),device_shared,dram_s1,8192,2,1,3,457.13,457.13,457.131,27.2471,27.2471,27.2471,0.01,0.0107,-0.0019,0.0115
+inter-device,device -> LS DRAM (crosses CXL),device_shared,dram_s1,16384,2,1,3,581.803,581.801,581.803,34.6782,34.6781,34.6782,0.0157,0.0274,0.0011,0.0455
+inter-device,device -> LS DRAM (crosses CXL),device_shared,dram_s1,32768,2,1,3,673.656,673.655,673.656,40.153,40.153,40.153,0.0272,-0.0,-0.0043,0.0013
+inter-device,device -> LS DRAM (crosses CXL),device_shared,dram_s1,49152,2,1,3,711.067,711.066,711.067,42.3829,42.3828,42.3829,0.0387,0.0005,-0.0011,0.0032
+inter-device,device -> LS DRAM (crosses CXL),device_shared,dram_s1,65536,2,1,3,731.365,731.341,731.365,43.5927,43.5914,43.5927,0.0447,0.0013,-0.0002,0.006
+inter-device,device -> LS DRAM (crosses CXL),device_shared,dram_s1,98304,2,1,3,752.843,752.842,752.844,44.8729,44.8729,44.873,0.073,0.002,0.0013,0.0345
+inter-device,device -> LS DRAM (crosses CXL),device_shared,dram_s1,131072,2,1,3,764.044,764.043,764.046,45.5406,45.5405,45.5407,0.087,0.0004,0.0,0.0149
+inter-device,device -> LS DRAM (crosses CXL),device_shared,dram_s1,196608,2,1,3,775.549,775.549,775.553,46.2264,46.2263,46.2265,0.14,-0.0007,-0.015,0.0019
+inter-device,device -> LS DRAM (crosses CXL),device_shared,dram_s1,262144,2,1,3,781.402,781.386,781.404,46.5752,46.5742,46.5753,0.186,0.0005,0.0003,0.0046
+inter-device,device -> LS DRAM (crosses CXL),device_shared,dram_s1,393216,2,0,3,183.285,183.257,183.304,10.9247,10.923,10.9258,0.9982,0.6341,0.6331,0.642
+inter-device,device -> LS DRAM (crosses CXL),device_shared,dram_s1,524288,2,0,3,144.766,144.762,144.772,8.6287,8.6285,8.6291,0.9996,0.8473,0.8469,0.8473
+inter-device,device -> LS DRAM (crosses CXL),device_shared,dram_s1,1048576,2,0,3,127.526,127.5,127.527,7.6012,7.5996,7.6012,0.9998,0.9912,0.9908,0.9915
+inter-device,device -> LS DRAM (crosses CXL),device_shared,dram_s1,2097152,2,0,3,127.09,127.063,127.097,7.5751,7.5736,7.5756,0.9998,1.0003,1.0002,1.0009
+inter-device,device -> LS DRAM (crosses CXL),device_shared,dram_s1,4194304,2,0,3,127.092,127.085,127.1,7.5753,7.5749,7.5757,0.9999,1.0002,1.0001,1.0003
+inter-device,device -> LS DRAM (crosses CXL),device_shared,dram_s1,8388608,2,0,3,127.084,127.082,127.09,7.5748,7.5747,7.5752,0.9998,1.0003,1.0002,1.0003
+inter-device,device -> LS DRAM (crosses CXL),device_shared,dram_s1,16777216,2,0,3,127.084,127.075,127.085,7.5748,7.5742,7.5749,0.9999,1.0003,1.0001,1.0009
+inter-device,device -> LS DRAM (crosses CXL),device_shared,dram_s1,33554432,2,0,3,127.064,127.028,127.082,7.5736,7.5715,7.5747,0.9998,1.0002,0.9997,1.0004
+inter-device,device -> LS DRAM (crosses CXL),device_shared,dram_s1,67108864,2,0,3,127.065,127.063,127.09,7.5737,7.5735,7.5752,0.9999,0.9997,0.9993,1.0002
+inter-device,device -> LS DRAM (crosses CXL),device_shared,dram_s1,100663296,2,0,3,127.082,127.076,127.084,7.5747,7.5743,7.5748,0.9998,1.0,0.9999,1.0
+inter-device,device -> LS DRAM (crosses CXL),device_shared,dram_s1,134217728,2,0,3,127.103,127.089,127.104,7.576,7.5751,7.576,0.9999,0.9999,0.9998,1.0002
+inter-device,device -> LS DRAM (crosses CXL),device_shared,dram_s1,201326592,2,0,3,127.088,127.083,127.099,7.575,7.5747,7.5757,0.9999,1.0002,1.0,1.0005
+inter-device,device -> LS DRAM (crosses CXL),device_shared,dram_s1,268435456,2,0,3,127.212,127.079,127.215,7.5824,7.5745,7.5826,0.9999,0.9997,0.9992,0.9998
+inter-device,device -> LS DRAM (crosses CXL),device_shared,dram_s1,402653184,2,0,3,127.169,127.166,127.243,7.5799,7.5797,7.5843,0.9999,0.9996,0.9961,1.0001
+inter-device,device -> LS DRAM (crosses CXL),device_shared,dram_s1,536870912,2,0,3,127.147,127.145,127.334,7.5785,7.5784,7.5897,0.9999,0.9997,0.9996,1.0003
+inter-socket-device,device -> RS DRAM (crosses CXL + UPI),device_shared,dram_s0,4096,2,1,3,319.99,319.99,319.99,19.0729,19.0729,19.0729,0.0067,,,
+inter-socket-device,device -> RS DRAM (crosses CXL + UPI),device_shared,dram_s0,8192,2,1,3,457.13,457.129,457.13,27.2471,27.247,27.2471,0.0093,,,
+inter-socket-device,device -> RS DRAM (crosses CXL + UPI),device_shared,dram_s0,16384,2,1,3,581.803,581.803,581.804,34.6782,34.6782,34.6782,0.0144,,,
+inter-socket-device,device -> RS DRAM (crosses CXL + UPI),device_shared,dram_s0,32768,2,1,3,673.656,673.655,673.657,40.1531,40.1529,40.1531,0.0249,,,
+inter-socket-device,device -> RS DRAM (crosses CXL + UPI),device_shared,dram_s0,65536,2,1,3,731.365,731.364,731.367,43.5928,43.5927,43.5928,0.0508,,,
+inter-socket-device,device -> RS DRAM (crosses CXL + UPI),device_shared,dram_s0,131072,2,1,3,764.045,764.045,764.045,45.5406,45.5406,45.5406,0.0878,,,
+inter-socket-device,device -> RS DRAM (crosses CXL + UPI),device_shared,dram_s0,196608,2,1,3,775.554,775.553,775.556,46.2266,46.2266,46.2267,0.1267,,,
+inter-socket-device,device -> RS DRAM (crosses CXL + UPI),device_shared,dram_s0,262144,2,1,3,781.405,781.401,781.405,46.5754,46.5751,46.5754,0.1684,,,
+inter-socket-device,device -> RS DRAM (crosses CXL + UPI),device_shared,dram_s0,393216,2,0,3,182.963,182.933,182.964,10.9054,10.9037,10.9055,0.9991,,,
+inter-socket-device,device -> RS DRAM (crosses CXL + UPI),device_shared,dram_s0,524288,2,0,3,144.101,144.088,144.101,8.5891,8.5883,8.5891,0.9995,,,
+inter-socket-device,device -> RS DRAM (crosses CXL + UPI),device_shared,dram_s0,1048576,2,0,3,127.259,127.24,127.269,7.5853,7.5841,7.5858,0.9998,,,
+inter-socket-device,device -> RS DRAM (crosses CXL + UPI),device_shared,dram_s0,2097152,2,0,3,126.886,126.866,126.909,7.563,7.5618,7.5644,0.9999,,,
+inter-socket-device,device -> RS DRAM (crosses CXL + UPI),device_shared,dram_s0,4194304,2,0,3,126.876,126.874,126.876,7.5624,7.5623,7.5624,0.9999,,,
+inter-socket-device,device -> RS DRAM (crosses CXL + UPI),device_shared,dram_s0,8388608,2,0,3,126.885,126.881,126.891,7.5629,7.5627,7.5633,0.9999,,,
+inter-socket-device,device -> RS DRAM (crosses CXL + UPI),device_shared,dram_s0,16777216,2,0,3,126.873,126.863,126.885,7.5622,7.5616,7.5629,0.9999,,,
+inter-socket-device,device -> RS DRAM (crosses CXL + UPI),device_shared,dram_s0,33554432,2,0,3,126.869,126.868,126.873,7.562,7.5619,7.5622,0.9999,,,
+inter-socket-device,device -> RS DRAM (crosses CXL + UPI),device_shared,dram_s0,67108864,2,0,3,126.883,126.876,126.888,7.5628,7.5624,7.5631,0.9999,,,
+inter-socket-device,device -> RS DRAM (crosses CXL + UPI),device_shared,dram_s0,100663296,2,0,3,126.872,126.863,126.888,7.5622,7.5616,7.5631,0.9999,,,
+inter-socket-device,device -> RS DRAM (crosses CXL + UPI),device_shared,dram_s0,134217728,2,0,3,126.881,126.876,126.94,7.5627,7.5624,7.5662,0.9999,,,
+inter-socket-device,device -> RS DRAM (crosses CXL + UPI),device_shared,dram_s0,201326592,2,0,3,126.885,126.881,127.011,7.5629,7.5627,7.5704,0.9999,,,
+inter-socket-device,device -> RS DRAM (crosses CXL + UPI),device_shared,dram_s0,268435456,2,0,3,126.877,126.875,127.046,7.5625,7.5623,7.5725,0.9999,,,
+inter-socket-device,device -> RS DRAM (crosses CXL + UPI),device_shared,dram_s0,402653184,2,0,3,126.873,126.869,127.1,7.5622,7.562,7.5758,0.9999,,,
+inter-socket-device,device -> RS DRAM (crosses CXL + UPI),device_shared,dram_s0,536870912,2,0,3,126.885,126.863,127.158,7.5629,7.5616,7.5792,0.9999,,,

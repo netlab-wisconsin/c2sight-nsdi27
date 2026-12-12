@@ -1,0 +1,10 @@
+argv: build_profile.py --out src/experiments/track_less_trace_sim/profiles --n-cha 32 --n-imc 8
+built: 2026-12-11T23:32:08Z
+profile: v1_dcoh
+inputs (sha256):
+  1d3dc291b4808496a20d5923093d27b556f72d9740bf4eabd2f83ebfe1e76eb6  src/experiments/track_less_trace_sim/profiles/inputs/v1_segments.csv
+  f4fb514ac5725f4be63fd321d0275695dd7f41399b72d16bd65f6d1cbe04e86f  src/experiments/track_less_trace_sim/profiles/inputs/path1_segments.csv
+  17a5960b1eccad5e5129d26332547acfc8d414200ee164620b0425bcf13ec6b7  src/experiments/track_less_trace_sim/profiles/inputs/hypothesis_provenance.json
+  dd641b72bcdf4541a253f065a1d21d7b4780cff313f38e7f506193521cf0dc7a  src/experiments/track_less_trace_sim/profiles/inputs/provenance_tor.json
+  e1eb95432fdad77a2cffcdc4cbcd5d60205ccdee152779d326445f7990caa148  src/experiments/track_less_trace_sim/profiles/inputs/tor_residency.csv
+

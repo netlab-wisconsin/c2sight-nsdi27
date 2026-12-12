@@ -1,0 +1,37 @@
+{
+  "source_run_dir": "log/sf_cliff_two_sided/20260911_173621_paced/A4_paced_r192_chapmon",
+  "source_git_sha": "5787f751",
+  "cha_active_host_socket": 34,
+  "host_rate_gib_s_target": 192,
+  "host_prefetch": "off",
+  "host_rate_admission": {
+    "worker_floor_gib_s": 4.7653,
+    "n_cells": 6,
+    "R_gib_s": 192.0,
+    "R_per_worker": 3.0,
+    "admit_frac": 0.8,
+    "rule": "R/64 <= 0.80 x worker_floor (doc/specs/2026-09-11-fixed-rate-ws-rerun-ds.zh.md \u00a74.1)",
+    "ok": true
+  },
+  "cells_used": 65,
+  "rungs": 13,
+  "counter_window": "device_wall_seconds of the measured pass (plat_cha_shutter brackets the pass)",
+  "control_run_dir": "log/sf_cliff_two_sided/20260911_173621_paced/A2_paced_r192",
+  "control_latency_ns_med": {
+    "1.00": 120.0,
+    "1.25": 120.0,
+    "1.50": 120.0,
+    "1.75": 121.26,
+    "2.00": 121.91,
+    "2.25": 129.25,
+    "2.50": 140.36,
+    "2.75": 155.26,
+    "3.00": 168.41,
+    "3.25": 185.83,
+    "3.50": 196.18,
+    "3.75": 208.71,
+    "4.00": 225.53
+  },
+  "extracted_by": "doc/writing/plots/mod_sf/knee_counters/extract_knee_counters.py",
+  "extracted_at_git": "43c08c6d"
+}

@@ -1,0 +1,80 @@
+{
+  "drawn": "The Host W curve of path{2,4,24}_bwlat, and the Host W bar of path1/queue_bar/queue_bar_path{2,4}.  The curve is SHORT on purpose -- 0 to 16.9 GB/s on P2, 0 to 8.1 on P4 -- because that is what a writeback stream can deliver; it is drawn with a white halo and markers at 3 of its 9 rungs so it does not merge with the read curve.  See plot_gdir_bwlat.py's PATH_SERIES comment.",
+  "experiment": "wr_selfload section 2e -- the SAME-OP write self-load",
+  "files": {
+    "hostbwlat_p2_wb.csv": "463115584a43bc12303fac62ff42bc615683d8d7df56a8610c9f22961f39673d",
+    "hostbwlat_p4_wb.csv": "8beec9d643c8418d4c248575c3b0176112555dcb71ecc1d4e050bd3855f690f5"
+  },
+  "note": "The pressure is the probe's own operation: each of 31 cores seeds a 64-line sub-batch dirty with ordinary stores, MFENCE, flushes it back, MFENCE.  The achieved GiB/s counts FLUSHED lines only; an equal volume of RFO reads rides on the media beside them, and on Path 4 a home directory write as well.  Design spec: doc/specs/2026-09-03-wr-selfload-sameop-ds.zh.md",
+  "probe": "host_bw_lat_probe --pressure-dir wb --victim-op write",
+  "runs": {
+    "wbladder_s0mem_20260903_occ": {
+      "ceiling_source": "log/host_bw_lat/wbsmoke_s0mem_20260903_tor_clflush",
+      "flush_insn": "clflush",
+      "git_sha": "685d957b",
+      "imc_mux_frac": 0.6666763379701145,
+      "msr_1a4_before_run": 32,
+      "prefetch": "off",
+      "pressure_dir": "wb",
+      "pressure_workers": 31,
+      "started_utc": "2026-09-03T06:59:47Z",
+      "sub_batch_lines": 64,
+      "uncore_pinned": true,
+      "victim_hops": 1,
+      "victim_op": "write"
+    },
+    "wbladder_s0mem_20260903_tor_clflush": {
+      "ceiling_source": "log/host_bw_lat/wbsmoke_s0mem_20260903_tor_clflush",
+      "flush_insn": "clflush",
+      "git_sha": "685d957b",
+      "imc_mux_frac": 0.6666796175314668,
+      "msr_1a4_before_run": 32,
+      "prefetch": "off",
+      "pressure_dir": "wb",
+      "pressure_workers": 31,
+      "started_utc": "2026-09-03T07:03:43Z",
+      "sub_batch_lines": 64,
+      "uncore_pinned": true,
+      "victim_hops": 1,
+      "victim_op": "write"
+    },
+    "wbladder_s1mem_20260903_occ": {
+      "ceiling_source": "log/host_bw_lat/wbsmoke_s1mem_20260903_tor_clflush",
+      "flush_insn": "clflush",
+      "git_sha": "685d957b",
+      "imc_mux_frac": 0.6666747823906374,
+      "msr_1a4_before_run": 32,
+      "prefetch": "off",
+      "pressure_dir": "wb",
+      "pressure_workers": 31,
+      "started_utc": "2026-09-03T06:48:05Z",
+      "sub_batch_lines": 64,
+      "uncore_pinned": true,
+      "victim_hops": 1,
+      "victim_op": "write"
+    },
+    "wbladder_s1mem_20260903_tor_clflush": {
+      "ceiling_source": "log/host_bw_lat/wbsmoke_s1mem_20260903_tor_clflush",
+      "flush_insn": "clflush",
+      "git_sha": "685d957b",
+      "imc_mux_frac": 0.6666795599372366,
+      "msr_1a4_before_run": 32,
+      "prefetch": "off",
+      "pressure_dir": "wb",
+      "pressure_workers": 31,
+      "started_utc": "2026-09-03T06:51:59Z",
+      "sub_batch_lines": 64,
+      "uncore_pinned": true,
+      "victim_hops": 1,
+      "victim_op": "write"
+    }
+  },
+  "stamp": "20260903",
+  "superseded": {
+    "files": {
+      "hostbwlat_p2_wr.csv": "2bf0c80e19ff73fd9466f2abfc258d522eac116d61942f49170366711014f7d4",
+      "hostbwlat_p4_wr.csv": "722ca44c87d94f16b3db5755725e86c95bd517a96a9a697ca3ce52085d9cf92b"
+    },
+    "why": "E8b, the NT-store pressure ladder (wrladder_s{1,0}mem_20260902_211618).  Its load is a full-line non-temporal store and its probe a CLFLUSH writeback -- two different requests, so its x is NOT this figure's Self-Load BW.  Kept frozen for the comparison in doc/opened_issues/wr_selfload/README.md 2b."
+  }
+}

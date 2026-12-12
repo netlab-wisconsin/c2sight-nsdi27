@@ -1,0 +1,53 @@
+{
+  "canvas_in": [
+    13.47,
+    8.23
+  ],
+  "panel_count": 3,
+  "sources": [
+    {
+      "panel": "a",
+      "source": "path1/queue_bar/selfload_pair_path4.pdf",
+      "size_in": [
+        13.2,
+        3.55
+      ],
+      "position_in": [
+        0.135,
+        4.65
+      ],
+      "scale": 1,
+      "sha256": "40cc2c27ee3754db7c687ab5d271557a578d11405d26641406d3bfca34e95a86"
+    },
+    {
+      "panel": "b",
+      "source": "mod_rsf/ws_bwlat/rsf_bw_lat.pdf",
+      "size_in": [
+        6.6,
+        3.55
+      ],
+      "position_in": [
+        0,
+        0.52
+      ],
+      "scale": 1,
+      "sha256": "287ed86ebf6154966c700a95d6b30a2ea6faa369590f77a47c4fd98dcd726b02"
+    },
+    {
+      "panel": "c",
+      "source": "mod_rsf/ws_bwlat/rsf_ws_bw_lat_b_p95.pdf",
+      "size_in": [
+        6.6,
+        3.55
+      ],
+      "position_in": [
+        6.87,
+        0.52
+      ],
+      "scale": 1,
+      "sha256": "0444974e950c6b60f9c887b67b7634f9182ece5d93d47dbc6f7ab0e24d9c4b10"
+    }
+  ],
+  "label_ink_overflow": [],
+  "panel_bounds_checked": true
+}

@@ -1,0 +1,18 @@
+paper,capability,entry,scope
+Table 1,Plan a single-field contrast,artifact/query.py,Replay rejected directory counter windows and indicate uncovered pairs
+Table 1,Five-field corner naming,src/coherence/corner.c,Host and device query representation
+Section 3,Query expansion,python/experiments/coh_matrix/coh_matrix.py,Configured combinations and campaign-specific pair selection
+Section 3,Prepare and discriminate line state,src/coherence/line_state.c,Requires host and device observations
+Algorithm 1 stage 1,Work and idle measurements,src/coherence/instruments.c,Live measurement window
+Algorithm 1 stage 2,Controller locality and pass agreement,python/experiments/dram_rw_bwlat/reduce_dram_rw_bwlat.py,Experiment-specific gates
+Algorithm 1 stage 3,Matched pressure control,artifact/differential.py,Recompute base-pass medians and compare iMC arms
+Algorithm 1 stage 4,Replacement hypothesis comparisons,doc/writing/plots/re_appendix/a11_rsf_ways_curve,Model comparison and researcher interpretation
+Table 2,Read and write hints,src/device/traffic_generator.c,Hardware command encoding
+Table 3,Address mapping,results/addr_map_cha_20260821/nail/addr_map.txt,Measured platform-specific map
+Table 3,Slice and set calibration,src/re/re_addr_map_probe.c,Hardware probe
+Table 3,Remote filter geometry,src/re/re_rsf_probe.c,Hardware probe
+Table 4,Counter inventory,doc/writing/appendix/pmon_inventory_full.md,Reference
+Appendix A.5,CHA events,src/platform/plat_pmon_cha.c,Hardware measurement
+Appendix A.5,Controller events,src/platform/plat_pmon_imc.c,Hardware measurement
+Appendix A.4,State transitions,src/device/clst_mon.c,Host-side capture of CLST notifications
+Appendix A.6,HitMe comparisons,doc/writing/plots/mod_hitme,Frozen traffic and latency tables

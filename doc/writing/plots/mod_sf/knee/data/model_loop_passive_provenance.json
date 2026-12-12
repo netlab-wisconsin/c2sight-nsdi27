@@ -1,0 +1,13 @@
+{
+  "generated_by": "python/models/sf_contention/simulate_loop.py",
+  "drive": "passive",
+  "laps": 20000,
+  "warmup": 200,
+  "seed": 20260818,
+  "loop": {
+    "n_lines": 4096,
+    "t_hit_ns": 119.99999999999999,
+    "dt_miss_ns": 417.0
+  },
+  "inputs": "log/sf_ed_td/fine_ed_20260818_064615/result.csv"
+}

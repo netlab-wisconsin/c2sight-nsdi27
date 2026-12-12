@@ -1,0 +1,35 @@
+{
+ "bars": [
+  "IntraC",
+  "InterD RdShared",
+  "InterD RdOwn",
+  "InterC",
+  "InterC/D RdShared",
+  "InterC/D RdOwn"
+ ],
+ "corners": [
+  "S1.S1_R",
+  "S1.CXL_R-shared",
+  "S1.CXL_R-owned",
+  "S0.S1_R",
+  "S0.CXL_R-shared",
+  "S0.CXL_R-owned"
+ ],
+ "paths": {
+  "Path 2": [
+   "S1.S1_R",
+   "S1.CXL_R-shared",
+   "S1.CXL_R-owned"
+  ],
+  "Path 4": [
+   "S0.S1_R",
+   "S0.CXL_R-shared",
+   "S0.CXL_R-owned"
+  ]
+ },
+ "run_dir": "results/cacheline_state_lat_20260615_new_s_construction",
+ "measured_from": "chart/chart_I_R.csv median_ns, minus dropped_ns",
+ "segments_from": "canon reduce_fwd_hitme.T_LLC / T_UPI / H_DRAM; hmc_rd, link and hmc_fill derived from this run's own S1.CXL_E.CXL_R-nc / S1.S1_S.CXL_R-nc / S1.S1_S.CXL_R-shared",
+ "cross_run_check": "hmc_rd / link / hmc_fill agree with the August fwd_hitme_breakdown freeze now held by path1/breakdown/data/",
+ "git_sha": "60252ad91084d2a20d2d2503bd6a50b05871b746"
+}

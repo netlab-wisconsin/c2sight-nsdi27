@@ -1,0 +1,48 @@
+{
+  "generated_by": "doc/writing/plots/extract_device_op_saturation.py",
+  "git_sha": "93249b654d8482d4b3e5e43fb96c7a7bba7174d1",
+  "run_dir": "log/device_op_saturation/20260909_2315_paths",
+  "run_git_sha": "93249b654d8482d4b3e5e43fb96c7a7bba7174d1",
+  "binary_sha256": "4b29423662382fdf4d1cd044a03dd2a7f43a0101e2619ea8ea4fefb14151a32d",
+  "results_doc": "doc/opened_issues/device_op_saturation/README.md",
+  "design_spec": "doc/specs/2026-09-09-device-op-saturation-ds.zh.md",
+  "cells": {
+    "cells": 528,
+    "valid": 528,
+    "groups_with_three_valid_reps": 176
+  },
+  "construction": {
+    "actor": "bin/bw_run --actor device, 2 AXI request ports, unpaced",
+    "P1/P3": "host_dirty_shard:16 over a 2 MiB window, 50 rounds of (rebuild the M state, consume exactly one pass); the reported rate is the FPGA's own frame and excludes the rebuild, which is why duty is well below 1",
+    "P2/P4": "cold 1 GiB window, no holder, a single continuous stream",
+    "why 2 ports": "one AXI port issues ~398 Mops/s, so a one-port plateau near 398 cannot be told from the path's own limit; four of the five rows sit there"
+  },
+  "machine": {
+    "msr_1a4_before_run": "0x20",
+    "msr_620_before_run": {
+      "0": "817",
+      "32": "817"
+    },
+    "prefetch_restore_mismatches": {},
+    "uncore_restore": {
+      "0": {
+        "expected": "817",
+        "current": "817",
+        "ok": true
+      },
+      "32": {
+        "expected": "817",
+        "current": "817",
+        "ok": true
+      }
+    },
+    "bmc_unchanged": true
+  },
+  "gates": "every cell passed rc/ops/BSTAT/fire/port/PA/placement/iMC/flush/idle/frame and, on P2/P4, the eight uncore_cxlcm events; 0 gates fired in 528 cells",
+  "cannot_say": [
+    "Nothing about which structure sets the RdShared / RdOwn / RdOwnNoData plateau: the second port buys nothing and both ports stall 0.46-0.84, so the limit is downstream of the generator, but no counter in this run names it.",
+    "Nothing about a P1/P3 link utilisation: the holder rebuild is real CXL traffic the actor cannot bracket out, so link_util is NA on every holder row.",
+    "Nothing about a sustained holder workload. Each P1/P3 number is repeated single-pass throughput over a rebuilt initial state.",
+    "Nothing about RdCurr's own ceiling on P1/P2/P3/P4: it runs at stall 0.000, so 50-51 GB/s is this generator's rate, not the path's."
+  ]
+}

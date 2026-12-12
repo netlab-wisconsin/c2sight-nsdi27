@@ -1,0 +1,230 @@
+{
+ "figure": "path1/breakdown",
+ "what": "the bracket after each bar's end label: the request's own TOR residency",
+ "residency_from": "Little's law, TOR_OCCUPANCY / TOR_INSERTS / the pinned uncore clock",
+ "run_dir": "log/breakdown_tor_residency/v2_matched_20260903",
+ "run_id": "v2_matched_20260903",
+ "git_sha": "685d957bd2e9efa8d794ef93e46d822d619c67dd",
+ "probe": "bin/cacheline_state_latency --pmon-cha-calib --cha-pin 15 --cha-bucket 16",
+ "driver": "python/experiments/breakdown_tor_residency/run_v1.py",
+ "design_spec": "doc/specs/2026-09-03-breakdown-tor-residency-ds.zh.md",
+ "results_doc": "doc/opened_issues/breakdown_tor_residency/README.md",
+ "cells": 31,
+ "reps": 3,
+ "pmon_reps": 30,
+ "cha_pin": 15,
+ "cha_bucket": 16,
+ "uncore_0x620": {
+  "as_found": {
+   "2": "0x817",
+   "34": "0x817"
+  },
+  "pinned": {
+   "2": "1717",
+   "34": "1717"
+  },
+  "restored": {
+   "2": "817",
+   "34": "817"
+  }
+ },
+ "uncore_ghz": 2.3,
+ "msr_1a4_before_run": [
+  "20"
+ ],
+ "msr_1a4_after_run": [
+  "20"
+ ],
+ "passes": {
+  "IA": "PASS_Q tor_occ_ia_any / tor_ins_ia_any -- TOR_OCCUPANCY|INSERTS, umask 0x01 (iA), xtra TOR_XTRA_IA: EVERY iA request, hit and miss",
+  "PRQ_NON_IOSF": "PASS_N tor_occ_prq / tor_ins_prq -- the device's D2H request",
+  "RRQ": "PASS_P tor_occ_rrq_any / tor_ins_rrq_any -- umask 0x40 + TOR_XTRA_NOFILT, any opcode; TOR_OCCUPANCY.RRQ is undocumented, alive by measurement only",
+  "IPQ": "PASS_R tor_occ_ipq / tor_ins_ipq -- the holder socket's incoming snoop"
+ },
+ "sources": [
+  {
+   "path": "log/breakdown_tor_residency/v2_matched_20260903/summary.csv",
+   "sha256": "4e417e72473b953b4705e92de3bfb6f25b1abd30a4ae96202f77be396ad9b72f"
+  }
+ ],
+ "not_quoted": [
+  "nothing on the device side: this run is --pmon-idle matched, which is what gives a device cell an IDLE arm at all (main.c forces WORK-only PMON for a device op), so the Path-4 device bars' home half passes both gates and is drawn.  The sentence that stood here until 2026-09-05 described the earlier spin-idle run and contradicted this one's instrument_ok_home / quotable_home.",
+  "the four host WRITE bars fail G4 -- this run's e2e is 5.1-11.7 % above the 2026-06 total the bar draws -- so bar and bracket come from different runs"
+ ],
+ "bars": [
+  {
+   "bar": "InterD ItoMWr",
+   "path": 1,
+   "corner": "S1.S1_M.CXL_W-nc_push",
+   "class": "PRQ_NON_IOSF",
+   "R_req_ns": 147.839,
+   "R_home_ns": null,
+   "instrument_ok_req": true,
+   "instrument_ok_home": false
+  },
+  {
+   "bar": "InterD RdCurr",
+   "path": 1,
+   "corner": "S1.S1_M.CXL_R-nc",
+   "class": "PRQ_NON_IOSF",
+   "R_req_ns": 56.526,
+   "R_home_ns": null,
+   "instrument_ok_req": true,
+   "instrument_ok_home": false
+  },
+  {
+   "bar": "InterD RdOwn",
+   "path": 1,
+   "corner": "S1.S1_M.CXL_R-owned",
+   "class": "PRQ_NON_IOSF",
+   "R_req_ns": 49.357,
+   "R_home_ns": null,
+   "instrument_ok_req": true,
+   "instrument_ok_home": false
+  },
+  {
+   "bar": "InterD RdOwnNoData",
+   "path": 1,
+   "corner": "S1.S1_M.CXL_W-owned",
+   "class": "PRQ_NON_IOSF",
+   "R_req_ns": 56.804,
+   "R_home_ns": null,
+   "instrument_ok_req": true,
+   "instrument_ok_home": false
+  },
+  {
+   "bar": "InterD RdShared",
+   "path": 1,
+   "corner": "S1.S1_M.CXL_R-shared",
+   "class": "PRQ_NON_IOSF",
+   "R_req_ns": 64.843,
+   "R_home_ns": null,
+   "instrument_ok_req": true,
+   "instrument_ok_home": false
+  },
+  {
+   "bar": "InterD WOWrInvF",
+   "path": 1,
+   "corner": "S1.S1_M.CXL_W-nc",
+   "class": "PRQ_NON_IOSF",
+   "R_req_ns": 234.235,
+   "R_home_ns": null,
+   "instrument_ok_req": true,
+   "instrument_ok_home": false
+  },
+  {
+   "bar": "IntraC R",
+   "path": 1,
+   "corner": "S1.S1_M.S1_R",
+   "class": "IA",
+   "R_req_ns": 64.896,
+   "R_home_ns": null,
+   "instrument_ok_req": true,
+   "instrument_ok_home": false
+  },
+  {
+   "bar": "IntraC W",
+   "path": 1,
+   "corner": "S1.S1_M.S1_W",
+   "class": "IA",
+   "R_req_ns": 48.556,
+   "R_home_ns": null,
+   "instrument_ok_req": true,
+   "instrument_ok_home": false
+  },
+  {
+   "bar": "InterC R",
+   "path": 3,
+   "corner": "S1.S0_M.S1_R",
+   "class": "IA",
+   "R_req_ns": 203.002,
+   "R_home_ns": null,
+   "instrument_ok_req": true,
+   "instrument_ok_home": false
+  },
+  {
+   "bar": "InterC W",
+   "path": 3,
+   "corner": "S1.S0_M.S1_W",
+   "class": "IA",
+   "R_req_ns": 156.129,
+   "R_home_ns": null,
+   "instrument_ok_req": true,
+   "instrument_ok_home": false
+  },
+  {
+   "bar": "InterC/D ItoMWr",
+   "path": 3,
+   "corner": "S1.S0_M.CXL_W-nc_push",
+   "class": "PRQ_NON_IOSF",
+   "R_req_ns": 273.048,
+   "R_home_ns": null,
+   "instrument_ok_req": true,
+   "instrument_ok_home": false
+  },
+  {
+   "bar": "InterC/D RdCurr",
+   "path": 3,
+   "corner": "S1.S0_M.CXL_R-nc",
+   "class": "PRQ_NON_IOSF",
+   "R_req_ns": 138.252,
+   "R_home_ns": null,
+   "instrument_ok_req": true,
+   "instrument_ok_home": false
+  },
+  {
+   "bar": "InterC/D RdOwn",
+   "path": 3,
+   "corner": "S1.S0_M.CXL_R-owned",
+   "class": "PRQ_NON_IOSF",
+   "R_req_ns": 149.457,
+   "R_home_ns": null,
+   "instrument_ok_req": true,
+   "instrument_ok_home": false
+  },
+  {
+   "bar": "InterC/D RdOwnNoData",
+   "path": 3,
+   "corner": "S1.S0_M.CXL_W-owned",
+   "class": "PRQ_NON_IOSF",
+   "R_req_ns": 174.709,
+   "R_home_ns": null,
+   "instrument_ok_req": true,
+   "instrument_ok_home": false
+  },
+  {
+   "bar": "InterC/D RdShared",
+   "path": 3,
+   "corner": "S1.S0_M.CXL_R-shared",
+   "class": "PRQ_NON_IOSF",
+   "R_req_ns": 197.526,
+   "R_home_ns": null,
+   "instrument_ok_req": true,
+   "instrument_ok_home": false
+  },
+  {
+   "bar": "InterC/D WOWrInvF",
+   "path": 3,
+   "corner": "S1.S0_M.CXL_W-nc",
+   "class": "PRQ_NON_IOSF",
+   "R_req_ns": 219.913,
+   "R_home_ns": null,
+   "instrument_ok_req": true,
+   "instrument_ok_home": false
+  }
+ ],
+ "supplements": [
+  {
+   "run_dir": "log/breakdown_tor_residency/rdcurr_matched_20260916",
+   "run_id": "rdcurr_matched_20260916",
+   "git_sha": "0310cceeb5748245f5aaead2c8b1a554ca33c1b1",
+   "pmon_idle": "matched",
+   "reps": 3,
+   "sha256": "25a1d58c4abf270b87d73f136bbee14a797f84c61b8c807a600f07cad97dbda0",
+   "bars": [
+    "InterC/D RdCurr",
+    "InterD RdCurr"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+bar,path,corner,bucket,ns,parallel,model,measured,residual,dropped_ns,measured_full
+InterD RdCurr,2,S1.CXL_R-nc,hmc_rd,120,0,409,409,0,3,412
+InterD RdCurr,2,S1.CXL_R-nc,hmc_miss,80,0,409,409,0,3,412
+InterD RdCurr,2,S1.CXL_R-nc,link,45,0,409,409,0,3,412
+InterD RdCurr,2,S1.CXL_R-nc,tor,22,0,409,409,0,3,412
+InterD RdCurr,2,S1.CXL_R-nc,gdir,67,0,409,409,0,3,412
+InterD RdCurr,2,S1.CXL_R-nc,comp,30,0,409,409,0,3,412
+InterD RdCurr,2,S1.CXL_R-nc,link,45,0,409,409,0,3,412
+InterC/D RdCurr,4,S0.CXL_R-nc,hmc_rd,120,0,458,462,-4,3,465
+InterC/D RdCurr,4,S0.CXL_R-nc,hmc_miss,80,0,458,462,-4,3,465
+InterC/D RdCurr,4,S0.CXL_R-nc,link,45,0,458,462,-4,3,465
+InterC/D RdCurr,4,S0.CXL_R-nc,tor,22,0,458,462,-4,3,465
+InterC/D RdCurr,4,S0.CXL_R-nc,upi,32,0,458,462,-4,3,465
+InterC/D RdCurr,4,S0.CXL_R-nc,gdir,67,0,458,462,-4,3,465
+InterC/D RdCurr,4,S0.CXL_R-nc,upi,32,0,458,462,-4,3,465
+InterC/D RdCurr,4,S0.CXL_R-nc,data_fwd,15,0,458,462,-4,3,465
+InterC/D RdCurr,4,S0.CXL_R-nc,link,45,0,458,462,-4,3,465

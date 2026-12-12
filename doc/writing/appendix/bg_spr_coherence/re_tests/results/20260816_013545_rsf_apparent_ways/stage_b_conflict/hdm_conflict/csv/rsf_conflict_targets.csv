@@ -1,0 +1,12 @@
+target_id,victim_va,victim_pa,empty_pct,init_kind,init_K,init_evict_pct,min_group,min_evict_pct,verdict
+0,0x72c8d2800000,0x40eea00000,0.0,aggregate_48m,786432,100.0,392607,100.0,aggregate_capacity
+1,0x72c8d2801040,0x40eea01040,0.0,,,,,,attack_gate_failed
+2,0x72c8d2802080,0x40eea02080,0.0,aggregate_32m,524288,100.0,262036,100.0,aggregate_capacity
+3,0x72c8d28030c0,0x40eea030c0,0.0,,,,,,attack_gate_failed
+4,0x72c8d2804100,0x40eea04100,0.0,,,,,,attack_gate_failed
+5,0x72c8d2805140,0x40eea05140,0.0,,,,,,attack_gate_failed
+6,0x72c8d2806180,0x40eea06180,0.0,,,,,,attack_gate_failed
+7,0x72c8d28071c0,0x40eea071c0,0.0,,,,,,attack_gate_failed
+8,0x72c8d2808200,0x40eea08200,0.0,aggregate_48m,786432,100.0,786432,100.0,aggregate_capacity
+9,0x72c8d2809240,0x40eea09240,0.0,,,,,,attack_gate_failed
+10,0x72c8d280a280,0x40eea0a280,0.0,aggregate_32m,524288,100.0,524288,100.0,aggregate_capacity

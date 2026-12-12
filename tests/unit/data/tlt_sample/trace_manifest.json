@@ -1,0 +1,201 @@
+{
+  "schema_version": 1,
+  "trace_id": "synth_hotcold_16__sample",
+  "workload_id": "synth_hotcold_16",
+  "roi_id": "marker_s0_c1",
+  "format": {
+    "container": "zstd",
+    "format_version": 1,
+    "header_bytes": 64,
+    "record_bytes": 16,
+    "line_bytes": 64
+  },
+  "files": {
+    "trace": "trace.tlt.zst",
+    "pcs": "pcs.csv",
+    "counts": "plugin_counts.kv",
+    "stats": "stats.json",
+    "log": "capture.log"
+  },
+  "hashes": {
+    "trace_sha256": "07eaef4589fddd899706eb211204713ff79a35c5cffa627a11f1195f0d5438be",
+    "trace_bytes": 133,
+    "payload_fnv1a64": 11935303835180184158,
+    "pcs_sha256": "8e84c763b8ffa525bb89ed70165ffb265c94f845f387d876e9d2ae55cd79c8f1",
+    "binary_sha256": "878365bf2b697b096450dd91b608c5095ecfea7022d2271230c8bda8df1a33ab",
+    "inputs": [],
+    "plugin_so_sha256": "4b538254d8cf024b84dd571b8bac540918328fb90ace6ae5506328d10e0edffb",
+    "qemu_plugin_header_sha256": "c53a2af163e80e3f4bc6c60dbdfc84003db329d757e37cd8a16a77e1d82606ff"
+  },
+  "workload": {
+    "name": "synth_hotcold_16",
+    "build": "repo",
+    "binary_path": "bin/tlt_synth",
+    "argv": [
+      "--pattern",
+      "hotcold",
+      "--lines",
+      "16"
+    ],
+    "env": {
+      "PATH": "/usr/bin:/bin",
+      "HOME": "/nonexistent",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "OMP_NUM_THREADS": "1"
+    },
+    "cwd": "/tmp/claude-1006/tlt_sample_build",
+    "defines": null,
+    "variant": null
+  },
+  "qemu": {
+    "binary": "log/track_less_trace_sim/toolchain/qemu-8.2.2-install/bin/qemu-x86_64",
+    "version_string": "qemu-x86_64 version 8.2.2",
+    "cpu_model": "Nehalem",
+    "argv": [
+      "<see README.md in this directory>"
+    ],
+    "plugin_args": "out=<dir>,zstd=3,roi=marker,roi_skip=0,roi_count=1",
+    "QEMU_PLUGIN_VERSION": 1
+  },
+  "isa": "x86_64",
+  "abi": "linux-user",
+  "page_shift": 12,
+  "address_kind": "guest_va",
+  "thread_id": 0,
+  "single_thread": true,
+  "roi": {
+    "mode": "marker",
+    "roi_skip": 0,
+    "roi_count": 1,
+    "roi_start": 0,
+    "roi_end": 18446744073709551615,
+    "pairs_seen_total": 1,
+    "first_instruction_seq": 114766,
+    "last_instruction_seq": 114884,
+    "instructions_in_roi": 119,
+    "complete": true,
+    "supported": true
+  },
+  "records": {
+    "total": 34,
+    "mem": 32,
+    "fence": 0,
+    "syscall": 0,
+    "escape": 0,
+    "roi_begin": 1,
+    "roi_end": 1
+  },
+  "process": {
+    "instructions_total": 119096,
+    "exit_code": 0,
+    "wall_s": null,
+    "vcpus_multi_seen": 0,
+    "pc_table_rows": 12890,
+    "pc_rebytes": 0
+  },
+  "plugin_self_witness": {
+    "udata_after_inline": 0,
+    "calib_late": 0,
+    "seq_backward": 0,
+    "access_shift_overflow": 0
+  },
+  "census": {
+    "by_class": {
+      "plain": 32,
+      "lock": 0,
+      "xchg_mem": 0,
+      "fence": 0,
+      "nt_store": 0,
+      "rep_string": 0,
+      "syscall": 0
+    },
+    "fence_by_type": {
+      "l": 0,
+      "m": 0,
+      "s": 0
+    },
+    "syscalls_in_roi": {},
+    "mmap_file_in_roi": 0,
+    "unsupported_in_roi": 0,
+    "unsupported_breakdown": {}
+  },
+  "size_hist": {
+    "1": 16,
+    "2": 0,
+    "4": 0,
+    "8": 16,
+    "16": 0,
+    "32": 0,
+    "64": 0,
+    "128": 0
+  },
+  "op_counts": {
+    "R": 16,
+    "W": 16
+  },
+  "stats_summary": {
+    "records_mem": 32,
+    "instructions_in_roi": 119,
+    "accesses_per_instruction": 0.268907563,
+    "op_r": 16,
+    "op_w": 16,
+    "rw_ratio": 1,
+    "gap_mem": 0,
+    "content_fnv1a64": "0x0c89d9f4c9641c52",
+    "line_accesses": 32,
+    "cross_line_accesses": 0,
+    "cross_line_fraction": 0,
+    "unique_lines_64b": 17,
+    "footprint_bytes": 1088,
+    "unique_pages_4k": 1,
+    "lines_touched_once": 16,
+    "lines_touched_once_fraction": 0.941176471,
+    "max_size_log2": 3,
+    "pairs_truncated": false
+  },
+  "gates": {
+    "G-T1": {
+      "pass": true,
+      "why": "tlt_trace_tool verify rc=0"
+    },
+    "G-T2": {
+      "pass": true,
+      "why": "unsupported_in_roi=0 {}"
+    },
+    "G-T3": {
+      "pass": null,
+      "why": "not checked"
+    },
+    "G-T4": {
+      "pass": false,
+      "why": "footprint_bytes=1088 vs 2*max_cache=33554432 (informational)"
+    },
+    "G-T5": {
+      "pass": true,
+      "why": "accesses >16 B: 0"
+    },
+    "G-T6": {
+      "pass": true,
+      "why": "pairs_seen=1 skip=0 count=1 complete=1"
+    }
+  },
+  "determinism": {
+    "checked": false
+  },
+  "expect": {
+    "records_mem": 32,
+    "op_r": 16,
+    "op_w": 16,
+    "unique_lines_64b": 17,
+    "unsupported": 0
+  },
+  "repo": {
+    "git_sha": "bd559c3772ae33d17e388333faf2e828967f5456",
+    "dirty": true
+  },
+  "timestamps": {
+    "capture_start_utc": null,
+    "capture_end_utc": null
+  }
+}

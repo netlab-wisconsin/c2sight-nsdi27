@@ -1,0 +1,12 @@
+group,metric,label,present,absent,present_p25,present_p75,absent_p25,absent_p75,n_present,n_absent,ambient_floor,source
+A,HitMe Hit (remote),"HitMe
+Hit",0.775,0.000,,,,,1,1,0.0,re_appendix/a8_hitme_warm_cold
+A,CHA Dir Lkup (local),"CHA
+Dir",0.001,0.949,,,,,1,1,0.0,re_appendix/a8_hitme_warm_cold
+A,M2M Dir Lkup (local),"M2M
+Dir",-0.344,1.016,,,,,1,1,0.6,re_appendix/a8_hitme_warm_cold
+A,iMC Rd (local),"iMC
+Rd",-0.343,1.053,,,,,1,1,0.6,re_appendix/a8_hitme_warm_cold
+B,dir_lookup_snp,"Dir
+Lkup",0.050,1.000,0.030,0.070,0.955,1.025,3,3,0.0,path1/breakdown (S1.S0_M.S1_R)
+B,osb_bcst,OSB,1.020,1.090,0.910,1.040,1.065,1.105,3,3,0.0,path1/breakdown (S1.S0_M.S1_R)

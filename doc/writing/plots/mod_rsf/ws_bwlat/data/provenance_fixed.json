@@ -1,0 +1,70 @@
+{
+  "spec": "doc/specs/2026-09-11-fixed-rate-ws-rerun-ds.zh.md 7.3",
+  "git_sha": "43c08c6d",
+  "extracted_utc": "2026-09-12T06:00:34Z",
+  "f0_run": "log/rsf_ws_bwlat/sweepF0_read_20260911_083003_ceiling",
+  "runs": [
+    {
+      "dir": "log/rsf_ws_bwlat/sweepF_read_20260911_084347_r128",
+      "file": "ws_fixed_r128.csv",
+      "fixed_ops_s": 128000000.0,
+      "offered_line_gbps": 8.192,
+      "fixed_role": "A",
+      "fixed_admission": {
+        "f0_run": "sweepF0_read_20260911_083003_ceiling",
+        "c_min_mops": 221.962,
+        "c_ctl_mops": 10768.2,
+        "R_ops_s": 128000000.0,
+        "R_mops": 128.0,
+        "role": "A",
+        "spec": "doc/specs/2026-09-11-fixed-rate-ws-rerun-ds.zh.md 4.2",
+        "ok": true,
+        "rule": "R_A <= 0.60 x c_min"
+      },
+      "git_sha": "bea617c3",
+      "rows": 616,
+      "fixed_cells": 308,
+      "fixed_admitted": 308,
+      "fixed_saturated": 0,
+      "delivery_ratio_min": 0.9978271484375001,
+      "delivery_ratio_max": 0.99966064453125
+    },
+    {
+      "dir": "log/rsf_ws_bwlat/sweepF_read_20260911_093247_r512",
+      "file": "ws_fixed_r512.csv",
+      "fixed_ops_s": 512000000.0,
+      "offered_line_gbps": 32.768,
+      "fixed_role": "B",
+      "fixed_admission": {
+        "f0_run": "sweepF0_read_20260911_083003_ceiling",
+        "c_min_mops": 221.962,
+        "c_ctl_mops": 10768.2,
+        "R_ops_s": 512000000.0,
+        "R_mops": 512.0,
+        "role": "B",
+        "spec": "doc/specs/2026-09-11-fixed-rate-ws-rerun-ds.zh.md 4.2",
+        "ok": true,
+        "rule": "1.50 x c_min <= R_B <= 0.20 x c_ctl"
+      },
+      "git_sha": "bea617c3",
+      "rows": 616,
+      "fixed_cells": 308,
+      "fixed_admitted": 293,
+      "fixed_saturated": 28,
+      "delivery_ratio_min": 0.388836669921875,
+      "delivery_ratio_max": 0.9979064941406249
+    }
+  ],
+  "selection": {
+    "cells": "mode == fixed, pass_id == primary, fixed_admitted == 1 (reduce.py fixed_classify: every fatal gate passes, or G_RATE alone fails AND the raw aggregate is >= 0.90 x the same run's balanced_unpaced ceiling at that (path, ws) with bin CV <= 0.10)",
+    "latency": "sample_p50_ns, median over reps, IQR bar",
+    "bandwidth": "uniform_progress_line_gbps of the SAME cells",
+    "min_reps": 3,
+    "n_saturated": "admitted cells that are saturated; the figure draws a rung hollow when n_saturated > n / 2"
+  },
+  "untouched": [
+    "ws_latency.csv",
+    "ws_bandwidth.csv",
+    "provenance.json"
+  ]
+}

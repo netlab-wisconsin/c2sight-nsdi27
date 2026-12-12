@@ -1,0 +1,73 @@
+{
+  "generated_by": "doc/writing/plots/path1/saturation/extract_path1_data.py",
+  "git_sha": "551f76b93823030051998f8fa51a1b3c0ecb6207",
+  "run_dir": "log/path1_bw_lat/c2c_20260820_2220",
+  "run_pinned": "log/path1_bw_lat/c2c_20260820_2220",
+  "device_run_dir": "log/path1_bw_lat/c2c_shard_20260901_2054",
+  "device_run_pinned": "log/path1_bw_lat/c2c_shard_20260901_2054",
+  "device_batch": "dev_shard",
+  "device_placement": "shard1M",
+  "device_shared_batch": "dev_shared",
+  "device_shared_run": "log/path1_bw_lat/c2c_20260820_2220",
+  "device_shared_note": "the `shared` (allocating) read rule, drawn since 2026-09-06.  It comes from RUN's dev_shared batch (host_dirty_split, contiguous 1 MiB per holder) because the shard placement was never swept with this hint, and it does not need to be: 127.8-128.7 Mops/s across all four cells of BOTH placements (c2c_bandwidth.md s7) and 127.2-127.3 from DRAM, a dirty core and a clean sharer alike (rd_shared.md s4.3).  The cold-CAS gate is RECORDED, not enforced, on these two rows: the near cell is a holder-cache hit (cas_rd/op 0.008) and the far one is served by memory (1.00 read + 1.01 write CAS per op), which is the finding of c2c_bandwidth.md s7 and not a bad cell.  See the `source` column.",
+  "device_placement_note": "host_dirty_shard:16 -- the 16 holders own INTERLEAVED 1 KiB blocks, so the device's linear walk snoops all 16 at once.  RUN's own device rows (host_dirty_split, contiguous 1 MiB per core) read 30.8 / 29.4 GB/s = ONE holder core's supply rate; c2c_bandwidth.md section 9.",
+  "design_doc": "doc/specs/done/2026-08-20-path1-c2c-l2-bandwidth-plan.zh.md",
+  "question": "How fast can an agent read a cache line that lives in ANOTHER core's L2, and does it matter which socket that core is on?",
+  "series": {
+    "IntraC": {
+      "requester": "16 socket-1 host cores",
+      "holder_socket": 1,
+      "home_node": 1
+    },
+    "InterC": {
+      "requester": "16 socket-1 host cores",
+      "holder_socket": 0,
+      "home_node": 0
+    },
+    "InterD": {
+      "requester": "the CXL device (one link, socket 1)",
+      "holder_socket": 1,
+      "home_node": 1
+    },
+    "InterC/D": {
+      "requester": "the CXL device (one link, socket 1)",
+      "holder_socket": 0,
+      "home_node": 0
+    }
+  },
+  "method": {
+    "rounds": "R x (re-establish the holder state, read it EXACTLY once).  One pass, because a cross-core read leaves an M line in S and the next pass would measure that instead.",
+    "holder_state": "M (host_dirty_split): the only state that guarantees a core-to-core forward.  A clean line may be served by the LLC or the home.",
+    "conductor_cpu": 31,
+    "conductor_note": "off-package on purpose: 16 issuers plus 16 holders fill socket 1, so the automatic pick would put the hot polling loop on a holder.  Costs one interconnect crossing per pass boundary, ~0.1 % of a pass.",
+    "prefetch": "MSR 0x1a4 = 0x2f (four classic + AMP) for every drawn cell; restored to the as-found 0x20.  The witnesses REQUIRE it: a prefetched line retires as an L1 hit and is invisible to the data-source counters.",
+    "units": "host GiB/s x 1.073741824 -> decimal GB/s; device Mops/s x 0.064 -> decimal GB/s"
+  },
+  "witnesses": {
+    "imc_cas_rd_per_op": "socket-wide DRAM reads per operation.  ON A HOT HOST ROW THIS IS NOT A GATE: it cannot tell a load served by memory from the home's SPECULATIVE read alongside a cache forward.  Measured on InterC, the same rows read rem_dram/op 0.000-0.001 at every thread count while imc_cas_rd/op fell 0.950 -> 0.031 from 1 to 16 threads.  Gated only where there is no per-core witness.",
+    "mem_term_per_op": "the per-core witness's OWN direct-memory term per op -- rem_dram (cross-socket) or xsnp_none (an L3 hit, i.e. not a core).  Gate <= 0.05.  This is what fwd_share cannot say on its own.",
+    "imc_cas_wr_per_op": "DRAM writes per operation.  ~1.0 on the cross-socket rows and ~0.005 on the intra-socket ones: a far forward writes the dirty line back to its home as part of serving it, and a near one does not.",
+    "fwd_share": "forwards / all IDENTIFIED sources, per cell.  NOT per op: the kernel issues two 32 B loads per 64 B line and only the first is classified, so the per-op ceiling is ~0.81.  Gate >= 0.90.",
+    "xsnp": "IntraC.  MEM_LOAD_L3_HIT_RETIRED XSNP_FWD/NO_FWD/NONE -- another core forwarded it, or the L3 had it.",
+    "remote": "InterC.  MEM_LOAD_L3_MISS_RETIRED REMOTE_HITM/FWD/DRAM -- 0xd2 counts only on-package loads, so a far-socket forward lands here instead.",
+    "skew": "worker busy time / barrier-to-barrier span.  Below 0.80 the thread count, not the memory path, set the rate."
+  },
+  "bound_vs_ceiling": {
+    "port_cap_mops": 398.0,
+    "ports": 2,
+    "engine_cap_mops": 796.0,
+    "rule": "ach_cap_min = min over the offered-load ladder of achieved / cap.  >= 0.95 -> `bound`: the point sits on OUR issue engine, so it is a LOWER bound on the path.  Below -> `ceiling`: the path saturated.",
+    "duty_floor": 0.99,
+    "hollow": "drawn hollow when kind == bound OR duty < 0.99 -- either way the number understates the path."
+  },
+  "cannot_say": [
+    "Nothing about which of home distance and snoop distance produces the IntraC -> InterC gap: the home follows the holder, so both change at once (plan D6).",
+    "Nothing about the device's near/far difference from bandwidth alone if both points come back `bound` -- the engine cap hides it.  Latency is the axis that separates them, and that is path1_latency_breakdown's question.",
+    "Nothing past 16 issuer threads: the other 16 cores of the socket are the holders."
+  ],
+  "rows": {
+    "host_curves": 18,
+    "device_marks": 4,
+    "controls": 60
+  }
+}

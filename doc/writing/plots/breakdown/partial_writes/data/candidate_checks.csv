@@ -1,0 +1,112 @@
+hypothesis,topology,mask,measured_delta_ns,predicted_delta_ns,error_ns,within_15ns
+NC: no additional work,ls_ls_m,lo8,-2.5,0,-2.5,True
+NC: always expose DRAM read+route,ls_ls_m,lo8,-2.5,97,-99.5,False
+NC: hide read when holder shares home,ls_ls_m,lo8,-2.5,0,-2.5,True
+NCP: NCPF plus one read+route,ls_ls_m,lo8,352.5,97,255.5,False
+NCP: NC plus uniform 200,ls_ls_m,lo8,202.5,200,2.5,True
+NC: no additional work,ls_ls_m,lo32,2.5,0,2.5,True
+NC: always expose DRAM read+route,ls_ls_m,lo32,2.5,97,-94.5,False
+NC: hide read when holder shares home,ls_ls_m,lo32,2.5,0,2.5,True
+NCP: NCPF plus one read+route,ls_ls_m,lo32,355.0,97,258.0,False
+NCP: NC plus uniform 200,ls_ls_m,lo32,200.0,200,0.0,True
+NC: no additional work,ls_ls_m,lo63,0.0,0,0.0,True
+NC: always expose DRAM read+route,ls_ls_m,lo63,0.0,97,-97.0,False
+NC: hide read when holder shares home,ls_ls_m,lo63,0.0,0,0.0,True
+NCP: NCPF plus one read+route,ls_ls_m,lo63,355.0,97,258.0,False
+NCP: NC plus uniform 200,ls_ls_m,lo63,202.5,200,2.5,True
+NC: no additional work,ls_none_i,lo8,85.0,0,85.0,False
+NC: always expose DRAM read+route,ls_none_i,lo8,85.0,97,-12.0,True
+NC: hide read when holder shares home,ls_none_i,lo8,85.0,97,-12.0,True
+NCP: NCPF plus one read+route,ls_none_i,lo8,317.5,97,220.5,False
+NCP: NC plus uniform 200,ls_none_i,lo8,200.0,200,0.0,True
+NC: no additional work,ls_none_i,lo32,85.0,0,85.0,False
+NC: always expose DRAM read+route,ls_none_i,lo32,85.0,97,-12.0,True
+NC: hide read when holder shares home,ls_none_i,lo32,85.0,97,-12.0,True
+NCP: NCPF plus one read+route,ls_none_i,lo32,317.5,97,220.5,False
+NCP: NC plus uniform 200,ls_none_i,lo32,200.0,200,0.0,True
+NC: no additional work,ls_none_i,lo63,87.5,0,87.5,False
+NC: always expose DRAM read+route,ls_none_i,lo63,87.5,97,-9.5,True
+NC: hide read when holder shares home,ls_none_i,lo63,87.5,97,-9.5,True
+NCP: NCPF plus one read+route,ls_none_i,lo63,317.5,97,220.5,False
+NCP: NC plus uniform 200,ls_none_i,lo63,197.5,200,-2.5,True
+NC: no additional work,ls_rs_m,lo8,95.0,0,95.0,False
+NC: always expose DRAM read+route,ls_rs_m,lo8,95.0,97,-2.0,True
+NC: hide read when holder shares home,ls_rs_m,lo8,95.0,97,-2.0,True
+NCP: NCPF plus one read+route,ls_rs_m,lo8,317.5,97,220.5,False
+NCP: NC plus uniform 200,ls_rs_m,lo8,180.0,200,-20.0,False
+NC: no additional work,ls_rs_m,lo32,85.0,0,85.0,False
+NC: always expose DRAM read+route,ls_rs_m,lo32,85.0,97,-12.0,True
+NC: hide read when holder shares home,ls_rs_m,lo32,85.0,97,-12.0,True
+NCP: NCPF plus one read+route,ls_rs_m,lo32,320.0,97,223.0,False
+NCP: NC plus uniform 200,ls_rs_m,lo32,192.5,200,-7.5,True
+NC: no additional work,ls_rs_m,lo63,82.5,0,82.5,False
+NC: always expose DRAM read+route,ls_rs_m,lo63,82.5,97,-14.5,True
+NC: hide read when holder shares home,ls_rs_m,lo63,82.5,97,-14.5,True
+NCP: NCPF plus one read+route,ls_rs_m,lo63,322.5,97,225.5,False
+NCP: NC plus uniform 200,ls_rs_m,lo63,197.5,200,-2.5,True
+NC: no additional work,rs_none_i,lo8,90.0,0,90.0,False
+NC: always expose DRAM read+route,rs_none_i,lo8,90.0,97,-7.0,True
+NC: hide read when holder shares home,rs_none_i,lo8,90.0,97,-7.0,True
+NCP: NCPF plus one read+route,rs_none_i,lo8,245.0,97,148.0,False
+NCP: NC plus uniform 200,rs_none_i,lo8,110.0,200,-90.0,False
+NC: no additional work,rs_none_i,lo32,90.0,0,90.0,False
+NC: always expose DRAM read+route,rs_none_i,lo32,90.0,97,-7.0,True
+NC: hide read when holder shares home,rs_none_i,lo32,90.0,97,-7.0,True
+NCP: NCPF plus one read+route,rs_none_i,lo32,245.0,97,148.0,False
+NCP: NC plus uniform 200,rs_none_i,lo32,110.0,200,-90.0,False
+NC: no additional work,rs_none_i,lo63,90.0,0,90.0,False
+NC: always expose DRAM read+route,rs_none_i,lo63,90.0,97,-7.0,True
+NC: hide read when holder shares home,rs_none_i,lo63,90.0,97,-7.0,True
+NCP: NCPF plus one read+route,rs_none_i,lo63,245.0,97,148.0,False
+NCP: NC plus uniform 200,rs_none_i,lo63,110.0,200,-90.0,False
+NC: no additional work,rs_rs_m,lo8,0.0,0,0.0,True
+NC: always expose DRAM read+route,rs_rs_m,lo8,0.0,97,-97.0,False
+NC: hide read when holder shares home,rs_rs_m,lo8,0.0,0,0.0,True
+NCP: NCPF plus one read+route,rs_rs_m,lo8,345.0,97,248.0,False
+NCP: NC plus uniform 200,rs_rs_m,lo8,195.0,200,-5.0,True
+NC: no additional work,rs_rs_m,lo32,-2.5,0,-2.5,True
+NC: always expose DRAM read+route,rs_rs_m,lo32,-2.5,97,-99.5,False
+NC: hide read when holder shares home,rs_rs_m,lo32,-2.5,0,-2.5,True
+NCP: NCPF plus one read+route,rs_rs_m,lo32,345.0,97,248.0,False
+NCP: NC plus uniform 200,rs_rs_m,lo32,197.5,200,-2.5,True
+NC: no additional work,rs_rs_m,lo63,5.0,0,5.0,True
+NC: always expose DRAM read+route,rs_rs_m,lo63,5.0,97,-92.0,False
+NC: hide read when holder shares home,rs_rs_m,lo63,5.0,0,5.0,True
+NCP: NCPF plus one read+route,rs_rs_m,lo63,345.0,97,248.0,False
+NCP: NC plus uniform 200,rs_rs_m,lo63,190.0,200,-10.0,True
+NC: no additional work,hdm_none_i,lo8,80.0,0,80.0,False
+NC: always expose DRAM read+route,hdm_none_i,lo8,80.0,97,-17.0,False
+NC: hide read when holder shares home,hdm_none_i,lo8,80.0,97,-17.0,False
+NC: expose HDM read budget,hdm_none_i,lo8,80.0,100,-20.0,False
+NCP: NCPF plus one read+route,hdm_none_i,lo8,632.5,97,535.5,False
+NCP: NC plus uniform 200,hdm_none_i,lo8,737.5,200,537.5,False
+NC: no additional work,hdm_none_i,lo32,80.0,0,80.0,False
+NC: always expose DRAM read+route,hdm_none_i,lo32,80.0,97,-17.0,False
+NC: hide read when holder shares home,hdm_none_i,lo32,80.0,97,-17.0,False
+NC: expose HDM read budget,hdm_none_i,lo32,80.0,100,-20.0,False
+NCP: NCPF plus one read+route,hdm_none_i,lo32,632.5,97,535.5,False
+NCP: NC plus uniform 200,hdm_none_i,lo32,737.5,200,537.5,False
+NC: no additional work,hdm_none_i,lo63,80.0,0,80.0,False
+NC: always expose DRAM read+route,hdm_none_i,lo63,80.0,97,-17.0,False
+NC: hide read when holder shares home,hdm_none_i,lo63,80.0,97,-17.0,False
+NC: expose HDM read budget,hdm_none_i,lo63,80.0,100,-20.0,False
+NCP: NCPF plus one read+route,hdm_none_i,lo63,635.0,97,538.0,False
+NCP: NC plus uniform 200,hdm_none_i,lo63,740.0,200,540.0,False
+NC: no additional work,hdm_rs_m,lo8,72.5,0,72.5,False
+NC: always expose DRAM read+route,hdm_rs_m,lo8,72.5,97,-24.5,False
+NC: hide read when holder shares home,hdm_rs_m,lo8,72.5,97,-24.5,False
+NC: expose HDM read budget,hdm_rs_m,lo8,72.5,100,-27.5,False
+NCP: NCPF plus one read+route,hdm_rs_m,lo8,631.25,97,534.25,False
+NCP: NC plus uniform 200,hdm_rs_m,lo8,647.5,200,447.5,False
+NC: no additional work,hdm_rs_m,lo32,67.5,0,67.5,False
+NC: always expose DRAM read+route,hdm_rs_m,lo32,67.5,97,-29.5,False
+NC: hide read when holder shares home,hdm_rs_m,lo32,67.5,97,-29.5,False
+NC: expose HDM read budget,hdm_rs_m,lo32,67.5,100,-32.5,False
+NCP: NCPF plus one read+route,hdm_rs_m,lo32,631.25,97,534.25,False
+NCP: NC plus uniform 200,hdm_rs_m,lo32,652.5,200,452.5,False
+NC: no additional work,hdm_rs_m,lo63,65.0,0,65.0,False
+NC: always expose DRAM read+route,hdm_rs_m,lo63,65.0,97,-32.0,False
+NC: hide read when holder shares home,hdm_rs_m,lo63,65.0,97,-32.0,False
+NC: expose HDM read budget,hdm_rs_m,lo63,65.0,100,-35.0,False
+NCP: NCPF plus one read+route,hdm_rs_m,lo63,631.25,97,534.25,False
+NCP: NC plus uniform 200,hdm_rs_m,lo63,655.0,200,455.0,False

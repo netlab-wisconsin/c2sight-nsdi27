@@ -1,0 +1,198 @@
+{
+  "extractor": "doc/writing/plots/dram_bwlat/extract_path24_rw.py",
+  "extractor_git_sha": "5060b468",
+  "design_spec": "doc/specs/2026-08-31-dram-bwlat-path2-path4-ds.zh.md",
+  "results_doc": "doc/opened_issues/dram_rw_bwlat/README.md",
+  "reducer": "python/experiments/dram_rw_bwlat/reduce_dram_rw_bwlat.py",
+  "frozen_schema_version": 1,
+  "source": {
+    "run_id": "formal_20260901_041803",
+    "run_dir": "log/dram_rw_bwlat/formal_20260901_041803",
+    "label": "dram_rw_bwlat path2+path4 read+write formal",
+    "result_csv": "log/dram_rw_bwlat/formal_20260901_041803/result.csv",
+    "result_csv_sha256": "330a60f68a5402b6328f806e2edfaa1059fccc94f2a1ef3fb637e6ca11d43e3d",
+    "manifest_json": "log/dram_rw_bwlat/formal_20260901_041803/manifest.json",
+    "manifest_json_sha256": "a3cc7fee65f7d65b8314393e9aea00d7239a09bfc5efe4b66cde241e6be1d3e9",
+    "experiment": "dram_rw_bwlat.p24.v3",
+    "rw_schema_version": 4,
+    "db_schema_version": 3,
+    "mapping_epoch": "e0b66481-off-mapb33cc944028ad166",
+    "addr_map_sha": "b33cc944028ad166",
+    "imc_model_id": "0xa2e4f2de835e2905",
+    "boot_id": "e0b66481-bcba-456d-911f-e242df172f1a",
+    "git_sha": "5060b468",
+    "kernel_id": "6.8.0-84-generic",
+    "cpu_model": "Intel(R) Xeon(R) Gold 6438Y+",
+    "snc_mode": "off",
+    "msr_1a4_before_run": 32,
+    "cells_total": 361,
+    "ladder_base_cells": 336,
+    "ladder_base_admitted": 332
+  },
+  "rungs": [
+    "parked",
+    "0.10",
+    "0.25",
+    "0.50",
+    "0.70",
+    "0.85",
+    "0.95"
+  ],
+  "min_admitted_reps": 2,
+  "parked_rung_x_is_zero_by_construction": {
+    "reason": "a parked cell issues no pressure op, so its net CAS is an ambient residual and not a delivered bandwidth",
+    "max_abs_residual_gbps_admitted": 0.136008,
+    "max_abs_residual_gbps_all_reps": 0.700187,
+    "note": "the all-reps figure includes the reps the gates rejected; a large ambient residual on a parked cell is what G_IDLE exists to catch, so it is expected to be the larger of the two"
+  },
+  "figures": {
+    "path2_read": {
+      "file": "doc/writing/plots/dram_bwlat/path2/data/read_points.csv",
+      "sha256": "3944509bb0d4f25a4e4c69be3ca3a9f81730e94295036a4ed604aec832f50550",
+      "line_ids": [
+        "IntraC-same",
+        "IntraC-diff",
+        "InterD-same",
+        "InterD-diff"
+      ],
+      "n_lines": 4,
+      "n_rungs": 7,
+      "rows": 28,
+      "rows_admitted": 28,
+      "x_witness": [
+        "imc_cas_rd"
+      ],
+      "cha_witness": [
+        "measured"
+      ],
+      "source_cells": 84,
+      "source_cells_admitted": 82
+    },
+    "path2_write": {
+      "file": "doc/writing/plots/dram_bwlat/path2/data/write_points.csv",
+      "sha256": "69ef6b8e3f4ef6b60e59d182c12f0f059bc621c4a9ad4fe74a214c5484a77e35",
+      "line_ids": [
+        "IntraC-same",
+        "IntraC-diff",
+        "InterD-same",
+        "InterD-diff"
+      ],
+      "n_lines": 4,
+      "n_rungs": 7,
+      "rows": 28,
+      "rows_admitted": 28,
+      "x_witness": [
+        "imc_cas_wr"
+      ],
+      "cha_witness": [
+        "planned"
+      ],
+      "source_cells": 84,
+      "source_cells_admitted": 82
+    },
+    "path4_read": {
+      "file": "doc/writing/plots/dram_bwlat/path4/data/read_points.csv",
+      "sha256": "476632d85bc6eaaee8ae8293fac2bb196cde37894b020bc0c0d297f59bd39d0f",
+      "line_ids": [
+        "InterC-same",
+        "InterC-diff",
+        "InterCD-same",
+        "InterCD-diff"
+      ],
+      "n_lines": 4,
+      "n_rungs": 7,
+      "rows": 28,
+      "rows_admitted": 28,
+      "x_witness": [
+        "imc_cas_rd"
+      ],
+      "cha_witness": [
+        "measured"
+      ],
+      "source_cells": 84,
+      "source_cells_admitted": 84
+    },
+    "path4_write": {
+      "file": "doc/writing/plots/dram_bwlat/path4/data/write_points.csv",
+      "sha256": "154ad0eb611a4f497746d15f6eedf94f6dabdef04610507bce6b41c520e58910",
+      "line_ids": [
+        "InterC-same",
+        "InterC-diff",
+        "InterCD-same",
+        "InterCD-diff"
+      ],
+      "n_lines": 4,
+      "n_rungs": 7,
+      "rows": 28,
+      "rows_admitted": 28,
+      "x_witness": [
+        "imc_cas_wr"
+      ],
+      "cha_witness": [
+        "planned"
+      ],
+      "source_cells": 84,
+      "source_cells_admitted": 84
+    }
+  },
+  "withdrawn_design_absent": {
+    "withdrawn_design": "2026-08-31 five-line design: HDM rows LH-HDM / RH-HDM / D-HB on a soft x, device-generated pressure, same-path pressure, a \"mixed\" iMC-placement arm",
+    "authority": "doc/specs/2026-08-31-dram-bwlat-path2-path4-ds.zh.md section 11",
+    "checked_tokens": [
+      "LH-HDM",
+      "RH-HDM",
+      "D-HB",
+      "d_hdm_hb",
+      "mixed",
+      "soft_ops",
+      "imc_placement"
+    ],
+    "checked_files": [
+      "log/dram_rw_bwlat/formal_20260901_041803/result.csv",
+      "doc/writing/plots/dram_bwlat/path2/data/read_points.csv",
+      "doc/writing/plots/dram_bwlat/path2/data/write_points.csv",
+      "doc/writing/plots/dram_bwlat/path4/data/read_points.csv",
+      "doc/writing/plots/dram_bwlat/path4/data/write_points.csv"
+    ],
+    "any_present": false,
+    "per_token": {
+      "LH-HDM": {
+        "in_source_result_csv": false,
+        "in_frozen_csvs": [],
+        "present": false
+      },
+      "RH-HDM": {
+        "in_source_result_csv": false,
+        "in_frozen_csvs": [],
+        "present": false
+      },
+      "D-HB": {
+        "in_source_result_csv": false,
+        "in_frozen_csvs": [],
+        "present": false
+      },
+      "d_hdm_hb": {
+        "in_source_result_csv": false,
+        "in_frozen_csvs": [],
+        "present": false
+      },
+      "mixed": {
+        "in_source_result_csv": false,
+        "in_frozen_csvs": [],
+        "present": false
+      },
+      "soft_ops": {
+        "in_source_result_csv": false,
+        "in_frozen_csvs": [],
+        "present": false
+      },
+      "imc_placement": {
+        "in_source_result_csv": false,
+        "in_frozen_csvs": [],
+        "present": false
+      }
+    },
+    "checked_by": "scan_tokens() reads each file's raw text case-insensitively; the extractor exits non-zero on a hit, so this record can only be written when every token is absent",
+    "identity_guard": "every input row carries experiment == 'dram_rw_bwlat.p24.v3' and rw_schema_version >= 4; the withdrawn design wrote neither column"
+  }
+}

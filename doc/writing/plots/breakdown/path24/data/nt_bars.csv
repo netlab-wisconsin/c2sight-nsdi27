@@ -1,0 +1,3 @@
+bar,requester,opcode,path,corner,frame,measured,measured_reps,tor_res_ns,tor_inserts_per_op,tor_res_at,run,nested_res_ns,nested_ins_per_op,nested_res_at,nested_run,nested_rrq_ns,nested_wbq_ns
+IntraC NT W,IntraC,NTW,2,S1.S1_NTW,host TSC,145.5,145.5+145.5+145.5,125.0,1.0,tor_wcilf @S1C1,log/host_bw_lat/selfload_nt_s1mem_20260903_211306_tor_wcilf,1.8,1.036,IPQ @S0 (all CHAs),log/host_bw_lat/ntw_snoop_20260905_034233_nt_s1mem_rs_ipq,,
+InterC NT W,InterC,NTW,4,S0.S1_NTW,host TSC,299.5,298.5+299.5+299.5,275.1,1.0,tor_wcilf @S1C15,log/host_bw_lat/selfload_nt_s0mem_20260903_211306_tor_wcilf,88.9,1.009+1.000,RRQ @S0 + WBQ @S0 C15,log/host_bw_lat/selfload_nt_s0mem_20260903_211306_torq_remote+log/host_bw_lat/selfload_nt_s0mem_20260903_211306_torq_wbq,12.6,76.3

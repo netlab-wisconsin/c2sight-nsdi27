@@ -1,0 +1,27 @@
+{
+  "git_sha": "94f71a35",
+  "extracted_utc": "2026-08-29T19:41:46Z",
+  "runs": {
+    "sweep_ac": {
+      "dir": "log/rsf_ws_bwlat/sweepAC_read_20260829_175256_rev2b_formal",
+      "rows": 924,
+      "perf_admitted": 874
+    },
+    "sweep_b": {
+      "dir": "log/rsf_ws_bwlat/sweepB_read_20260829_003244_formal",
+      "rows": 1500,
+      "perf_admitted": 1435
+    }
+  },
+  "schema_version": "3",
+  "selection": {
+    "panels_a_b": "uniform_perf_admitted, pass_id == primary; panel b is balanced_unpaced / uniform_progress_line_gbps (ds rev 2 4.4)",
+    "panel_c": "sweep B, s0_hdm, primary, perf_admitted, paced only",
+    "panel_d": "perf_admitted AND the S0 IPQ witness not blind",
+    "min_reps": 3,
+    "worker_balance": "ALL unpaced s0_hdm rows -- the rejected ones are the transition evidence",
+    "pool_split": "split_admitted unpaced s0_hdm primary rows"
+  },
+  "uniform_perf_admitted": 585,
+  "lowrate_ops_s": 11853500.0
+}

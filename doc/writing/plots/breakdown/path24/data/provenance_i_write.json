@@ -1,0 +1,53 @@
+{
+ "bars": [
+  "IntraC W",
+  "InterD ItoMWr",
+  "InterD WOWrInvF",
+  "InterD RdOwnNoData",
+  "InterC W",
+  "InterC/D ItoMWr",
+  "InterC/D WOWrInvF",
+  "InterC/D RdOwnNoData"
+ ],
+ "corners": [
+  "S1.S1_W",
+  "S1.CXL_W-nc_push",
+  "S1.CXL_W-nc",
+  "S1.CXL_W-owned",
+  "S0.S1_W",
+  "S0.CXL_W-nc_push",
+  "S0.CXL_W-nc",
+  "S0.CXL_W-owned"
+ ],
+ "spec": "understanding/log.md D8c",
+ "opcodes": [
+  "ItoMWr",
+  "WOWrInvF",
+  "RdOwnNoData"
+ ],
+ "canon": {
+  "mem_wr": 50,
+  "hmc_install": 85,
+  "push": 56.0,
+  "own": 18
+ },
+ "run_dir": "results/cacheline_state_lat_20260615_new_s_construction",
+ "sources": [
+  {
+   "path": "results/cacheline_state_lat_20260615_new_s_construction/chart/chart_I_W.csv",
+   "sha256": "d17fda525d04f7e85d1f82fb6679910fe17af02a6bc82a4b5b2263e2e4bb54ee"
+  }
+ ],
+ "measured_from": "chart/chart_I_W.csv median_ns, minus dropped_ns",
+ "segments_from": "canon reduce_fwd_hitme.T_LLC / T_UPI / H_DRAM plus T_own = 18 (event_latency.md s5 event 28) and the two D8c device-write segments T_MEMWR = 50 (event 11-12) / T_FILL = 85 (event 19); hmc_rd and link derived from this run's own read corners; push re-derived from this run's S1.S1_M.CXL_W-nc_push and asserted against the twin's write_segments.csv",
+ "dev_data_push": {
+  "ns": 56.0,
+  "canon_owner": "doc/writing/plots/path1/breakdown/data/write_segments.csv",
+  "recipe": "S1.S1_M.CXL_W-nc_push - 3 - (hmc_rd + link + T_LLC + T_SNP)"
+ },
+ "dev_drop_ns": 3.0,
+ "host_drop_ns": 25,
+ "not_measured": "whether the DCOH looks its own cache up before a push write -- HMC Lkup is drawn on the device write bars by analogy with the read bars",
+ "mapping_epoch": null,
+ "git_sha": "60252ad91084d2a20d2d2503bd6a50b05871b746"
+}

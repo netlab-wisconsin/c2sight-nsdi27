@@ -1,0 +1,70 @@
+{
+  "frozen_utc": "2026-09-05T04:56:52.116943+00:00",
+  "git_sha": "7971cf673fc748de172452c7bad4544ee5aec0bf",
+  "frozen_by": "doc/writing/plots/path2/breakdown/extract_nt_bars.py",
+  "quantity": "unloaded p50 of a fenced non-temporal store (MOVNT x2 + MFENCE), the probe alone on the box",
+  "instrument": "bin/host_bw_lat_probe --victim-op nt (HBL_VOP_NT); NOT the cacheline_state_lat sweep the other twelve bars come from",
+  "uncore_ghz": 2.3,
+  "no_model": "an NT store reads no directory (GDir Lkup does not apply) and takes no ownership (Own does not apply); the canon left is TOR Insertion 22, 15 % of the Path-2 measurement.  Since 2026-09-05 breakdown/path24 splits the bar by the AUTHOR'S HYPOTHESIS (breakdown/hypothesis_segments.csv), not by a model frozen here",
+  "nested": "the OTHER socket's TOR entry per op, drawn as the lower I-mark in breakdown/path24: Path 2 = S0's IPQ entry (the snoop the S1 home sends), Path 4 = the S0 home's RRQ + WBQ entries, order unknown; doc/opened_issues/ntw_breakdown.md",
+  "runs": [
+    {
+      "bar": "IntraC NT W",
+      "run": "log/host_bw_lat/selfload_nt_s1mem_20260903_211306_tor_wcilf",
+      "result_sha256": "2442110c673d1d9f0155adf740bbb0748d0c447ace1d5916ecd814fc0536e382",
+      "probe_op": "nt",
+      "probe_fence": "mfence",
+      "victim_cpu": "32",
+      "victim_target": "dram:1",
+      "victim_ws_bytes": "8388608",
+      "victim_samples": "8456951",
+      "solo_p50_per_rep": [
+        145.5,
+        145.5,
+        145.5
+      ],
+      "nested": [
+        {
+          "cls": "IPQ",
+          "res_ns": 1.76,
+          "ins_per_op": 1.0357,
+          "run": "log/host_bw_lat/ntw_snoop_20260905_034233_nt_s1mem_rs_ipq"
+        }
+      ],
+      "msr_1a4_before_run": 32,
+      "uncore_pinned": true
+    },
+    {
+      "bar": "InterC NT W",
+      "run": "log/host_bw_lat/selfload_nt_s0mem_20260903_211306_tor_wcilf",
+      "result_sha256": "722a29c18c1652311a368e602c0487f9ee35aa701cd647338318b0abf7fd4a0f",
+      "probe_op": "nt",
+      "probe_fence": "mfence",
+      "victim_cpu": "32",
+      "victim_target": "dram:0",
+      "victim_ws_bytes": "8388608",
+      "victim_samples": "5442601",
+      "solo_p50_per_rep": [
+        298.5,
+        299.5,
+        299.5
+      ],
+      "nested": [
+        {
+          "cls": "RRQ",
+          "res_ns": 12.61,
+          "ins_per_op": 1.0093,
+          "run": "log/host_bw_lat/selfload_nt_s0mem_20260903_211306_torq_remote"
+        },
+        {
+          "cls": "WBQ",
+          "res_ns": 76.27,
+          "ins_per_op": 1.0001,
+          "run": "log/host_bw_lat/selfload_nt_s0mem_20260903_211306_torq_wbq"
+        }
+      ],
+      "msr_1a4_before_run": 32,
+      "uncore_pinned": true
+    }
+  ]
+}

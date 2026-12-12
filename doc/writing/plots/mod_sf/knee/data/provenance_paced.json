@@ -1,0 +1,381 @@
+{
+  "spec": "doc/specs/2026-09-11-fixed-rate-ws-rerun-ds.zh.md \u00a77.3",
+  "campaign_dir": "log/sf_cliff_two_sided/20260911_173621_paced",
+  "extract_script": "doc/writing/plots/mod_sf/knee/extract_host_ws_knee_data.py",
+  "main": {
+    "ladder": "paced_r192",
+    "source_run_dir": "log/sf_cliff_two_sided/20260911_173621_paced/A2_paced_r192",
+    "source_csv": "log/sf_cliff_two_sided/20260911_173621_paced/A2_paced_r192/result.csv",
+    "git_sha": "5787f751",
+    "host_rate_gib_s_target": 192.0,
+    "host_prefetch": "off",
+    "msr_1a4_before_run": 32,
+    "host_rate_admission": {
+      "worker_floor_gib_s": 4.7653,
+      "n_cells": 6,
+      "R_gib_s": 192.0,
+      "R_per_worker": 3.0,
+      "admit_frac": 0.8,
+      "rule": "R/64 <= 0.80 x worker_floor (doc/specs/2026-09-11-fixed-rate-ws-rerun-ds.zh.md \u00a74.1)",
+      "ok": true
+    },
+    "row_counts": {
+      "input": 150,
+      "filtered_co": 130,
+      "solo_lat_reps": 10,
+      "solo_bw_reps": 10,
+      "w_points": 13,
+      "valid_points": 13
+    },
+    "filters": [
+      "arm == \"co\"",
+      "rc == 0",
+      "overlap_frac >= 0.99",
+      "bstat_ok is empty or bstat_ok == 1",
+      "device_hint == \"shared\"",
+      "device_window_bytes == 262144",
+      "host_range_policy == \"per_core_shared_by_smt_even_odd_lines\"",
+      "paced ladders: a W point is valid only if n_rate_ok + n_saturated == n_lat + n_bw (spec 2026-09-11 \u00a75.1 check 9)"
+    ],
+    "solo": {
+      "solo_latency_ns_median": 120.0,
+      "solo_bw_gib_s_median": 23.5657
+    },
+    "knee": {
+      "baseline_max_bytes": 2097152,
+      "latency_bytes": 2359296,
+      "latency_mib_core": 2.25,
+      "latency_note": "baseline 120.6 ns (stdev 0.88), threshold 5.00 ns",
+      "bw_bytes": null,
+      "bw_note": "baseline 23.564 GiB/s (stdev 0.0021), threshold 0.7069 GiB/s \u2014 no knee"
+    },
+    "host_rate": {
+      "host_gib_s_min": 187.9164,
+      "host_gib_s_max": 191.4011,
+      "host_gib_s_spread": 1.0185438844081731,
+      "host_rate_ratio_min": 0.9787,
+      "host_rate_ratio_max": 0.9969,
+      "n_rate_ok": 130,
+      "n_rate_fail": 0,
+      "n_saturated": 0
+    },
+    "host_gib_s_scope": "both modes (all co rows at the W)",
+    "damage_slopes_ns_per_snoop": {
+      "2.25": {
+        "latency_ns_mean": 129.144,
+        "h2d_lat_per_op_mean": 0.0219676,
+        "slope_ns_per_snoop": 416.2493854585847
+      },
+      "2.5": {
+        "latency_ns_mean": 140.10999999999999,
+        "h2d_lat_per_op_mean": 0.0483822,
+        "slope_ns_per_snoop": 415.64873031817456
+      },
+      "2.75": {
+        "latency_ns_mean": 155.906,
+        "h2d_lat_per_op_mean": 0.0874008,
+        "slope_ns_per_snoop": 410.8200382605194
+      },
+      "3.0": {
+        "latency_ns_mean": 168.13,
+        "h2d_lat_per_op_mean": 0.1179084,
+        "slope_ns_per_snoop": 408.19822845530933
+      },
+      "3.25": {
+        "latency_ns_mean": 184.702,
+        "h2d_lat_per_op_mean": 0.1582544,
+        "slope_ns_per_snoop": 408.84803202944124
+      },
+      "3.5": {
+        "latency_ns_mean": 197.654,
+        "h2d_lat_per_op_mean": 0.1890126,
+        "slope_ns_per_snoop": 410.84033551202407
+      },
+      "3.75": {
+        "latency_ns_mean": 208.27200000000002,
+        "h2d_lat_per_op_mean": 0.2131038,
+        "slope_ns_per_snoop": 414.2206755581084
+      },
+      "4.0": {
+        "latency_ns_mean": 225.99,
+        "h2d_lat_per_op_mean": 0.25339300000000003,
+        "slope_ns_per_snoop": 418.28306227875277
+      }
+    }
+  },
+  "ctrl": {
+    "unpaced_pf_on": {
+      "ladder": "unpaced_pf_on",
+      "source_run_dir": "log/sf_cliff_two_sided/20260911_173621_paced/A1_unpaced_pf_on",
+      "source_csv": "log/sf_cliff_two_sided/20260911_173621_paced/A1_unpaced_pf_on/result.csv",
+      "git_sha": "5787f751",
+      "host_rate_gib_s_target": -1,
+      "host_prefetch": "on",
+      "msr_1a4_before_run": 32,
+      "host_rate_admission": null,
+      "row_counts": {
+        "input": 150,
+        "filtered_co": 130,
+        "solo_lat_reps": 10,
+        "solo_bw_reps": 10,
+        "w_points": 13,
+        "valid_points": 13
+      },
+      "filters": [
+        "arm == \"co\"",
+        "rc == 0",
+        "overlap_frac >= 0.99",
+        "bstat_ok is empty or bstat_ok == 1",
+        "device_hint == \"shared\"",
+        "device_window_bytes == 262144",
+        "host_range_policy == \"per_core_shared_by_smt_even_odd_lines\"",
+        "paced ladders: a W point is valid only if n_rate_ok + n_saturated == n_lat + n_bw (spec 2026-09-11 \u00a75.1 check 9)"
+      ],
+      "solo": {
+        "solo_latency_ns_median": 120.0,
+        "solo_bw_gib_s_median": 23.5657
+      },
+      "knee": {
+        "baseline_max_bytes": 2097152,
+        "latency_bytes": 2359296,
+        "latency_mib_core": 2.25,
+        "latency_note": "baseline 122.8 ns (stdev 4.96), threshold 14.88 ns",
+        "bw_bytes": null,
+        "bw_note": "baseline 23.561 GiB/s (stdev 0.0080), threshold 0.7068 GiB/s \u2014 no knee"
+      },
+      "host_rate": {
+        "host_gib_s_min": 391.9847,
+        "host_gib_s_max": 1692.5506,
+        "host_gib_s_spread": 4.317899652716037,
+        "host_rate_ratio_min": null,
+        "host_rate_ratio_max": null,
+        "n_rate_ok": 0,
+        "n_rate_fail": 0,
+        "n_saturated": 0
+      },
+      "host_gib_s_scope": "both modes (all co rows at the W)",
+      "damage_slopes_ns_per_snoop": {
+        "1.75": {
+          "latency_ns_mean": 122.556,
+          "h2d_lat_per_op_mean": 0.0060490000000000006,
+          "slope_ns_per_snoop": 422.5491816829223
+        },
+        "2.0": {
+          "latency_ns_mean": 131.454,
+          "h2d_lat_per_op_mean": 0.026680799999999998,
+          "slope_ns_per_snoop": 429.2974723396603
+        },
+        "2.25": {
+          "latency_ns_mean": 147.392,
+          "h2d_lat_per_op_mean": 0.0621244,
+          "slope_ns_per_snoop": 440.92176342950586
+        },
+        "2.5": {
+          "latency_ns_mean": 188.00799999999998,
+          "h2d_lat_per_op_mean": 0.1550642,
+          "slope_ns_per_snoop": 438.57963346794406
+        },
+        "2.75": {
+          "latency_ns_mean": 206.72199999999998,
+          "h2d_lat_per_op_mean": 0.200793,
+          "slope_ns_per_snoop": 431.89752630818793
+        },
+        "3.0": {
+          "latency_ns_mean": 258.576,
+          "h2d_lat_per_op_mean": 0.32141000000000003,
+          "slope_ns_per_snoop": 431.15024423633366
+        },
+        "3.25": {
+          "latency_ns_mean": 284.854,
+          "h2d_lat_per_op_mean": 0.3805538,
+          "slope_ns_per_snoop": 433.19499108930194
+        },
+        "3.5": {
+          "latency_ns_mean": 305.896,
+          "h2d_lat_per_op_mean": 0.42424439999999997,
+          "slope_ns_per_snoop": 438.18138789810786
+        },
+        "3.75": {
+          "latency_ns_mean": 325.18600000000004,
+          "h2d_lat_per_op_mean": 0.456233,
+          "slope_ns_per_snoop": 449.73949714290734
+        },
+        "4.0": {
+          "latency_ns_mean": 366.72200000000004,
+          "h2d_lat_per_op_mean": 0.5098811999999999,
+          "slope_ns_per_snoop": 483.8813433403704
+        }
+      }
+    },
+    "unpaced_pf_off": {
+      "ladder": "unpaced_pf_off",
+      "source_run_dir": "log/sf_cliff_two_sided/20260911_173621_paced/A1b_unpaced_pf_off",
+      "source_csv": "log/sf_cliff_two_sided/20260911_173621_paced/A1b_unpaced_pf_off/result.csv",
+      "git_sha": "5787f751",
+      "host_rate_gib_s_target": -1,
+      "host_prefetch": "off",
+      "msr_1a4_before_run": 32,
+      "host_rate_admission": null,
+      "row_counts": {
+        "input": 150,
+        "filtered_co": 130,
+        "solo_lat_reps": 10,
+        "solo_bw_reps": 10,
+        "w_points": 13,
+        "valid_points": 13
+      },
+      "filters": [
+        "arm == \"co\"",
+        "rc == 0",
+        "overlap_frac >= 0.99",
+        "bstat_ok is empty or bstat_ok == 1",
+        "device_hint == \"shared\"",
+        "device_window_bytes == 262144",
+        "host_range_policy == \"per_core_shared_by_smt_even_odd_lines\"",
+        "paced ladders: a W point is valid only if n_rate_ok + n_saturated == n_lat + n_bw (spec 2026-09-11 \u00a75.1 check 9)"
+      ],
+      "solo": {
+        "solo_latency_ns_median": 120.0,
+        "solo_bw_gib_s_median": 23.5657
+      },
+      "knee": {
+        "baseline_max_bytes": 2097152,
+        "latency_bytes": 3145728,
+        "latency_mib_core": 3.0,
+        "latency_note": "baseline 120.0 ns (stdev 0.00), threshold 5.00 ns",
+        "bw_bytes": null,
+        "bw_note": "baseline 23.566 GiB/s (stdev 0.0000), threshold 0.7070 GiB/s \u2014 no knee"
+      },
+      "host_rate": {
+        "host_gib_s_min": 405.7969,
+        "host_gib_s_max": 1566.4322,
+        "host_gib_s_spread": 3.8601384091401387,
+        "host_rate_ratio_min": null,
+        "host_rate_ratio_max": null,
+        "n_rate_ok": 0,
+        "n_rate_fail": 0,
+        "n_saturated": 0
+      },
+      "host_gib_s_scope": "both modes (all co rows at the W)",
+      "damage_slopes_ns_per_snoop": {
+        "3.0": {
+          "latency_ns_mean": 125.138,
+          "h2d_lat_per_op_mean": 0.0120698,
+          "slope_ns_per_snoop": 425.6905665379712
+        },
+        "3.25": {
+          "latency_ns_mean": 130.58599999999998,
+          "h2d_lat_per_op_mean": 0.024704999999999998,
+          "slope_ns_per_snoop": 428.4962558186596
+        },
+        "3.5": {
+          "latency_ns_mean": 130.746,
+          "h2d_lat_per_op_mean": 0.024794,
+          "slope_ns_per_snoop": 433.4113091877071
+        },
+        "3.75": {
+          "latency_ns_mean": 132.33800000000002,
+          "h2d_lat_per_op_mean": 0.0276552,
+          "slope_ns_per_snoop": 446.136712083081
+        },
+        "4.0": {
+          "latency_ns_mean": 133.788,
+          "h2d_lat_per_op_mean": 0.0296378,
+          "slope_ns_per_snoop": 465.21671649042815
+        }
+      }
+    },
+    "paced_r96": {
+      "ladder": "paced_r96",
+      "source_run_dir": "log/sf_cliff_two_sided/20260911_173621_paced/A3_paced_r96",
+      "source_csv": "log/sf_cliff_two_sided/20260911_173621_paced/A3_paced_r96/result.csv",
+      "git_sha": "5787f751",
+      "host_rate_gib_s_target": 96.0,
+      "host_prefetch": "off",
+      "msr_1a4_before_run": 32,
+      "host_rate_admission": {
+        "worker_floor_gib_s": 4.7653,
+        "n_cells": 6,
+        "R_gib_s": 96.0,
+        "R_per_worker": 1.5,
+        "admit_frac": 0.8,
+        "rule": "R/64 <= 0.80 x worker_floor (doc/specs/2026-09-11-fixed-rate-ws-rerun-ds.zh.md \u00a74.1)",
+        "ok": true
+      },
+      "row_counts": {
+        "input": 150,
+        "filtered_co": 130,
+        "solo_lat_reps": 10,
+        "solo_bw_reps": 10,
+        "w_points": 13,
+        "valid_points": 13
+      },
+      "filters": [
+        "arm == \"co\"",
+        "rc == 0",
+        "overlap_frac >= 0.99",
+        "bstat_ok is empty or bstat_ok == 1",
+        "device_hint == \"shared\"",
+        "device_window_bytes == 262144",
+        "host_range_policy == \"per_core_shared_by_smt_even_odd_lines\"",
+        "paced ladders: a W point is valid only if n_rate_ok + n_saturated == n_lat + n_bw (spec 2026-09-11 \u00a75.1 check 9)"
+      ],
+      "solo": {
+        "solo_latency_ns_median": 120.0,
+        "solo_bw_gib_s_median": 23.5657
+      },
+      "knee": {
+        "baseline_max_bytes": 2097152,
+        "latency_bytes": null,
+        "latency_mib_core": null,
+        "latency_note": "baseline 120.0 ns (stdev 0.00), threshold 5.00 ns \u2014 no knee",
+        "bw_bytes": null,
+        "bw_note": "baseline 23.566 GiB/s (stdev 0.0000), threshold 0.7070 GiB/s \u2014 no knee"
+      },
+      "host_rate": {
+        "host_gib_s_min": 95.3329,
+        "host_gib_s_max": 95.7368,
+        "host_gib_s_spread": 1.0042367325445887,
+        "host_rate_ratio_min": 0.9931,
+        "host_rate_ratio_max": 0.9973,
+        "n_rate_ok": 130,
+        "n_rate_fail": 0,
+        "n_saturated": 0
+      },
+      "host_gib_s_scope": "both modes (all co rows at the W)",
+      "damage_slopes_ns_per_snoop": {
+        "3.0": {
+          "latency_ns_mean": 122.606,
+          "h2d_lat_per_op_mean": 0.0063876,
+          "slope_ns_per_snoop": 407.9779572922529
+        },
+        "3.25": {
+          "latency_ns_mean": 123.52799999999999,
+          "h2d_lat_per_op_mean": 0.008632,
+          "slope_ns_per_snoop": 408.7117701575523
+        },
+        "3.5": {
+          "latency_ns_mean": 124.172,
+          "h2d_lat_per_op_mean": 0.010195,
+          "slope_ns_per_snoop": 409.2202059833249
+        },
+        "3.75": {
+          "latency_ns_mean": 125.16199999999999,
+          "h2d_lat_per_op_mean": 0.0125526,
+          "slope_ns_per_snoop": 411.2295460701362
+        },
+        "4.0": {
+          "latency_ns_mean": 124.97,
+          "h2d_lat_per_op_mean": 0.012045799999999999,
+          "slope_ns_per_snoop": 412.59194075943475
+        }
+      }
+    }
+  },
+  "notes": [
+    "data/host_ws_knee.csv and data/provenance.json (the 2026-08-14 free-running run) are untouched by this freeze.",
+    "h2d counts bracket the whole cell (cold+warm+measured); slope denominators are mode=lat rows only.",
+    "host_saturated was decided offline by run_host_ws_knee_paced.py against the unpaced prefetch-off ladder (spec \u00a75.1)."
+  ],
+  "generated_utc": "2026-09-12T06:00:31+00:00"
+}

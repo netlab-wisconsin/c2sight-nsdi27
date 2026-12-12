@@ -1,0 +1,9 @@
+a,b,hint,measured_delta_ns,predicted_delta_ns,error_ns,within_15ns
+ls_ls_m,ls_none_i,nc,-7.5,-55.0,47.5,False
+ls_ls_m,ls_none_i,nc_push,-2.5,0,-2.5,True
+ls_rs_m,ls_none_i,nc,42.5,46.0,-3.5,True
+ls_rs_m,ls_none_i,nc_push,42.5,64,-21.5,False
+rs_none_i,ls_none_i,nc,125.0,116.0,9.0,True
+rs_none_i,ls_none_i,nc_push,37.5,64,-26.5,False
+hdm_rs_m,hdm_none_i,nc,402.5,402.0,0.5,True
+hdm_rs_m,hdm_none_i,nc_push,317.5,402,-84.5,False

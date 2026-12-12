@@ -1,0 +1,28 @@
+module_id,socket,instance,queue_group,service_kind,operation,latency_value,latency_unit,source_clock_hz,enqueue_interval_cycles,dequeue_interval_cycles,evidence,source_path,source_key,notes
+dev_lookup,LS,dev,,delay_only,lookup,200,ns,,,,derived,src/experiments/track_less_trace_sim/profiles/inputs/v1_segments.csv,bucket=hmc_rd+bucket=hmc_miss,this DCOH's lookup + miss
+dev_install,LS,dev,,delay_only,install,125,ns,,,,derived,src/experiments/track_less_trace_sim/profiles/inputs/v1_segments.csv,bucket=hmc_fill,this DCOH's fill
+cxl_d2h,LS,link,,delay_only,cross,45,ns,,,,derived,src/experiments/track_less_trace_sim/profiles/inputs/v1_segments.csv,bucket=link,one CXL crossing; device to host
+cxl_h2d,LS,link,,delay_only,cross,45,ns,,,,derived,src/experiments/track_less_trace_sim/profiles/inputs/v1_segments.csv,bucket=link,one CXL crossing; host to device
+host_ingress,both,cha*,ingress_prq,queued,prq,22,ns,,1,1,derived,src/experiments/track_less_trace_sim/profiles/inputs/v1_segments.csv,bucket=tor,the TOR pipe; one class per ingress queue
+host_ingress,both,cha*,ingress_rrq,queued,rrq,22,ns,,1,1,derived,src/experiments/track_less_trace_sim/profiles/inputs/v1_segments.csv,bucket=tor,the TOR pipe; one class per ingress queue
+host_ingress,both,cha*,ingress_ipq,queued,ipq,22,ns,,1,1,derived,src/experiments/track_less_trace_sim/profiles/inputs/v1_segments.csv,bucket=tor,the TOR pipe; one class per ingress queue
+sf_service,both,cha*,sf,queued,lookup,22,ns,,1,1,derived,src/experiments/track_less_trace_sim/profiles/inputs/path1_segments.csv,bucket=uncore,the LDir lookup strip of the path-1 breakdown
+sf_service,both,cha*,sf,queued,insert,22,ns,,1,1,assumed,,,= the SF lookup; no per-operation measurement exists
+sf_service,both,cha*,sf,queued,update,22,ns,,1,1,assumed,,,= the SF lookup; no per-operation measurement exists
+sf_service,both,cha*,sf,queued,remove,22,ns,,1,1,assumed,,,= the SF lookup; no per-operation measurement exists
+llc_service,both,cha*,llc,queued,lookup,22,ns,,1,1,derived,doc/trace_model.md,author_2026-09-08_D9,2026-09-08: llc/hitme/sf/rsf lookups are all 22 ns; parallel with the TOR allocation
+llc_service,both,cha*,llc,queued,deposit,22,ns,,1,1,assumed,,,= the LLC lookup
+rsf_service,RS,cha*,rsf,queued,lookup,22,ns,,1,1,derived,doc/trace_model.md,author_2026-09-08_D9,2026-09-08: llc/hitme/sf/rsf lookups are all 22 ns; parallel with the TOR allocation
+rsf_service,RS,cha*,rsf,queued,insert,22,ns,,1,1,assumed,,,= the RSF lookup; the path13 rdir strip is 38; the author's 22 wins for v1
+rsf_service,RS,cha*,rsf,queued,remove,22,ns,,1,1,assumed,,,= the RSF lookup; the path13 rdir strip is 38; the author's 22 wins for v1
+hitme_service,both,cha*,hitme,queued,lookup,22,ns,,1,1,derived,doc/trace_model.md,author_2026-09-08_D9,2026-09-08: llc/hitme/sf/rsf lookups are all 22 ns; parallel with the TOR allocation
+dir_service,both,cha*,dir,queued,lookup,0,ns,,1,1,assumed,,,D6: a CHA pipe stage; the 67 / 30 are booked on imc_read / imc_write
+dir_service,both,cha*,dir,queued,update,0,ns,,1,1,assumed,,,D6: a CHA pipe stage; the 67 / 30 are booked on imc_read / imc_write
+imc_read,both,imc*,imc_rd,queued,read,67,ns,,1,1,derived,src/experiments/track_less_trace_sim/profiles/inputs/v1_segments.csv,bucket=gdir,one DRAM read; directory bits included
+imc_write,both,imc*,imc_wr,queued,write,30,ns,,1,1,derived,src/experiments/track_less_trace_sim/profiles/inputs/v1_segments.csv,bucket=mem_wr,= gdir_upd 30 (author 2026-09-06); one iMC write carries both
+upi_ls2rs,both,upi,,delay_only,cross,32,ns,,,,derived,src/experiments/track_less_trace_sim/profiles/inputs/v1_segments.csv,bucket=upi,
+upi_rs2ls,both,upi,,delay_only,cross,32,ns,,,,derived,src/experiments/track_less_trace_sim/profiles/inputs/v1_segments.csv,bucket=upi,
+response_service,both,cha*,resp,queued,comp,30,ns,,1,1,derived,src/experiments/track_less_trace_sim/profiles/inputs/v1_segments.csv,bucket=comp,the completion / GO service point
+data_fwd,both,cha*,,delay_only,fwd,15,ns,,,,derived,src/experiments/track_less_trace_sim/profiles/inputs/v1_segments.csv,bucket=data_fwd,
+extcmp,LS,dev,,delay_only,extcmp,20,ns,,,,derived,src/experiments/track_less_trace_sim/profiles/inputs/v1_segments.csv,bucket=extcmp,
+dev_push,LS,dev,,delay_only,push,56,ns,,,,derived,src/experiments/track_less_trace_sim/profiles/inputs/v1_segments.csv,bucket=push,

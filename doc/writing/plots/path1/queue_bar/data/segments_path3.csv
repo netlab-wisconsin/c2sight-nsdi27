@@ -1,0 +1,5 @@
+path,bar,actor,segment,kind,ns,total_ns,unloaded_ns,load_gb_s,p25_ns,p75_ns,stall_frac,source,note
+3,Host R,host,unloaded,unloaded,137.80,139.20,137.80,39.01,138.90,139.90,,doc/writing/plots/path1/bwlat/data/summary_ldir_interC.csv,"unrel, 0 -> 36.3 GiB/s"
+3,Host R,host,other,added,1.40,139.20,137.80,39.01,138.90,139.90,,doc/writing/plots/path1/bwlat/data/summary_ldir_interC.csv,"unrel, 0 -> 36.3 GiB/s"
+3,Dev R,device,unloaded,unloaded,443.30,465.50,443.30,19.34,464.05,466.67,,doc/writing/plots/path1/bwlat/data/unrel/summary_nc_ldir_interCD.csv,"RdCurr, plateau rung"
+3,Dev R,device,other,added,22.20,465.50,443.30,19.34,464.05,466.67,,doc/writing/plots/path1/bwlat/data/unrel/summary_nc_ldir_interCD.csv,"RdCurr, plateau rung"

@@ -1,0 +1,73 @@
+{
+ "extractor_git_sha": "61ab6b21",
+ "geometry": "log/dcoh_geometry/geom_20260825_161026/geometry.json",
+ "t_hit_ns": 120.0390625,
+ "campaigns": [
+  {
+   "run_id": "mixture_20260826_0342/pinfit",
+   "P": 21,
+   "git_sha": "61ab6b21"
+  },
+  {
+   "run_id": "mixture_20260826_0342/victim",
+   "P": 22,
+   "git_sha": "61ab6b21"
+  },
+  {
+   "run_id": "mixture_20260826_0427/over26",
+   "P": 26,
+   "git_sha": "61ab6b21"
+  },
+  {
+   "run_id": "mixture_20260826_0427/over32",
+   "P": 32,
+   "git_sha": "61ab6b21"
+  },
+  {
+   "run_id": "mixture_20260826_0427/pinfit",
+   "P": 21,
+   "git_sha": "61ab6b21"
+  },
+  {
+   "run_id": "mixture_20260826_0451/over26",
+   "P": 26,
+   "git_sha": "61ab6b21"
+  },
+  {
+   "run_id": "mixture_20260826_0451/pinfit",
+   "P": 21,
+   "git_sha": "61ab6b21"
+  },
+  {
+   "run_id": "mixture_20260826_0517/p23",
+   "P": 23,
+   "git_sha": "61ab6b21"
+  },
+  {
+   "run_id": "mixture_20260826_0517/p24",
+   "P": 24,
+   "git_sha": "61ab6b21"
+  },
+  {
+   "run_id": "mixture_20260826_0517/p25",
+   "P": 25,
+   "git_sha": "61ab6b21"
+  },
+  {
+   "run_id": "mixture_20260826_0517/p28",
+   "P": 28,
+   "git_sha": "61ab6b21"
+  },
+  {
+   "run_id": "mixture_20260826_0532/victim",
+   "P": 22,
+   "git_sha": "61ab6b21"
+  }
+ ],
+ "skipped": [
+  {
+   "arm": "log/ldir_sf_busy/mixture_20260826_0342/nonres/",
+   "why": "arena_band_bits=0 (collapsed band, ds \u00a74 cell 4): x is not a P"
+  }
+ ]
+}

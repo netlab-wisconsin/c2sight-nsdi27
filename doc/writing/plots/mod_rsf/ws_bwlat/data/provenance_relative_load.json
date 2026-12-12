@@ -1,0 +1,20 @@
+{
+  "git_sha": "e5ea9bc2",
+  "extracted_utc": "2026-08-30T05:31:54Z",
+  "run": {
+    "dir": "log/rsf_ws_bwlat/sweepBR_read_20260829_195738_br_formal",
+    "rows": 1680,
+    "relative_rows": 1650,
+    "queue_load_admitted": 1529,
+    "load_saturated": 600
+  },
+  "schema_version": "5",
+  "spec": "doc/specs/2026-08-29-rsf-ws-bwlat-queue-load-update-ds.zh.md",
+  "selection": {
+    "curve": "queue_load_admitted, pass_id == primary, median per (queue row, rung); saturated and split cells KEPT",
+    "ceilings": "median of uniform_perf_admitted balanced_unpaced calibration cells (patch 3.1)",
+    "residency": "matched pass, counter_blind bit clear, queue_load_admitted"
+  },
+  "window": "--min-work-s 4 --max-work-s 8; the ds 3.6 floor of 2 s cannot hold the four cache-resident rows steady (patch 3.1, README blind spot 21)",
+  "verdict_as_run": "H4-relative NOT SUPPORTED; frozen in the run's analysis_asrun_20260830/"
+}

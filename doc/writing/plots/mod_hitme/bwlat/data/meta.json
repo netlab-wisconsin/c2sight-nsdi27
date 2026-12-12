@@ -1,0 +1,17 @@
+{
+  "panels": {
+    "InterC": {
+      "max_zero_bin_frac": 0.0,
+      "min_press_hit_per_lookup": 0.4984,
+      "min_solo_hit_per_op": 1.0,
+      "solo_baseline_ns": 193.0
+    },
+    "InterCD": {
+      "max_zero_bin_frac": 0.0,
+      "min_press_hit_per_lookup": 0.4981,
+      "min_solo_hit_per_op": 1.1146,
+      "solo_baseline_ns": 467.0
+    }
+  },
+  "source_run": "log/hitme_bwlat/v1_20260827_2331"
+}

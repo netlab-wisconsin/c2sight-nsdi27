@@ -1,0 +1,66 @@
+{
+  "git_sha": "c8e1f30e",
+  "mode_boundary_ns": {
+    "IntraC": 221.7
+  },
+  "panels": {
+    "interd_alloc": {
+      "action": "alloc",
+      "label": "InterD",
+      "n_loaded_rungs": 10,
+      "n_parked_cells": 6,
+      "null_band_ns": [
+        -3.0,
+        2.0
+      ],
+      "solo_baseline_ns": 560.0,
+      "spec_path_name": "IntraCD",
+      "x_max_mops": 36.0,
+      "y_abs_max_ns": 1.0
+    },
+    "interd_lookup": {
+      "action": "lookup",
+      "label": "InterD",
+      "n_loaded_rungs": 4,
+      "n_parked_cells": 6,
+      "null_band_ns": [
+        -3.0,
+        2.0
+      ],
+      "solo_baseline_ns": 560.0,
+      "spec_path_name": "IntraCD",
+      "x_max_mops": 41.6,
+      "y_abs_max_ns": 0.0
+    },
+    "intrac_alloc": {
+      "action": "alloc",
+      "label": "IntraC",
+      "n_loaded_rungs": 10,
+      "n_parked_cells": 6,
+      "null_band_ns": [
+        -4.0,
+        3.0
+      ],
+      "solo_baseline_ns": 183.5,
+      "spec_path_name": "IntraC",
+      "x_max_mops": 60.36,
+      "y_abs_max_ns": 2.0
+    },
+    "intrac_lookup": {
+      "action": "lookup",
+      "label": "IntraC",
+      "n_loaded_rungs": 6,
+      "n_parked_cells": 6,
+      "null_band_ns": [
+        -4.0,
+        3.0
+      ],
+      "solo_baseline_ns": 195.8,
+      "spec_path_name": "IntraC",
+      "x_max_mops": 45.51,
+      "y_abs_max_ns": 1.5
+    }
+  },
+  "reducer": "python/experiments/hitme_bwlat_s1_batch/reduce_hs.py",
+  "source_run": "log/hitme_bwlat_s1_batch/20260828_045336_campaign2"
+}

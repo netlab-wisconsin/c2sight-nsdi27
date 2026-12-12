@@ -1,0 +1,13 @@
+{
+  "generated_by": "python/models/sf_contention/simulate_loop.py",
+  "drive": "h2d",
+  "laps": 20000,
+  "warmup": 200,
+  "seed": 20260818,
+  "loop": {
+    "n_lines": 4096,
+    "t_hit_ns": 119.99999999999999,
+    "dt_miss_ns": 417.0
+  },
+  "inputs": "doc/writing/plots/mod_sf/knee/data/host_ws_knee.csv"
+}

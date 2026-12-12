@@ -1,0 +1,172 @@
+{
+ "band": "across reps (3-5), NOT across samples: this probe writes no per-sample vector",
+ "generated_utc": "2026-09-03T07:47:22.386036+00:00",
+ "git_sha": "685d957b",
+ "imc_mux_estimate": {
+  "affected_columns": [
+   "imc_cas_rd",
+   "imc_cas_wr",
+   "rpq_inserts",
+   "rpq_occupancy",
+   "wpq_inserts",
+   "solo_cas_per_hop",
+   "cas_rd/op"
+  ],
+  "audit": "doc/opened_issues/host_bw_lat/imc_mux_audit.md",
+  "drawn_here": "NONE of the affected columns.  x is achieved_bw_gib_s and y is lat_p50_ns; the frozen CSVs carry no iMC column at all.  A witness strip built on these runs would need the x1.5 factor and the word ESTIMATE",
+  "factor": 1.5,
+  "factor_is": "a MODEL, not a measurement: raw/ never recorded the perf timing fields, so no affected run can be rescaled exactly. 18 later runs measure imc_mux_frac at 0.66667 +- 0.00002",
+  "runs": [
+   "log/host_bw_lat/nopf_coarse2",
+   "log/host_bw_lat/nopf_refine1",
+   "log/host_bw_lat/nopf_lowband",
+   "log/host_bw_lat/nopf_s1cpu_s0mem",
+   "log/host_bw_lat/nopf_s1cpu_s0mem_hi"
+  ],
+  "unaffected": [
+   "achieved_bw_gib_s",
+   "lat_p50_ns",
+   "lat_p95_ns",
+   "delta_p50_ns",
+   "solo_before_p50_ns",
+   "rpq_occupancy / rpq_inserts (same-handle ratio)",
+   "every tor_*, cha_ev*, vcore_* column"
+  ],
+  "verdict": "affected (rpq_witness present, imc_mux_frac absent)"
+ },
+ "instrument": "bin/host_bw_lat_probe",
+ "paths": {
+  "p2": {
+   "dropped_duplicate_targets": [
+    {
+     "kept": "nopf_refine1",
+     "reps": 3,
+     "run": "nopf_coarse2",
+     "target": 0.0
+    },
+    {
+     "kept": "nopf_refine1",
+     "reps": 3,
+     "run": "nopf_coarse2",
+     "target": 25.0
+    },
+    {
+     "kept": "nopf_refine1",
+     "reps": 3,
+     "run": "nopf_coarse2",
+     "target": 50.0
+    },
+    {
+     "kept": "nopf_refine1",
+     "reps": 3,
+     "run": "nopf_coarse2",
+     "target": 75.0
+    },
+    {
+     "kept": "nopf_refine1",
+     "reps": 3,
+     "run": "nopf_lowband",
+     "target": 20.0
+    }
+   ],
+   "read_rungs": 24,
+   "read_runs": {
+    "nopf_coarse2": {
+     "date": "2026-08-19T08:51:13+0000",
+     "dir": "log/host_bw_lat/nopf_coarse2",
+     "git_sha": "b920981b",
+     "msr_1a4_before_run": 47,
+     "prefetch": "off",
+     "pressure_threads": 31,
+     "reps": 3,
+     "sha256": "e48f3e9827eef2372ebd5a388b3485f9a7c6d82e6bc318637b3d8a6291d8b5bf",
+     "targets": "0 25 50 75 100 125 150 175 200 unpaced",
+     "victim_target": "dram:1"
+    },
+    "nopf_lowband": {
+     "date": "2026-08-19T09:02:07+0000",
+     "dir": "log/host_bw_lat/nopf_lowband",
+     "git_sha": "b920981b",
+     "msr_1a4_before_run": 47,
+     "prefetch": "off",
+     "pressure_threads": 31,
+     "reps": 3,
+     "sha256": "01acc272455e2b34f84c077db610baf42b5013b62af8c25ffadfd8722ff2af6f",
+     "targets": "2 5 10 15 20",
+     "victim_target": "dram:1"
+    },
+    "nopf_refine1": {
+     "date": "2026-08-19T08:54:12+0000",
+     "dir": "log/host_bw_lat/nopf_refine1",
+     "git_sha": "b920981b",
+     "msr_1a4_before_run": 47,
+     "prefetch": "off",
+     "pressure_threads": 31,
+     "reps": 5,
+     "sha256": "1d019dd7462a7bd6ca59fbc1cb443eb82eca9c424fc9f4ed6f3d4577ad2dff57",
+     "targets": "0 20 25 30 35 40 45 50 55 60 65 70 75 80",
+     "victim_target": "dram:1"
+    }
+   },
+   "topology": "pressure node 1, victim node 1 (host socket 1)",
+   "write_run": {
+    "band": "SAMPLE-level p25/p75 from the occ group's sample vectors (wr_selfload/README.md 6.2)",
+    "note": "SAME-OP self-load (--pressure-dir wb): the pressure is the probe's own seed-then-flush loop, so the x axis and the y axis describe one request.  Nine rungs at k/8 of this path's own achieved WRITEBACK ceiling, which is 15.8 / 7.6 GiB/s -- CLFLUSH's own ordering limit, not the path's.  Results: doc/opened_issues/wr_selfload/README.md 2e",
+    "rungs": 9,
+    "sha256": "c9a4ae0b05d8e8c1ee87959c943669e9956f88b447dd40896fb3e8aa3ec747ee",
+    "source": "log/host_bw_lat/wbladder_s1mem_20260903_analysis/wr_decomp_summary.csv"
+   },
+   "write_run_nt_superseded": {
+    "note": "NOT PLOTTED since 2026-09-03.  The NT-store pressure ladder: same probe, but the load is a different opcode from the probe's writeback, so its x is not this figure's Self-Load BW.  Kept frozen for wr_selfload/README.md 2b",
+    "rungs": 9,
+    "sha256": "7ae773028f88d18910490fb9dbc617262206d05a333660ac431c01e41c152063",
+    "source": "log/host_bw_lat/wrladder_s1mem_20260902_211618_analysis/wr_decomp_summary.csv"
+   }
+  },
+  "p4": {
+   "dropped_duplicate_targets": [],
+   "read_rungs": 20,
+   "read_runs": {
+    "nopf_s1cpu_s0mem": {
+     "date": "2026-08-19T08:37:35+0000",
+     "dir": "log/host_bw_lat/nopf_s1cpu_s0mem",
+     "git_sha": "b920981b",
+     "msr_1a4_before_run": 47,
+     "prefetch": "off",
+     "pressure_threads": 31,
+     "reps": 3,
+     "sha256": "6f6d541021001c576fcfa7c1f3ebf330f997dcf74ee1321b22588103f27a5f52",
+     "targets": "2 5 10 15 20 25 30 35 40 unpaced",
+     "victim_target": "dram:0"
+    },
+    "nopf_s1cpu_s0mem_hi": {
+     "date": "2026-08-19T08:41:00+0000",
+     "dir": "log/host_bw_lat/nopf_s1cpu_s0mem_hi",
+     "git_sha": "b920981b",
+     "msr_1a4_before_run": 47,
+     "prefetch": "off",
+     "pressure_threads": 31,
+     "reps": 3,
+     "sha256": "ffdb8035763c244c7d1d9bc248ab877995ca542caa159d67feb355764056ce86",
+     "targets": "45 50 55 60 65 70 75 80 85",
+     "victim_target": "dram:0"
+    }
+   },
+   "topology": "pressure node 0, victim node 0, cores on socket 1",
+   "write_run": {
+    "band": "SAMPLE-level p25/p75 from the occ group's sample vectors (wr_selfload/README.md 6.2)",
+    "note": "SAME-OP self-load (--pressure-dir wb): the pressure is the probe's own seed-then-flush loop, so the x axis and the y axis describe one request.  Nine rungs at k/8 of this path's own achieved WRITEBACK ceiling, which is 15.8 / 7.6 GiB/s -- CLFLUSH's own ordering limit, not the path's.  Results: doc/opened_issues/wr_selfload/README.md 2e",
+    "rungs": 9,
+    "sha256": "9dc9c29a120472422651d14d31b6a9d199f6fc601fc88484e143967994c068d9",
+    "source": "log/host_bw_lat/wbladder_s0mem_20260903_analysis/wr_decomp_summary.csv"
+   },
+   "write_run_nt_superseded": {
+    "note": "NOT PLOTTED since 2026-09-03.  The NT-store pressure ladder: same probe, but the load is a different opcode from the probe's writeback, so its x is not this figure's Self-Load BW.  Kept frozen for wr_selfload/README.md 2b",
+    "rungs": 9,
+    "sha256": "bc06aa337fc8976b7627de8da35b16291996573db8f125bc2d2293240614907b",
+    "source": "log/host_bw_lat/wrladder_s0mem_20260902_211618_analysis/wr_decomp_summary.csv"
+   }
+  }
+ },
+ "why": "decision 8 of the round-2 work order: the Path 2 / Path 4 host self-load curve must come from the same instrument as the queue bar that decomposes its top; the home_interf_probe curve in summary_gdir_*.csv reads 1.7x higher at the same bandwidth and stays unplotted"
+}

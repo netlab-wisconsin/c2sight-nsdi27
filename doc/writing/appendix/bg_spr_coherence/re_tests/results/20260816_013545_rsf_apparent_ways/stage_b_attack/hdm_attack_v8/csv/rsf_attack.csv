@@ -1,0 +1,8 @@
+victim_id,victim_va,victim_pa,set,candidates,reps,slow_pct,mean_ns,med_ns,p90_ns,empty_slow_pct,delta_pp,label
+8,0x7be1eec08200,0x40e5a08200,empty,0,63,0.0,127,135,139,0.0,0.0,hdm_attack_v8
+8,0x7be1eec08200,0x40e5a08200,aggregate,327680,63,69.8,798,1065,1152,0.0,69.8,hdm_attack_v8
+8,0x7be1eec08200,0x40e5a08200,aggregate,524288,63,81.0,1288,1070,1129,0.0,81.0,hdm_attack_v8
+8,0x7be1eec08200,0x40e5a08200,aggregate,786432,63,90.5,803,711,1075,0.0,90.5,hdm_attack_v8
+8,0x7be1eec08200,0x40e5a08200,stride,786432,63,93.7,1017,1068,1089,0.0,93.7,hdm_attack_v8
+8,0x7be1eec08200,0x40e5a08200,stride,786432,63,95.2,1299,684,1079,0.0,95.2,hdm_attack_v8
+8,0x7be1eec08200,0x40e5a08200,stride,786432,63,100.0,870,684,1084,0.0,100.0,hdm_attack_v8

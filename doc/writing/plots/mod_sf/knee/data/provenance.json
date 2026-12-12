@@ -1,0 +1,64 @@
+{
+  "source_run_dir": "log/sf_cliff_two_sided/20260814_023231/D_host_ws_knee",
+  "source_csv": "log/sf_cliff_two_sided/20260814_023231/D_host_ws_knee/result.csv",
+  "git_sha": "6ca87efd",
+  "extract_script": "doc/writing/plots/mod_sf/knee/extract_host_ws_knee_data.py",
+  "row_counts": {
+    "input": 150,
+    "filtered_co": 130,
+    "solo_lat_reps": 10,
+    "solo_bw_reps": 10,
+    "w_points": 13,
+    "valid_points": 13
+  },
+  "filters": [
+    "arm == \"co\"",
+    "rc == 0",
+    "overlap_frac >= 0.99",
+    "bstat_ok is empty or bstat_ok == 1",
+    "device_hint == \"shared\"",
+    "device_window_bytes == 262144",
+    "host_range_policy == \"per_core_shared_by_smt_even_odd_lines\""
+  ],
+  "solo": {
+    "solo_latency_ns_median": 120.0,
+    "solo_bw_gib_s_median": 23.5657
+  },
+  "knee": {
+    "baseline_max_bytes": 2097152,
+    "latency_bytes": 3670016,
+    "latency_mib_core": 3.5,
+    "latency_note": "baseline 120.0 ns (stdev 0.00), threshold 5.00 ns",
+    "bw_bytes": null,
+    "bw_note": "baseline 23.566 GiB/s (stdev 0.0000), threshold 0.7070 GiB/s \u2014 no knee"
+  },
+  "host_gib_s_scope": "both modes (all co rows at the W)",
+  "damage_slopes_ns_per_snoop": {
+    "2.75": {
+      "latency_ns_mean": 127.208,
+      "h2d_lat_per_op_mean": 0.0166048,
+      "slope_ns_per_snoop": 434.0913470803622
+    },
+    "3.5": {
+      "latency_ns_mean": 129.00799999999998,
+      "h2d_lat_per_op_mean": 0.0205926,
+      "slope_ns_per_snoop": 437.4386915688151
+    },
+    "3.75": {
+      "latency_ns_mean": 165.13600000000002,
+      "h2d_lat_per_op_mean": 0.0989254,
+      "slope_ns_per_snoop": 456.26300222187655
+    },
+    "4.0": {
+      "latency_ns_mean": 353.752,
+      "h2d_lat_per_op_mean": 0.48107559999999994,
+      "slope_ns_per_snoop": 485.89452468593305
+    }
+  },
+  "notes": [
+    "overlap_frac on co rows was patched to 1.0 in the source CSV (the shipped binary pre-dated the overlap column; see doc/opened_issues/sf_cliff_two_sided/host_ws_knee.md section 6).",
+    "h2d counts bracket the whole cell (cold+warm+measured); the per-op slope divides the same bracketing out at every point.",
+    "slope denominators are mode=lat rows only, never the mixed mean."
+  ],
+  "generated_utc": "2026-08-17T17:44:00+00:00"
+}

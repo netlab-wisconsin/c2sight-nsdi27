@@ -1,0 +1,125 @@
+{
+ "band": "SAMPLE-level p25/p75 from a 1 ns histogram of every sample in the window -- the same quantity on all three curves, unlike the superseded freeze where the read band was across repetitions",
+ "design_spec": "doc/specs/2026-09-03-host-selfload-threads-ds.zh.md",
+ "generated_utc": "2026-09-04T22:40:10.314616+00:00",
+ "git_sha": "60252ad91084d2a20d2d2503bd6a50b05871b746",
+ "instrument": "bin/host_bw_lat_probe --threads",
+ "nt_completion": "the nt curve's y ends when MFENCE releases, i.e. at the streaming store's global observation, NOT at the media.  It is not the wb curve's completion point",
+ "paths": {
+  "p2": {
+   "kernels": {
+    "nt": {
+     "rungs": 13,
+     "sha256": "bd0e4f1b8be94b1db9fa5caa76775c0d61954a0ffe9c8b69c36716cdf054c523",
+     "source": "log/host_bw_lat/selfload_s1mem_20260904_rev2_analysis/selfload_summary.csv",
+     "x_range_gb_s": [
+      0.2706,
+      109.0285
+     ],
+     "y_p50_range_ns": [
+      145.5,
+      948.5
+     ],
+     "y_range_ns": [
+      164.9,
+      1059.0
+     ]
+    },
+    "rd": {
+     "rungs": 13,
+     "sha256": "bd0e4f1b8be94b1db9fa5caa76775c0d61954a0ffe9c8b69c36716cdf054c523",
+     "source": "log/host_bw_lat/selfload_s1mem_20260904_rev2_analysis/selfload_summary.csv",
+     "x_range_gb_s": [
+      0.3732,
+      134.2989
+     ],
+     "y_p50_range_ns": [
+      91.5,
+      464.5
+     ],
+     "y_range_ns": [
+      109.0,
+      595.6
+     ]
+    },
+    "wb": {
+     "rungs": 13,
+     "sha256": "bd0e4f1b8be94b1db9fa5caa76775c0d61954a0ffe9c8b69c36716cdf054c523",
+     "source": "log/host_bw_lat/selfload_s1mem_20260904_rev2_analysis/selfload_summary.csv",
+     "x_range_gb_s": [
+      0.2887,
+      17.2034
+     ],
+     "y_p50_range_ns": [
+      93.5,
+      91.5
+     ],
+     "y_range_ns": [
+      107.8,
+      104.4
+     ]
+    }
+   },
+   "topology": "pressure and probe on socket 1, DRAM on node 1"
+  },
+  "p4": {
+   "kernels": {
+    "nt": {
+     "rungs": 13,
+     "sha256": "68d2f05dfec5c25b0091a06682bf779fca460eba3b70317786dae08bc59e8779",
+     "source": "log/host_bw_lat/selfload_s0mem_20260904_rev2_analysis/selfload_summary.csv",
+     "x_range_gb_s": [
+      0.1741,
+      82.1301
+     ],
+     "y_p50_range_ns": [
+      298.5,
+      729.5
+     ],
+     "y_range_ns": [
+      299.4,
+      814.9
+     ]
+    },
+    "rd": {
+     "rungs": 13,
+     "sha256": "68d2f05dfec5c25b0091a06682bf779fca460eba3b70317786dae08bc59e8779",
+     "source": "log/host_bw_lat/selfload_s0mem_20260904_rev2_analysis/selfload_summary.csv",
+     "x_range_gb_s": [
+      0.2922,
+      96.0059
+     ],
+     "y_p50_range_ns": [
+      154.5,
+      597.5
+     ],
+     "y_range_ns": [
+      160.0,
+      686.1
+     ]
+    },
+    "wb": {
+     "rungs": 13,
+     "sha256": "68d2f05dfec5c25b0091a06682bf779fca460eba3b70317786dae08bc59e8779",
+     "source": "log/host_bw_lat/selfload_s0mem_20260904_rev2_analysis/selfload_summary.csv",
+     "x_range_gb_s": [
+      0.1733,
+      8.2866
+     ],
+     "y_p50_range_ns": [
+      241.5,
+      237.5
+     ],
+     "y_range_ns": [
+      243.7,
+      240.0
+     ]
+    }
+   },
+   "topology": "pressure and probe on socket 1, DRAM on node 0"
+  }
+ },
+ "results": "doc/opened_issues/host_selfload/README.md",
+ "why": "the pacer is gone: the rung is a THREAD COUNT and the x axis is what those threads delivered, so no rung is a burst average.  The probe runs the pressure's own kernel, so x and y describe one request on all three curves",
+ "y_is": "y_mean_ns since 2026-09-04 (author): the probe's arithmetic mean over every sample in the window, medianed over the rung's reps.  y_p50_ns is kept beside it for the record and is not drawn"
+}

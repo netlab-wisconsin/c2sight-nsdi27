@@ -1,0 +1,73 @@
+arm,detail,kernel,series,threads,reps,gib_s_median,gb_s_median,gb_s_min,gb_s_max,cas_rd_op,cas_wr_op,nvalid,ncells
+inter-socket,LS core -> RS DRAM (crosses UPI),nt,NT W,1,18,23.4286,25.1563,25.1413,25.1620,0.0054,0.9972,3,3
+inter-socket,LS core -> RS DRAM (crosses UPI),nt,NT W,2,18,47.8939,51.4257,51.4153,51.4360,0.0027,0.9959,3,3
+inter-socket,LS core -> RS DRAM (crosses UPI),nt,NT W,3,18,72.7174,78.0797,78.0498,78.0991,0.0017,0.9955,3,3
+inter-socket,LS core -> RS DRAM (crosses UPI),nt,NT W,4,18,87.6835,94.1494,94.0807,94.1981,0.0038,0.9981,3,3
+inter-socket,LS core -> RS DRAM (crosses UPI),nt,NT W,6,18,88.2933,94.8042,94.3771,94.8538,0.0162,1.0109,3,3
+inter-socket,LS core -> RS DRAM (crosses UPI),nt,NT W,8,18,87.5112,93.9644,93.7430,94.0492,0.0270,1.0216,3,3
+inter-socket,LS core -> RS DRAM (crosses UPI),nt,NT W,10,18,85.7157,92.0365,91.4737,92.0967,0.0455,1.0403,3,3
+inter-socket,LS core -> RS DRAM (crosses UPI),nt,NT W,12,18,84.5765,90.8133,90.1500,90.8357,0.0587,1.0535,3,3
+inter-socket,LS core -> RS DRAM (crosses UPI),nt,NT W,16,18,81.1021,87.0827,86.8922,87.1411,0.0995,1.0933,3,3
+inter-socket,LS core -> RS DRAM (crosses UPI),nt,NT W,20,18,78.8345,84.6479,84.1844,84.6696,0.1334,1.1263,3,3
+inter-socket,LS core -> RS DRAM (crosses UPI),nt,NT W,24,18,77.6745,83.4024,82.8817,83.4642,0.1514,1.1440,3,3
+inter-socket,LS core -> RS DRAM (crosses UPI),nt,NT W,31,18,76.4896,82.1301,81.6363,82.1653,0.1677,1.1610,3,3
+inter-socket,LS core -> RS DRAM (crosses UPI),rd,R,1,15,10.4526,11.2234,11.2006,11.2369,1.0170,0.0040,3,3
+inter-socket,LS core -> RS DRAM (crosses UPI),rd,R,2,15,20.3314,21.8307,21.7548,21.8498,1.0204,0.0023,3,3
+inter-socket,LS core -> RS DRAM (crosses UPI),rd,R,3,15,29.8496,32.0508,31.9521,32.0842,1.0193,0.0014,3,3
+inter-socket,LS core -> RS DRAM (crosses UPI),rd,R,4,14,38.9895,41.8647,41.7517,41.9020,1.0176,0.0012,3,3
+inter-socket,LS core -> RS DRAM (crosses UPI),rd,R,6,13,56.2150,60.3604,60.2328,60.3912,1.0133,0.0008,3,3
+inter-socket,LS core -> RS DRAM (crosses UPI),rd,R,8,15,71.7817,77.0750,76.9169,77.1721,1.0091,0.0006,3,3
+inter-socket,LS core -> RS DRAM (crosses UPI),rd,R,10,14,85.2131,91.4969,91.3232,91.6478,1.0064,0.0005,3,3
+inter-socket,LS core -> RS DRAM (crosses UPI),rd,R,12,15,89.3358,95.9236,95.7803,95.9305,1.0055,0.0005,3,3
+inter-socket,LS core -> RS DRAM (crosses UPI),rd,R,16,15,89.3852,95.9766,95.8297,95.9922,1.0054,0.0005,3,3
+inter-socket,LS core -> RS DRAM (crosses UPI),rd,R,20,15,89.4002,95.9927,95.8557,96.0043,1.0056,0.0005,3,3
+inter-socket,LS core -> RS DRAM (crosses UPI),rd,R,24,15,89.4015,95.9941,95.8812,96.0044,1.0064,0.0005,3,3
+inter-socket,LS core -> RS DRAM (crosses UPI),rd,R,31,15,89.4125,96.0059,95.9929,96.0127,1.0067,0.0005,3,3
+inter-socket,LS core -> RS DRAM (crosses UPI),wb,W,1,21,0.4003,0.4298,0.4294,0.4300,1.3936,2.2403,3,3
+inter-socket,LS core -> RS DRAM (crosses UPI),wb,W,2,21,0.6426,0.6900,0.6894,0.6903,1.2657,2.1680,3,3
+inter-socket,LS core -> RS DRAM (crosses UPI),wb,W,3,21,0.8860,0.9513,0.9509,0.9519,1.1944,2.1286,3,3
+inter-socket,LS core -> RS DRAM (crosses UPI),wb,W,4,20,1.1256,1.2086,1.2081,1.2096,1.1662,2.1096,3,3
+inter-socket,LS core -> RS DRAM (crosses UPI),wb,W,6,21,1.6116,1.7304,1.7297,1.7317,1.1080,2.0792,3,3
+inter-socket,LS core -> RS DRAM (crosses UPI),wb,W,8,21,2.0976,2.2523,2.2513,2.2535,1.0902,2.0661,3,3
+inter-socket,LS core -> RS DRAM (crosses UPI),wb,W,10,21,2.5851,2.7757,2.7748,2.7772,1.0736,2.0576,3,3
+inter-socket,LS core -> RS DRAM (crosses UPI),wb,W,12,21,3.0730,3.2996,3.2987,3.3014,1.0673,2.0523,3,3
+inter-socket,LS core -> RS DRAM (crosses UPI),wb,W,16,21,4.0516,4.3504,4.3496,4.3526,1.0561,2.0448,3,3
+inter-socket,LS core -> RS DRAM (crosses UPI),wb,W,20,21,5.0284,5.3992,5.3979,5.4024,1.0507,2.0424,3,3
+inter-socket,LS core -> RS DRAM (crosses UPI),wb,W,24,21,6.0093,6.4524,6.4508,6.4557,1.0451,2.0388,3,3
+inter-socket,LS core -> RS DRAM (crosses UPI),wb,W,31,21,7.7175,8.2866,8.2846,8.2906,1.0402,2.0348,3,3
+intra-socket,LS core -> LS DRAM,nt,NT W,1,12,23.8376,25.5954,25.5896,25.5997,0.0020,0.9963,3,3
+intra-socket,LS core -> LS DRAM,nt,NT W,2,12,48.8415,52.4432,52.4109,52.4630,0.0012,0.9955,3,3
+intra-socket,LS core -> LS DRAM,nt,NT W,3,12,74.3071,79.7866,79.7323,79.8030,0.0021,0.9954,3,3
+intra-socket,LS core -> LS DRAM,nt,NT W,4,12,98.0266,105.2553,105.1822,105.2825,0.0035,0.9957,3,3
+intra-socket,LS core -> LS DRAM,nt,NT W,6,12,109.4352,117.5052,117.4870,117.5280,0.0032,0.9965,3,3
+intra-socket,LS core -> LS DRAM,nt,NT W,8,12,108.1872,116.1651,116.1444,116.1920,0.0042,0.9968,3,3
+intra-socket,LS core -> LS DRAM,nt,NT W,10,12,106.9371,114.8228,114.7842,114.8626,0.0058,0.9969,3,3
+intra-socket,LS core -> LS DRAM,nt,NT W,12,12,105.9924,113.8085,113.7623,113.8295,0.0074,0.9971,3,3
+intra-socket,LS core -> LS DRAM,nt,NT W,16,12,104.4851,112.1900,112.1356,112.2159,0.0106,0.9974,3,3
+intra-socket,LS core -> LS DRAM,nt,NT W,20,12,103.3419,110.9625,110.9242,110.9917,0.0142,0.9978,3,3
+intra-socket,LS core -> LS DRAM,nt,NT W,24,12,102.5065,110.0655,110.0288,110.1036,0.0172,0.9979,3,3
+intra-socket,LS core -> LS DRAM,nt,NT W,31,12,101.5407,109.0285,109.0170,109.0690,0.0208,0.9987,3,3
+intra-socket,LS core -> LS DRAM,rd,R,1,11,14.7643,15.8530,15.6175,15.9171,0.9915,0.0031,3,3
+intra-socket,LS core -> LS DRAM,rd,R,2,11,28.7267,30.8451,30.4543,30.9545,0.9922,0.0017,3,3
+intra-socket,LS core -> LS DRAM,rd,R,3,11,42.1992,45.3110,44.6514,45.5433,0.9924,0.0011,3,3
+intra-socket,LS core -> LS DRAM,rd,R,4,11,54.9666,59.0199,58.6162,59.2292,0.9925,0.0009,3,3
+intra-socket,LS core -> LS DRAM,rd,R,6,12,79.4804,85.3414,85.1800,85.5786,0.9926,0.0006,3,3
+intra-socket,LS core -> LS DRAM,rd,R,8,12,99.4338,106.7662,106.5921,107.1030,0.9925,0.0005,3,3
+intra-socket,LS core -> LS DRAM,rd,R,10,12,113.4969,121.8664,121.3809,122.2103,0.9925,0.0004,3,3
+intra-socket,LS core -> LS DRAM,rd,R,12,12,122.6513,131.6958,131.3937,131.8595,0.9924,0.0004,3,3
+intra-socket,LS core -> LS DRAM,rd,R,16,12,127.9863,137.4242,137.2410,137.5447,0.9927,0.0004,3,3
+intra-socket,LS core -> LS DRAM,rd,R,20,12,127.5000,136.9021,136.7493,137.0679,0.9928,0.0004,3,3
+intra-socket,LS core -> LS DRAM,rd,R,24,12,126.3508,135.6681,135.5747,135.8601,0.9926,0.0004,3,3
+intra-socket,LS core -> LS DRAM,rd,R,31,12,125.0756,134.2989,134.1293,134.4323,0.9924,0.0004,3,3
+intra-socket,LS core -> LS DRAM,wb,W,1,15,0.7611,0.8172,0.8148,0.8186,1.0631,1.0585,3,3
+intra-socket,LS core -> LS DRAM,wb,W,2,15,1.2655,1.3588,1.3559,1.3625,1.0394,1.0363,3,3
+intra-socket,LS core -> LS DRAM,wb,W,3,15,1.7777,1.9088,1.9050,1.9123,1.0279,1.0257,3,3
+intra-socket,LS core -> LS DRAM,wb,W,4,15,2.2726,2.4402,2.4367,2.4460,1.0225,1.0207,3,3
+intra-socket,LS core -> LS DRAM,wb,W,6,15,3.2888,3.5313,3.5268,3.5417,1.0158,1.0147,3,3
+intra-socket,LS core -> LS DRAM,wb,W,8,15,4.3034,4.6207,4.6191,4.6328,1.0123,1.0115,3,3
+intra-socket,LS core -> LS DRAM,wb,W,10,15,5.3242,5.7168,5.7128,5.7314,1.0102,1.0094,3,3
+intra-socket,LS core -> LS DRAM,wb,W,12,15,6.3472,6.8153,6.8072,6.8316,1.0088,1.0082,3,3
+intra-socket,LS core -> LS DRAM,wb,W,16,15,8.4011,9.0206,9.0082,9.0410,1.0069,1.0065,3,3
+intra-socket,LS core -> LS DRAM,wb,W,20,15,10.4354,11.2049,11.1845,11.2279,1.0057,1.0055,3,3
+intra-socket,LS core -> LS DRAM,wb,W,24,15,12.4831,13.4036,13.3752,13.4283,1.0049,1.0046,3,3
+intra-socket,LS core -> LS DRAM,wb,W,31,15,16.0219,17.2034,17.1696,17.2317,1.0041,1.0039,3,3

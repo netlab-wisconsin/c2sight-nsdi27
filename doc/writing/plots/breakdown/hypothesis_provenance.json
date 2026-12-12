@@ -1,0 +1,358 @@
+{
+ "what": "The author's HYPOTHESIS segments for ALL SIXTEEN device bars of the breakdown audit figures (four paths x RdShared / RdOwn / ItoMWr / WOWrInvF).  Drawn by breakdown/path13 and breakdown/path24 in place of the frozen model on those bars; the eight host bars are the frozen paper model, minus (since 2026-09-04) the Own 18 on the two path24 host W bars -- DROPPED_BUCKETS in path24/plot_gdir_lat_breakdown.py, path24/log.md s8.  SINCE 2026-09-05 ALSO THE TWO HOST NT W BARS of path24 (breakdown/path24/log.md s12).  SINCE 2026-09-05 ALSO THE PATH-3 host InterC W AND THE PATH-2 host IntraC W bars.",
+ "status": "hypothesis, not a measurement.  Every ns here is a constant the author chose on 2026-09-04; none was extracted from a run.  The test is the residual the figure draws against the frozen measured column (data/write_segments.csv, data/fwd_segments.csv, data/i_write_segments.csv), which is untouched.",
+ "date": "2026-09-04",
+ "source": [
+  "conversation with the author, 2026-09-04 (Claude Code session).  First round, the NC chains: 'the cxl cross single trip is now 45ns', 'the hmc miss is 60ns', 'imc write is 30. That number is just a guess', 'extcmp is 20', 'the data forwarding is not 38. You should add another 50ns on the forwarding', 'the dir update is not 50 in path3, it is 30, also a imc write'.",
+  "second round, the same day: 'extcmp换一个蓝色系的颜色。parallel的表现方式是我上面的那种表现方式，就是放一小条在下面' (ExtCmp takes a blue; the parallel branch is drawn as a small strip under the bar, like the lookups); 'data forwaridng 也加到上面的rd rd own nc push，然后mem wr和gdir update统一成30ns' (Data Fwd 50 on the Path-3 Rd / RdOwn / NC Push bars too; Mem Wr and GDir Update both 30); 'interCD下面的gdir和rdir lkup这种paralleled bar也复制一份到其他bar下面' (the GDir / RDir / HitMe lookup strips under the measured InterC/D bar are copied under every other Path-3 bar).",
+  "third round, the same day: '把现在cxl的两个84都改成60 45 45' (the two 84 ns CXL crossings on every remaining device bar become HMC Miss 60 + CXL Cross 45 out, CXL Cross 45 back), and the question '我有点不确定path3的哪个50ns data forwarding对不对了 为什么只有path3有？path1的forwarding没有？' -- answered in path13/log.md s8.7, Data Fwd kept on Path 3 only pending the author's decision.",
+  "fourth round, the same day: '这个em对比很有用。的确说明了很多问题。而且也解释了为什么path1 rd和rdown有+17的值。你在path1的rdrdown后面加上30ns的data fwd，然后在nc push后面加上30ns的mem wr' -- the E-vs-M comparison in path13/log.md s8.7 (a local M holder's coherence resolution is 60 against 47 for local E) is read as the local dirty forward, so Path 1 Rd / RdOwn take Data Fwd 30 after Snp, and Path 1 NC Push takes Mem Wr 30 after the push (the device's data written to memory).",
+  "fifth round, the same day: 'path1 nc push是放在38后面 45前面的。也是要落到imc后才发go and write pull' -- the Path-1 NC Push Mem Wr 30 moves to between Snp 38 and CXL Cross 45: the local holder's dirty line must land in the iMC before the GO_WritePull is sent, as on the Path-1 NC chain (38 / 30 / 45).",
+  "sixth round, the same day: '理解了，把那个30去掉' -- the Path-1 NC Push Mem Wr 30 is REMOVED.  The iMC write it stood for is Path 3's, not Path 1's: a same-socket M holder adds no memory write to ItoMWr (Sep-03 calibrated 0.44 vs 0.35 on the E twin, wowrinvf_breakdown.md s10.2; wr_saturation s3 cas_wr 0.003 per op on the near home against 1.003 on the far home) and costs it +5 ns e2e (June 407 vs 402) / +10 ns residency (152 vs 142): the old line is overwritten in the LLC, not written to DRAM.  The bar goes back to 120 / 60 / 45 / 22 / 38 / 45 / 56 = 386 and its residual to +18, which is 168 - 150, the same 18 the head is short on every device bar.  The Path-1 Rd / RdOwn Data Fwd 30 was NOT touched in this round.",
+  "2026-09-04, eighth round (author): 'we accept the d2c hypothesis, add 30ns to path2 rd / rdown / nc push and path4 rd / rdown / ncpush, making it 97. But put a * in the top right corner to say this is only a hypothesis. what d2c exposes is not only the mesh route, it may also involve the TOR having to queue for a response, so +30ns seems reasonable to me.'  The six `crit` gdir rows named there went 67 -> 97.  67 is the measured HOST memory constant (a core is handed its data by the memory controller and skips the home); the device is not, so its fill is relayed.  Measured on this host, log/d2c_return_path/v1_20260904: M2M DIRECT2CORE taken 0.995/op for a host DRAM read against 0.012/op for the device's, and the device's memory exposure 62 ns against the host's 32 on the same run.  The 30 ns is measured; that it IS the relay is the hypothesis, which is why the legend entry is starred.  Non-proof recorded in doc/opened_issues/d2c_return_path/README.md s0 and s7.  The Path-4 WOWrInvF hidden-branch gdir was ALREADY 97 (seventh round) and is unchanged.",
+  "seventh round, the same day: '在 doc/writing/plots/breakdown/preview.png 的 path4 nc 的 mainbar 下面补一个并行bar，类似已有的那种并行bar。这个bar从第二个22后面开始，是一个97ns的gdir lkup，颜色和现有的gdir lkup一样' -- the Path-4 NC chain gets a hidden branch: GDir Lkup 97, hung under the bar from the end of the SECOND TOR Insertion (fork_after 6), in the GDir charcoal, off the critical path and not in the model total.",
+  "2026-09-04, ninth round (author): 'path4 device的97ns的dram read改回67ns'.  The THREE Path-4 `crit` gdir rows go back from 97 to 67, the measured host constant; the three Path-2 rows keep the 30 ns D2C relay premium.  Reason: Path 4's home is on the OTHER socket, so the line leaves the M2M onto UPI whichever requester asked for it -- no requester gets Direct2Core on a far home, and 67 is already the right basis there, so the premium was charging the device for a shortcut nobody gets on that path.  The retired fig1b's own note said the same thing (path2/breakdown/caption.md, the %% ONE VALUE block): the ~30 ns extra is the NEAR-home device bar's device-DRAM mesh residual, and a far home hides ~16 ns of the access behind the UPI leg.  NOT TOUCHED: the Path-4 WOWrInvF hidden-branch gdir, still the author's own off-critical-path 97 from the seventh round -- a different quantity (see the star note in path24/plot_gdir_lat_breakdown.py), and the author has not been asked about it.  The paper figure moved the same way in the same round: path2/breakdown/freeze_i_bars.py now applies H_DRAM_DEV to the near home only, so the two figures still say one number per bar.",
+  "2026-09-04, tenth round (author): 'removee doc/writing/plots/breakdown/preview.png path1 30ns data forwarding bar. No such thing'.  The Data Fwd 30 of the fourth round is REMOVED from the Path-1 Rd and RdOwn chains; Path 3 keeps its Data Fwd 50.  There is no separate forward leg on Path 1: the Snp 38 canon was measured on dirty holders, and the local dirty premium the counters do give -- C(local M) 60 against C(local E) 47, RdOwnNoData residency, wowrinvf_breakdown.md s10.2 -- is +13, already inside that 38 (the reads' own on-die M-S 40 against E-S 37 says the same).  A 30 ns leg was about twice the measured gap and it double-counted the snoop.  Both bars go from 487 to 457 and from -13 back to +17, which is the same ~18 the 60/45/45 head leaves short on every Path-1 device bar (NC Push +18).  The three Path-1 chains are now the same shape as their Path-2 twins, with Snp 38 where the no-holder path pays GDir Lkup 97.",
+  "2026-09-05, the NT W round: '你update一下图片的breakdown。p2是22 32 22 32 30; p4是22 32 22 67 32 30 32。然后也有'I'型标记标出nested tor。一个标s1的 一个标s0的。s1的在上 s0在下。s1的tor从第一个22中间开始 s0的tor从第一个32后的22开始。现在rig被占用 空出来后我找你去nail一下' (the two host NT W bars take these chains; two nested-TOR I-marks, S1 above from the middle of the first TOR Insertion, S0 below from the start of the second, at their measured lengths from data/nt_bars.csv; the author will nail the legs when the rig is free).",
+  "2026-09-05, later: '我的意思是全在bar上面，s1的主要tor用黑色实线，s0的次要tor用黑色虚线。s1的放在s0上面，s0放在bar上面' (both nested-TOR marks above the NT W bars: the other socket's entry dashed right over the bar, the requester's solid over it; every residency line black from then on; the S1 / S0 tags withdrawn).",
+  "2026-09-05, evening (author, the path4 session): '我认可这个25ns 你把这个25ns放在第二个32后面吧 叫做data fwd。更新在图和doc里' -- the 25 ns H5 premium (path3_breakdown.md H5; path4_breakdown.md s4.1: the requester socket's CHA relays the far home's completion to a device or a store, and a directly delivered host read skips it; sized 21-31 ns three ways on Path 4) goes AFTER THE SECOND UPI LEG of every Path-4 chain that has one: RdShared, RdOwn, ItoMWr, WOWrInvF and the host NT W.  The two host R / W bars are the paper model and were not touched; the Path-2 NT W chain was not touched either (its H5 share is the D2C relay premium bookkeeping of the eighth round).  The bar that grew pushed the longest end label past X_MAX 1100, so both scripts moved to X_MAX 1250 / ticks 1200 (path24/log.md s15).  The three questions the author then asked (NT W +38, NC Push +41, NC -27) are answered in path4_breakdown.md s9.",
+  "2026-09-05, after the d2c_witness run (author): '把图上的50移到32后面，改成35' -- on the four Path-3 device bars the 50 that sat between Snp 38 and the return UPI 32 moves to AFTER the return UPI 32 and becomes 35.  It is the home CHA's completion pass (response in -> GO / data out) that a directly-delivered host read skips and a device or a host write waits for: doc/opened_issues/path3_breakdown.md §5 (H5), sized from the residency anatomy R(RdOwn) 149.5 = UPI 64 + IPQ 44 + ~41 of home passes, confirmed at the counter by log/path3breakdown/v2_20260905 (M3UPI D2C_SENT: host read +1.0..+1.4 per op over the device read inside one construction family).  The legend label changes from 'Data Fwd' to 'Cmp Wait' with it; the CSV bucket key `data_fwd` and the colour stay.  On the NC bar the snoop branch is now UPI 32 / Snp 38 / UPI 32 / Cmp Wait 35 / Mem Wr 30 = 167 against the hidden device branch 146.",
+  "2026-09-05, later (author): '你先把60那个改成80，所有有cxl的图都要改' -- HMC Miss 60 -> 80 on every device bar of all four paths.  Reason (path3_breakdown.md, the read identity): on each path the Rd bar's measured value minus every segment except HMC Miss and the two CXL legs is 167 / 168 / 166 / 167 (P1..P4), so HMC Miss + 2 x CXL = 167 = the canon 168, and the 60/45/45 head was 18 short on every device bar.  The 18 goes on the DCOH side, not the link: the CHA-side WritePull round trip is 79-98 ns (wowrinvf_breakdown.md s10.3 Fact 4) and ItoMWr's and WOWrInvF's device constants differ by 76 for two crossings (Fact 2), so a single crossing is <= ~40 and 45 cannot grow.  The author keeps the rest (Push 56, no Fence segment, the 45+56+45 device branch) for now.",
+  "2026-09-05, later (author): '把p3的data fwd变成 30ns，在interC W上也加30ns的data fwd' -- the Path-3 Cmp Wait (bucket data_fwd) goes 35 -> 30 on the four device bars, and the Path-3 HOST WRITE bar (InterC W, S1.S0_M.S1_W) gets the same leg: TOR 22 / UPI 32 / Snp 38 / UPI 32 / Cmp Wait 30 = 154 against 155 measured.  First host bar drawn from this file; the RFO waits for the home's completion like the device does (path3_breakdown.md §5 H5: host W - host R = +17..+31 on P3 across runs, ~0 on P1).  InterC R stays the paper model (the read takes the direct forward and skips it).  Legend label on both panels: 'Data Fwd' (the author's name; the 'Cmp Wait' label of the earlier round was returned to 'Data Fwd' at the author's request).",
+  "2026-09-05, this session (path24): 「doc/writing/plots/breakdown/preview.pdf path2 的 97ns dram read 改成 67+30ns。30 是 data fwd。然后在 host write 上也加一个 30ns 的 data fwd」",
+  "2026-09-05, late (author, closing the Path-4 round-trip discussion in doc/opened_issues/path4_breakdown.md s13): '可以 我认可这个修改了。改到图里。记得在67的下面加上并行的22。然后67后面暴露出的34的data forwarding，在其他情况下以和upi并行的形式画出来' and, for the NC bar, '我现在也觉得是120 80 45 22 45 56 45 32 30 32 25 45 20'.  The Path-4 half is re-cut (path24/log.md s17): the far home's visit is drawn as the residency run measured it.  On the four bars whose far home returns data (host R, host W, Rd, RdOwn) the far TOR Insertion 22 leaves the critical path and hangs under GDir Lkup 67 as a strip, and the far CHA's completion work after the read, Data Fwd 34, hangs as a second strip beside the return UPI Cross -- the memory read starts on the request's arrival and the data leaves from the memory controller (the candidate mechanism is the M2M's UPI prefetch, PREFCAM_INSERTS.UPI, not yet read on this box).  On NC Push both are segments, TOR 22 / GDir 67 / Data Fwd 34 = the measured far entry 123, because an ownership request without data gets neither.  The requester-side Data Fwd after the return leg is 12 on the device reads (25 + R_req - e2e = +12 on the host read) and 17 on the host write (170 - 153), replacing the 25 of the evening; the NC chain is the author's pull-first chain and its GDir Lkup 97 strip is removed (no directory read at the far home for this write).  Two host bars enter the file: InterC (153) and InterC W (170).  NT W deferred by the author, untouched.",
+  "2026-09-05, late, after the Path-4 re-cut (author): '你的 upi 后的 data fwd 长度都不一样。这不 convincing' -- then '把30和34统一成30叫做comp；12和17统一成15叫data fwd。这两个要不同颜色。在30的后半截下面加上并行的15说明包含data fwd' and '改一下，记得nc的25也改成30'.  The data_fwd bucket had carried two passes: a CHA's completion pass after the response it waited for (measured 22-25 at the near home, ~25 on Path 3, 34 at the far home) and, on Path 4, the requester CHA's forward of a finished response (measured 12 on the device, 17 on the host write).  Split into `comp` 30 (TOR purple + back-slash, the withdrawn Own look) and `data_fwd` 15 (the orange), with a `data_fwd 15` sub-strip (branch `under`) over the second half of every Comp that both completes and forwards: the four Path-2 chains, the five Path-3 chains, the Path-4 NC (whose 25 after the return UPI became Comp 30 at the author's word).  On the Path-4 data bars the far home's Comp 30 is the strip beside the return UPI (was 34); on NC Push it is the segment after GDir Lkup (was 34); the requester-side Data Fwd is 15 on every Path-4 bar (was 12 / 17).  NT W deferred, untouched (path24/log.md s18, path13/log.md s15).",
+  "2026-09-05, late, the NT W round (author: 'ntw为什么会有+30', then '1. tor是13 2. mem wr的30 3. 最后的我觉得不是data fwd，而是comp'): the two NT W bars drop the same 25 ns of core-side entry cost every other host bar drops (NT_DROP_NS; the census measured 20.5 / 24.3 on these ops), and their chains follow the counters: Path 4 `22 · 32 · TOR 13 · 32 · Comp 30 · 32 · 22 · Mem Wr 30 · 32 · Comp 30` = 275 = the S1 entry (the far home's accept entry 12.7 drawn at 13, its write-back entry 76.3 drawn as the author's TOR 22 + Mem Wr 30, two round trips because the far home has two entries and the data crosses once in the second, no GDir Lkup because the far home reads no directory), Path 2 `22 · 32 · 32 · Comp 30` = 116 with the S0 visit as a TOR strip (IPQ 1.8; the RdOwnNoData twin leaves 13-20 ns for S0 + the S1 completion together) and no Mem Wr (posted).  A Data Fwd 15 span under every Comp.  The far home's two entries are two dashed marks now, the accept at the end of the first UPI leg and the write entry at the end of the third (path24/log.md s19).",
+  "2026-09-05, late (author: '第3个13 改成22'): the Path-4 NT W's far accept is drawn at the family's TOR Insertion 22, not at the measured RRQ 12.7; the chain is 22 / 32 / 22 / 32 / Comp 30 / 32 / 22 / Mem Wr 30 / 32 / Comp 30 = 284, residual -10 against e2e - 25 (275 = the S1 entry with the accept at 13).",
+  "2026-09-05, late night, the NC round (author, after wowrinvf_breakdown.md s11: '我认同osb' ... '你把32 22 32 30转成critical path，然后45 45 变成并行的 然后56 在第二个45下面也是并行的'): the four NC bars become ONE chain.  Head HMC Miss 200 / CXL 45 / TOR 22; the path's coherence step ON the critical path -- Snp 38 (P1), the OSB snoop UPI 32 / TOR 22 / UPI 32 / Comp 30 (P2; the S0 visit at the family's 22, measured 2-12), the far snoop UPI 32 / Snp 38 / UPI 32 / Comp 30 / GDir Update 30 (P3), the far home's two entries UPI 32 / TOR 22 / UPI 32 / Comp 30 / UPI 32 / TOR 22 / GDir Update 50 / UPI 32 / Comp 30 (P4 = the host NT W's chain); the WritePull CXL 45 / 45 SERIAL on P1 (snoop-filter hit: the FastGO waits for the local snoop, s10.3 Fact 5) and a STRIP from the end of TOR Insertion on P2 / P3 / P4 (miss: FastGO at allocation, the CHA-frame round trip 88-99 hides under the coherence step); Dev Data Push 56 a BESIDE leg under the second crossing on every NC bar (the device's post-send tail: the ItoMWr B fires 44-52 after the GO arrives while the CHA sees the data land 88-99 after the GO left, so it is on the NC Push line and off the NC line); the memory write GDir Update 50 (mem_wr 30 -> 50: W = R - C measures 48 / 58 / 45 where nothing hides it; event 11 = 50), with the holder's write-back GDir Update 30 before it on P1 and P3; then CXL 45 / ExtCmp 20.  Same counters, same drawing: P2 NC Push GDir 67 -> UPI 32 / TOR 22 / UPI 32 (no memory read at a near home), P2 NT W's S0 strip -> a TOR 22 segment, P4 NT W's far write mem_wr 30 -> 50.  Residuals: NC P1 +17 / P2 -16 / P3 -2 / P4 -10; P2 NC Push -32, P2 NT W -18, P4 NT W -30.  Two new branch kinds in the CSV, `beside` (fork_after = crit seq) and `beside_hidden` (fork_after = hidden leg); path24 grows to three packed strip levels (BAR_H 0.57, strips 0.070 / 0.011).  Records: path24/log.md s22, path13/log.md s18, README top + differences 13-14, wowrinvf_breakdown.md s11.9.",
+  "2026-09-06 (Claude Code session), the unification round: “doc/writing/plots/breakdown/preview.pdf 里 path 里的所有 mem write 和 gdir update 都统一成 30ns” -- every mem_wr 50 in hypothesis_segments.csv becomes 30 (five rows: P1 / P2 / P3 / P4 NC and the Path-4 NT W), so the merged GDir Update label carries one number.  Nothing else moves; the measured column is untouched, so each of those five bars' residual goes +20.",
+  "2026-09-09, author: merge HMCFill / ExtCmp / DevPush as DevOp and Comp / DataFwd as Routing; introduce their mechanisms at first use in the paper. Increase the NC ExtCmp tail from 20 to 30 ns on all four paths. DevOp 56 / 30 / 125 and Routing 30 / 15 have no counter-based or direct differential calibration: mechanisms motivate added or omitted work, and chosen durations have plausible cycle counts and arithmetic consistency across cases. Agreement of totals does not establish an individual stage duration."
+ ],
+ "constants_ns": {
+  "hmc_rd": 120,
+  "hmc_miss": 80,
+  "tor": 22,
+  "upi (ONE leg)": 32,
+  "snp": 38,
+  "data_fwd": "15: uncalibrated estimate for forwarding an already completed response; displayed as Routing. On Path 4 it follows the return UPI leg at the requester CHA. A sub-strip under a combined completion/forwarding pass marks included work and is not added to its 30 ns budget.",
+  "mem_wr": 30,
+  "gdir_upd": 30,
+  "push": 60,
+  "hmc_fill": 125,
+  "extcmp": 30,
+  "link (ONE leg)": 45,
+  "data_fwd (was)": "50 until 2026-09-05, drawn between Snp and the return UPI",
+  "hmc_miss (was)": "60 until 2026-09-05",
+  "hmc_fill (was)": "127 until 2026-09-05 night, then the chosen 125 ns budget. Historical shared-minus-nc comparisons did not isolate an HMC-fill duration; the 2026-09-09 author clarification classifies 125 as uncalibrated.",
+  "gdir on the Path-2 device bars (was)": "97 = 67 + a 30 ns D2C relay premium folded into the grey segment, 2026-09-04 eighth round to 2026-09-05; since then the premium is drawn as its own Data Fwd 30 and every GDir Lkup on the figure is 67 (path24/log.md s16)",
+  "data_fwd on Path 4 (the H5 relay, author 2026-09-05 evening) (was)": 25,
+  "tor as a strip under GDir Lkup (the four Path-4 data bars, 2026-09-05 late)": 22,
+  "gdir off the critical path (Path 4 NC) (was)": 97,
+  "gdir off the critical path (Path 4 NC)": "removed 2026-09-05 late: the far home reads no directory for this write (dir_lookup_nosnp 0.18 = ambient, device_write_opcodes/wowrinvf.md s4.2)",
+  "comp": "30: uncalibrated estimate for CHA coherence completion, GO/completion formation, and forwarding when applicable; displayed as Routing. The forward-only sub-strip is included, not an additional 15 ns. Earlier 22-25 / 34 ns arithmetic did not isolate or measure this stage.",
+  "data_fwd on Path 4 (2026-09-05 late, before the Comp split) (was)": "12 on Rd / RdOwn, 17 on host W, 34 + 12 on NC Push, 25 on NC; 34 as a strip on the four data bars",
+  "mem_wr (was)": "30 from 2026-09-04 (the author's guess) to 2026-09-05 night, 50 from then to 2026-09-06",
+  "extcmp (was)": "20 until 2026-09-09; changed to the uncalibrated 30 ns estimate on every NC chain.",
+  "hmc_install": "85 (the RdOND bar, both cuts since 2026-09-09): the DCOH install without data, the D8c write freeze's canon T_fill; a budget like hmc_fill 125 under the 2026-09-09 clarification"
+ },
+ "canon_replaced": {
+  "mem_wr": "50 (event 11-12) -> 30 on 2026-09-04, back to 50 on 2026-09-05 night (W = R - C measured 48 / 58 / 45 where nothing hides it), back to 30 on 2026-09-06 (author: “path 里的所有 mem write 和 gdir update 都统一成 30ns”), so mem_wr and gdir_upd are now ONE value as well as one label: every GDir Update block on the four panels reads 30.  Drawn IN the bar, not as a strip.",
+  "gdir_upd": "50 (D8i) -> 30 on the Path-3 RdShared and ItoMWr bars, and 30 everywhere since 2026-09-06 (the unification above); the Path-3 NC bar draws the holder's write-back as a second GDir Update 30 beside it",
+  "snp on Path 3": "38 -> 38 + Data Fwd 35 after the return UPI on every Path-3 device bar (was Data Fwd 50 after Snp until 2026-09-05; labelled Cmp Wait for part of that day, back to Data Fwd the same evening)",
+  "link": "84 per leg (168 round trip) -> HMC Miss 80 + 45 per leg out, 45 per leg back, on EVERY device bar (third round, HMC Miss 60; 80 since 2026-09-05, which puts the head back at 170 against the canon 168)",
+  "gdir on Path 2": "97 -> 67 + Data Fwd 30 on the three Path-2 device bars that draw the segment (author 2026-09-05: 「path2 的 97ns dram read 改成 67+30ns。30 是 data fwd」).  Same model total, same residual; the assumed 30 is now a named bucket with its own legend entry instead of a starred value inside GDir Lkup."
+ },
+ "new_buckets": {
+  "hmc_miss": "the device's host-memory-cache miss handling after the lookup, 80 (60 until 2026-09-05); HMC Lkup's blue + back-slash",
+  "data_fwd": "15: uncalibrated estimate for forwarding an already completed response; displayed as Routing. On Path 4 it follows the return UPI leg at the requester CHA. A sub-strip under a combined completion/forwarding pass marks included work and is not added to its 30 ns budget.",
+  "extcmp": "The device completion tail associated with receiving ExtCmp after an NC write; chosen 30 ns, displayed as DevOp with HMC fill and push. No counter or direct differential calibration.",
+  "comp": "30: uncalibrated estimate for CHA coherence completion, GO/completion formation, and forwarding when applicable; displayed as Routing. The forward-only sub-strip is included, not an additional 15 ns. Earlier 22-25 / 34 ns arithmetic did not isolate or measure this stage.",
+  "__branch_kinds": "since 2026-09-05 night the CSV has four branch kinds: crit (the line), hidden (a branch strip from the end of segment fork_after), under (a span over the second half of segment fork_after), beside (a leg beside the critical segment fork_after) and beside_hidden (a leg beside the fork_after-th hidden leg); the last two are drawn at the leg's label-fit width on the lowest free strip level (beside_hidden: below its parent) and never summed -- the Dev Data Push 60 beside the WritePull's second CXL Cross on every NC bar"
+ },
+ "structure": {
+  "path 1 NC": "Current critical chain (2026-09-11): hmc_rd 120 / hmc_miss 80 / link 45 / tor 22 / snp 38 / mem_wr 30 / link 45 / link 45 / mem_wr 30 / link 45 / extcmp 30. Reordered 2026-09-11 (author: 'path1的ncfbar的顺序做出以下调整： 22 38 30 45 45 30 45'): the first mem_wr 30 moves from after the two WritePull crossings to directly after Snp 38; the same eleven legs, so the model stays 530 and the residual +27. The push60 beside-leg stays beside the SECOND WritePull crossing (its fork_after follows that leg from seq 7 to seq 8) and remains outside the NC critical sum. Chain 2026-09-09 to 2026-09-11: ... snp 38 / link 45 / link 45 / mem_wr 30 / mem_wr 30 / link 45 / extcmp 30. Measurements are unchanged.",
+  "path 2 NC": "Current critical chain (2026-09-09): hmc_rd 120 / hmc_miss 80 / link 45 / tor 22 / upi 32 / tor 22 / upi 32 / comp 30 / mem_wr 30 / link 45 / extcmp 30. The push60 branch retains its position and remains outside the NC critical sum; extcmp30 is the revised DevOp completion tail. Measurements and branch topology are unchanged.",
+  "path 3 NC": "Current critical chain (2026-09-09): hmc_rd 120 / hmc_miss 80 / link 45 / tor 22 / upi 32 / snp 38 / upi 32 / comp 30 / gdir_upd 30 / mem_wr 30 / link 45 / extcmp 30. The push60 branch retains its position and remains outside the NC critical sum; extcmp30 is the revised DevOp completion tail. Measurements and branch topology are unchanged.",
+  "path 3 Rd / RdOwn / NC Push": "the paper model's chain with Comp 30 inserted AFTER the return UPI leg (Data Fwd 35, then 30, until 2026-09-05 late; a Data Fwd 15 span under its second half since) and GDir Update at 30 (RdOwn carries none, as before)",
+  "path 4 NC": "Current critical chain (2026-09-09): hmc_rd 120 / hmc_miss 80 / link 45 / tor 22 / upi 32 / tor 22 / upi 32 / comp 30 / upi 32 / tor 22 / mem_wr 30 / upi 32 / comp 30 / link 45 / extcmp 30. The push60 branch retains its position and remains outside the NC critical sum; extcmp30 is the revised DevOp completion tail. Measurements and branch topology are unchanged.",
+  "strips on Path 3": "LDir / HitMe / GDir / RDir under EVERY Path-3 bar (second round); until then only the two bars measured in both --m-construct regimes hung them, and on the other four they are copied, not measured",
+  "every other device bar": "the paper model's chain with its outbound CXL Cross 84 replaced by HMC Miss 80 + CXL Cross 45 and its return CXL Cross 84 by CXL Cross 45; Path 2 additionally Comp 30 after GDir Lkup with a Data Fwd 15 span under its second half (the D2C-less home completes and forwards in one pass); Path 3 additionally Comp 30 after the return UPI leg (the same, after the far snoop response) with the same span, and GDir Update 30; Path 4 since 2026-09-05 late: the reads TOR 22 / UPI 32 / GDir Lkup 67 / UPI 32 / Data Fwd 15 with the far TOR 22 and Comp 30 as strips, NC Push TOR 22 / UPI 32 / TOR 22 / GDir Lkup 67 / Comp 30 / UPI 32 / Data Fwd 15",
+  "path 1 Rd / RdOwn / NC Push": "the 60/45/45 head, then TOR 22, Snp 38, CXL 45, and HMC Fill 127 on Rd / RdOwn or Push 60 on NC Push.  NOTHING sits between Snp and the return crossing on any of the three: the Data Fwd 30 of rounds 4-5 is withdrawn (tenth round -- the local dirty forward is +13 of coherence resolution and is already inside Snp 38), and so is the NC Push Mem Wr 30 (sixth round -- a same-socket M holder writes nothing to memory on ItoMWr).  All three bars now show the head's ~18 ns shortfall as their residual.",
+  "strips on Path 4": "the LDir lookup strip under every Path-4 bar's first TOR Insertion; the RDir lookup strip under the second one on the bars that draw the far visit as a segment (NC Push, NT W); and, since 2026-09-05 late, on the four bars whose far home returns data (host R, host W, Rd, RdOwn) two BRANCH strips on the same row -- TOR Insertion 22 under GDir Lkup 67 (the far CHA's pass, beside the memory read that started on the request's arrival) and Comp 30 beside the return UPI Cross (the far CHA's completion pass, after the data has left from the memory controller).  The lookup strips are spans and carry no duration; the branch strips do, and are drawn to the segments' label-fit rule.  The NC bar's GDir Lkup 97 strip is gone.  Plus, under the NC bar's requester-side Comp 30, the Data Fwd 15 span.",
+  "path 2 NT W (host, 2026-09-05)": "SINCE 2026-09-05 LATE: TOR 22 / UPI 32 / UPI 32 / Comp 30 (116; measured e2e - 25 = 120.5, +4): the S1 home's pass, the OSB snoop to S0 and its answer, the home's completion (commit the posted write, GO to the core; Data Fwd 15 span under it).  The S0 visit is a TOR 22 strip under the return leg, off the critical path: its IPQ entry is 1.8 ns and the RdOwnNoData twin (the same snoop; entry 99-106) leaves 13-20 ns for S0 plus the S1 completion together.  Nested marks: S1 entry 125.0 (tor_wcilf), S0 IPQ 1.8 at the end of the first UPI leg.  Until then: TOR 22 / UPI 32 / TOR 22 / UPI 32 / Mem Wr 30 (138) at the full e2e 145.5.",
+  "path 4 NT W (host, 2026-09-05)": "SINCE 2026-09-05 LATE: TOR 22 / UPI 32 / TOR 22 / UPI 32 / Comp 30 / UPI 32 / TOR 22 / Mem Wr 30 / UPI 32 / Comp 30 (284; measured e2e - 25 = 274.5, -10; with the accept at its measured 13 the chain is the S1 entry 275 exactly -- the author chose the family's 22): the S1 pass (the core-side WritePull hides under the first round trip), the request out, the far home's accept (TOR 22 drawn against a measured RRQ 12.7, SF only, no directory read), the grant back, the S1 Comp that turns the grant into the data message, the data out (the one crossing, 10.6 flits), the far home's write entry (TOR 22 + Mem Wr 30, the author's constants, against the measured WBQ 76.3), the completion back, the S1 Comp that closes the entry and forwards the GO.  Data Fwd 15 spans under both Comps.  Nested marks: S1 entry 275.1; the far home's TWO entries as two dashed marks, RRQ 12.6 at the end of the first UPI leg and WBQ 76.3 at the end of the third (the E arm orders them: accept first).  Until then: TOR 22 / UPI 32 / TOR 22 / GDir Lkup 67 / UPI 32 / Data Fwd 25 / Mem Wr 30 / UPI 32 (262) at the full e2e 299.5, +38.",
+  "path 3 InterC W (host write)": "TOR 22 / UPI 32 / Snp 38 / UPI 32 / Data Fwd 30 -- the paper model's 124 plus the completion wait the read skips",
+  "path 2 IntraC W (host write)": "TOR 22 / GDir Lkup 67 / Data Fwd 30 = 119 against a measured 112: the audit's resid column (model - measured) goes -23 -> +7, and the end label the figure prints (measured - model) goes +23 -> -7.  The frozen model it replaces was TOR 22 / GDir Lkup 67, 89 after the Own 18 was dropped.  The mirror of the Path-3 InterC W row: the host write waits for the home's completion and the host read does not.  Author, 2026-09-05: 「然后在 host write 上也加一个 30ns 的 data fwd」.",
+  "path 4 data bars: host R, host W, Rd, RdOwn (2026-09-05 late)": "TOR 22 (S1) / UPI 32 / GDir Lkup 67 / UPI 32, then Data Fwd 15 on the device reads and on the host write, nothing on the host read.  The far home's TOR Insertion 22 and its Comp 30 are strips, off the critical path: 153 = the host read measured, and the far entry 103 outlives the data by ~36.  Nested marks: the far entry's dashed mark opens at the start of GDir Lkup (the end of the first UPI leg).",
+  "path 4 NC Push (2026-09-05 late)": "TOR 22 / UPI 32 / TOR 22 / GDir Lkup 67 / Comp 30 / UPI 32 / Data Fwd 15 / CXL 45 / Push 60 after the head: the far entry drawn in full (22 + 67 + 34 = 123 measured) because an ownership request without data gets no early memory read and no return from the memory controller -- the far CHA's pass, its directory read and its completion are serial; then the requester's pass and the WritePull.  566 against measured 567."
+ },
+ "sums_ns": {
+  "P1 InterD RdShared": 475,
+  "P1 InterD RdOwn": 475,
+  "P1 InterD ItoMWr": 410,
+  "P1 InterD WOWrInvF": 530,
+  "P2 InterD RdShared": 534,
+  "P2 InterD RdOwn": 534,
+  "P2 InterD ItoMWr": 488,
+  "P2 InterD WOWrInvF": 488,
+  "P3 InterC/D RdShared": 599,
+  "P3 InterC/D RdOwn": 569,
+  "P3 InterC/D ItoMWr": 534,
+  "P3 InterC/D WOWrInvF": 534,
+  "P4 InterC/D RdShared": 583,
+  "P4 InterC/D RdOwn": 583,
+  "P4 InterC/D ItoMWr": 570,
+  "P4 InterC/D WOWrInvF": 604,
+  "__note": "Current full critical-chain sums from hypothesis_segments.csv, including the common device head omitted by the paper cut. Push56 -> Push60 adds 4 ns to each NCP chain; the NC push branch remains parallel and does not alter its critical total. Measurements are unchanged.",
+  "P2 IntraC NT W": 138,
+  "P4 InterC NT W": 284,
+  "P3 InterC W": 154,
+  "P2 IntraC W": 119,
+  "P4 InterC (host read)": 153,
+  "P4 InterC W (host write)": 168,
+  "P1 InterD RdCurr": 350,
+  "P2 InterD RdCurr": 409,
+  "P3 InterC/D RdCurr": 444,
+  "P4 InterC/D RdCurr": 458,
+  "P4 InterC": 153,
+  "P4 InterC W": 168,
+  "P1 InterD RdOwnNoData": 435,
+  "P2 InterD RdOwnNoData": 483,
+  "P3 InterC/D RdOwnNoData": 559,
+  "P4 InterC/D RdOwnNoData": 595
+ },
+ "measured_ns_for_reference": {
+  "P1 Rd / RdOwn / NC Push / NC": [
+   474,
+   474,
+   404,
+   557
+  ],
+  "P2 Rd / RdOwn / NC Push / NC": [
+   534,
+   537,
+   452,
+   482
+  ],
+  "P3 Rd / RdOwn / NC Push / NC": [
+   614,
+   572,
+   527,
+   542
+  ],
+  "P4 Rd / RdOwn / NC Push / NC": [
+   589,
+   594,
+   567,
+   604
+  ],
+  "note": "the frozen figure values (June sweep, fenced device writes, minus the 3 ns device drop; P3 Rd is the August GDir regime); read from the frozen CSVs by the scripts, not from here",
+  "P2 / P4 NT W": [
+   145.5,
+   299.5
+  ]
+ },
+ "what_the_residual_means_here": "Residual means measured minus model. Current NC values after extcmp20 -> 30 are +27 / -6 / +8 / 0 ns on P1/P2/P3/P4; see current_nc_accounting. This checks arithmetic consistency, not independent stage validation. Historical revisions follow: measured - hypothesis.  As drawn today: P1 +17 / +17 / +18 / +1, P2 +18 / +21 / +7 / -6, P3 +13 / +1 / -3 / +18, P4 +17 / +22 / +66 / -2 (Rd / RdOwn / NC Push / NC).  How they got there: fourth round, Path 1 Rd / RdOwn went from +17 to -13 with the Data Fwd 30 and NC Push from +18 to -12 with the Mem Wr 30; sixth round, NC Push back to +18 (the Mem Wr 30 withdrawn); eighth round, the D2C premium took P2 from +48 / +51 / +37 to +18 / +21 / +7 and P4 from +17 / +22 / +66 to -13 / -8 / +36; ninth round, P4 went back; tenth round, the two P1 reads went back to +17 (the Data Fwd 30 withdrawn), so all three non-NC Path-1 bars now carry the head's shortfall undivided.  The author tentatively puts the Path-3 NC +18 on the ~30 ns barrier floor every fenced June device write carries (wowrinvf_breakdown.md s10.3 Fact 1) and does not fully believe it.  The two NT W bars (2026-09-05): P2 +8, P4 +62.  2026-09-05, after the move to Cmp Wait 35: P3 +28 / +16 / +12 / +33 (Rd / RdOwn / NC Push / NC).  RdOwn's +16 is the head's shortfall every device bar carries (P1 +17); Rd's extra +12 is the write-back/directory tail measured at 42-48 (e2e 614/617 - 572; R 197.5 - 149.5) against the 30 drawn; NC's +33 is the ~30 ns write-barrier floor every fenced June device write carries (wowrinvf_breakdown.md §10.3 Fact 1) plus the outside constant 305 vs the chain's 290; NC Push hides the same barrier because its chain draws the WritePull legs (45 + 56) outside the entry where the measurement has them inside (R = C + 90).  2026-09-05 evening, Data Fwd 25 on the five Path-4 bars: P4 -8 / -3 / +41 / -27 (Rd / RdOwn / NC Push / NC), NT W +38; the three questions the author asked on them are answered in path4_breakdown.md s9.  2026-09-05, later, HMC Miss 80: P1 -3 / -3 / -2 / -19, P2 -2 / +1 / -13 / -26, P3 +8 / -4 / -8 / +13, P4 -28 / -23 / +21 / -47 (Rd / RdOwn / NC Push / NC; P4 carries the path24 log s15 Data Fwd 25 as well, so its read pair is 23-28 long -- the 80 and the 25 count the same ~20 twice, the author's call).  The eight read bars and the P1 / P3 NC Push bars close within +-8; the three serial NC chains (P1 / P2 / P4) go 19-26 LONG, because their device branch CXL 45 + Push 56 + CXL 45 = 146 is ~50 more than the CHA-measured WritePull round trip (79-98) and the short head had been hiding it; P3 NC's +13 and P3 Rd's +8 are the Fence 30 / write-back tail 41 items the author is still deciding.  2026-09-05, Cmp Wait 30 on P3 + InterC W: P3 +13 / +1 / -3 / +18 (Rd / RdOwn / NC Push / NC), InterC W +1 (was +31).  2026-09-05, the P2 split and the P2 host write: the three P2 device bars do not move at all (-2 / +1 / -13 for Rd / RdOwn / NC Push, measured - model) because the 97 was already 67 + 30 and only the drawing changed; IntraC W goes from +23 to -7.  2026-09-05, late, the Path-4 re-cut (path24/log.md s17): P4 host R 0 (was -22), host W 0 (was -5), Rd +7 / RdOwn +12 (was -28 / -23; what is left is the device-side constant, e2e - R_req = 430 against the head's 417, the same on every path), NC Push 0 (was +21), NC +7 (was -47), NT W +38 unchanged (deferred).  2026-09-05, late, the Comp / Data Fwd split: P4 host R 0, host W +2, Rd +4 / RdOwn +9, NC Push +1, NC +2, NT W +38 (deferred); P2 and P3 unchanged.  2026-09-05, late, the NT W round: P2 NT W +4 (was +8 at the full e2e), P4 NT W 0 (was +38: 25 of it the undropped core-side time, 13 the chain).  Then the far accept at the family's 22 instead of the measured 13: P4 NT W -10.  2026-09-05 night, the NC round: NC +17 / -16 / -2 / -10 (P1 / P2 / P3 / P4), P2 NC Push -32, P2 NT W -18, P4 NT W -30; the three P2 negatives are the S0 visit drawn at the family's 22 where it measures 2-12 (with it as a strip: +6 / -10 / +4), the P4 ones the far accept 22 against 10.7 and two Comp 30 against ~23.  2026-09-06, the unification round (mem_wr 50 -> 30): the five bars that draw a memory write get 20 ns shorter models and their residuals all move +20 -- NC P1 +17 -> +37, P2 -16 -> +4, P3 -2 -> +18, P4 -10 -> +10, and the Path-4 NT W -30 -> -10.  Three of those flip sign, so the residual block on the research cut is now drawn AFTER the chain on P2 / P4 NC instead of the model overshooting the measurement; that is what pushed X_MAX 1250 -> 1500 (see the X_MAX comment in either plot script).  The author's earlier reason for the 50 -- W = R - C measured 48 / 58 / 45 where nothing hides it -- is NOT withdrawn by this round; the round trades it for one number under one label, and the +37 on Path 1 is the price.",
+ "known_conflicts_with_measurement": [
+  "RESOLVED 2026-09-05 night: the pull is drawn at the CHA's 90 (CXL 45 / 45, the Dev Data Push 56 beside it, off the NC line); the 146 no longer sits on any NC critical path",
+  "RESOLVED 2026-09-05 night: the Path-4 NC draws the far home's two entries (accept 22, write entry 22 + 50) as the host NT W does; the device's own far WBQ entry is still unmeasured (path4_breakdown.md s9.2, one cell)",
+  "the far-M coherence resolution measures 186 ns as one quantity (RdOwnNoData residency, far M, s10.2); the chain's snoop branch is 32 + 38 + 50 + 32 + 30 = 182 in five legs",
+  "on Path 3 RdOwn the home writes nothing to memory (imc_writes 0.25 == the E twin's, path3_holder_writeback.md), yet the chain adds the same Data Fwd 50 the Rd bar gets, and that bar goes from +33 to -17",
+  "RESOLVED 2026-09-05 late: the Path-4 NT W chain no longer draws a GDir Lkup; the far home's 89 is drawn as its two entries where they happen -- TOR 13 (the accept, RRQ 12.7) in the first round trip and TOR 22 + Mem Wr 30 (the write entry, WBQ 76.3) in the second -- with two dashed marks (path24/log.md s19)",
+  "RESOLVED 2026-09-05 late: the Path-2 NT W chain draws the S0 visit as a strip, not a segment (its IPQ entry is 1.8 ns and the RdOwnNoData twin leaves 13-20 ns for S0 plus the S1 completion together); the chain is TOR 22 / UPI 32 / UPI 32 / Comp 30 (path24/log.md s19)",
+  "RESOLVED 2026-09-05: the Path-3 RdOwn leg is no longer the dirty forward -- Data Fwd 35 (the label; 'Cmp Wait' for part of 2026-09-05) is the home's completion pass, which a no-write RdOwn pays like every device request; its residual is +16, the head's shortfall, the same as RdOwn on Path 1 (+17)",
+  "the Path-2 host W bar's Data Fwd 30 is a completion wait, not a data forward: the d2c_witness run of 2026-09-05 finds the RFO's data direct too (write minus read -0.7...-0.1 D2C_SENT/op, path3_breakdown.md s11.13), so only the name is loose -- the quantity the segment stands for is the home's GO, which the write waits for and the read does not.  The bucket keeps one label on both panels at the author's instruction.",
+  "RESOLVED 2026-09-05 late: the Path-4 read pair's -28 / -23 was the far home's TOR Insertion 22 drawn on a critical path it is not on (the memory read starts on the request's arrival and the data leaves from the memory controller: the far entry for a data request is 103 with ~36 after the data, for an ownership request without data 123 all serial) plus a Data Fwd 25 that is 12 (25 + R_req - e2e = +12 on the host read); the pair now reads +7 / +12, the device-side constant (path24/log.md s17, path4_breakdown.md s13)",
+  "OPEN: the rule behind the Path-4 re-cut -- an early memory read for a remote data request and a return from the memory controller -- is inferred from the two far-home entries and the three round trips that pin a UPI leg at 32; the counters that would witness it (M2M PREFCAM_INSERTS.UPI 0x56/0x0a, M3UPI XPT_PFTCH 0x61, CHA XPT_PREF 0x6F; BIOS 'KTI Prefetch = Auto') have not been read on this box (path4_breakdown.md s13.3)",
+  "OPEN (NT W): the four-leg count is inferred from the two far entries and the arithmetic, not counted (UPI TxL_BASIC_HDR_MATCH per op by REQ / WB / RSP would), and the core-side WritePull's overlap with the first round trip is assumed; the far write entry is drawn at the author's TOR 22 + Mem Wr 30 = 52 against a measured 76.3, which the dashed mark over it shows",
+  "OPEN 2026-09-05 night: the S0 / far-accept visit is drawn at the family's TOR 22 on the three Path-2 write bars and the Path-4 NC / NT W where it measures 1.8-12.7 (IPQ / RRQ), and Comp 30 where the near-home pass measures 13-25: the -16 / -32 / -18 on Path 2 and the -10 / -30 on Path 4 are that over-draw (author's choice, the family look)"
+ ],
+ "rdcurr_bars_2026_09_07": {
+  "what": "FOUR MORE DEVICE BARS, one per path: the RdCurr (`nc` read hint, D2H RdCurr) read.  Asked for by the author on 2026-09-07 ('突然发现现在的 doc/writing/plots/breakdown 没做 rdcurr 的 ... 先自己提出假设，然后这个假设要经得起 math 和 pmon counter 的推敲，然后在所有 corner 上都 consistent').  Rows `InterD RdCurr` (paths 1, 2) and `InterC/D RdCurr` (paths 3, 4) in hypothesis_segments.csv.",
+  "status": "hypothesis proposed by this session (not the author), tested on existing runs only; no run was made.  The author has not yet reviewed it.",
+  "hypothesis": "A RdCurr is the RdShared flow with the device-side INSTALL BLOCK removed (no `hmc_fill` 125: the DCOH allocates nothing on a snapshot read) and with no host-side sharer bookkeeping -- which on Path 3 means the cross-socket directory write (`gdir_upd` 30) that RdShared pays and RdOwn does not.  Everything before the data returns -- the two CXL legs, the TOR pass, the directory read, the snoop to the holder with its two UPI legs, the completion pass -- is RdShared's, leg for leg.",
+  "chains": {
+   "P1 InterD RdCurr   (S1.S1_M.CXL_R-nc)": "120 80 | 45 22 38 45 = 350",
+   "P2 InterD RdCurr   (S1.CXL_R-nc)": "120 80 | 45 22 67 30(15 under) 45 = 409",
+   "P3 InterC/D RdCurr (S1.S0_M.CXL_R-nc)": "120 80 | 45 22 32 38 32 30(15 under) 45 = 444",
+   "P4 InterC/D RdCurr (S0.CXL_R-nc)": "120 80 | 45 22 32 67 32 15 45 = 458, hidden tor 22 under gdir + hidden comp 30 (the RdShared strips)"
+  },
+  "sums_ns": {
+   "P1": 350,
+   "P2": 409,
+   "P3": 444,
+   "P4": 458
+  },
+  "measured_ns": {
+   "P1": "347 (June 350 - 3)",
+   "P2": "409 (June 412 - 3)",
+   "P3": "447 GDir regime (Aug-28 fwd_hitme 445/450/450 -> 450 - 3); 437 HitMe regime (440 x3 - 3); June 455",
+   "P4": "462 (June 465 - 3)"
+  },
+  "residual_measured_minus_model": {
+   "P1": -3,
+   "P2": 0,
+   "P3": "+3 (HitMe -7)",
+   "P4": 4
+  },
+  "math_checks": {
+   "shared - nc, June full medians": "P1 127, P2 125, P3 165 (Aug 167, July 171), P4 127; the chains say 125 / 125 / 155 / 125 -- the P3 shortfall is RdShared's own +15 (the dir write drawn at 30, measured 44)",
+   "owned - nc, June": "P1 127, P2 128, P3 120, P4 132; the chains say 125 on every path",
+   "14-corner rule (June, all holder states x both sockets)": "shared - nc = 125-128 on every corner whose holder is on the home socket or absent, 137 on S0.S0_S, and 153/155/165 only on S1.S0_{S,E,M} -- the two cross-socket-holder corners; owned - nc = 120-132 on every M/E holder (190-230 on S holders: the invalidate of a shared line, not this bar's business)"
+  },
+  "pmon_for": [
+   "opcode: the `nc` hint arrives at the home as RdCur 0x500 (0.9969 of RRQ inserts), RdShared as RdCode 0x501 -- ldir_sf_busy census D1, S0.S0_M geometry",
+   "no install / no tracking: the `nc` read never allocates in the DCOH (dcoh_allocation_rate_and_eviction.md: flat 402-404 ns across working sets; ws_hierarchy: 406 at 16 MiB where RdShared reads 851)",
+   "no directory write: S1.S0_E.CXL_R-nc dir_update_ha 0.02/op vs S1.S0_E.CXL_R-shared 1.03 (July run, the E twin, where RdShared's data-less dir write IS counted); on the M holder RdShared's write rides the IWB and shows as imc_writes_s1 1.33 vs nc 0.24 (RAW floor 0.43)",
+   "the far M holder keeps its line: Aug-28 calibrated S1 C15 iMC writes 0.33/0.26/2.31, min 0.00 (path3_holder_writeback.md s3) vs RdShared 1.05/1.09/1.64, min 1.00",
+   "the rest of the flow is RdShared's: Aug-28 P3 nc dir_lookup_snp 0.93/0.96 (RdShared 0.90/1.00, host R 1.00), s0_tor_ipq 1.05/1.07 (1.00), hitme_hit under fwd 1.11-1.18 (1.00-1.12), sf_h under fwd 1.06-1.14 (1.01-1.10); July P3 nc dir_lookup_snp 0.92, tor_ipq_s0 1.20, osb 1.19",
+   "far-home entry (twin geometry S0.S0_M, sfb census): RdCur RRQ residency 87.9 ns vs RdCode 98.8 -- the RdCur entry closes ~11 ns earlier, i.e. the far home does no sharer bookkeeping after the data leaves; the P4 RdShared home half is 102.6"
+  ],
+  "pmon_against": "none found.  The one counter that looks against -- IMC_WRITES.FULL 0.83-0.93 per RdCur op in the sfb census -- is the S0.S0_M geometry (the M holder on the HOME socket), not one of the four bars; on P1 the same-socket holder's write-back, if any, is posted and off the critical path exactly as it is for the host read (P1 host R chain 22+38 has no write and closes at +4), and the June P1 cell cannot decide it (RAW).",
+  "not_measured": [
+   "TOR residency: no run has a RdCurr row (breakdown_tor_residency's 31 cells are RdShared/RdOwn/RdOwnNoData/WOWrInvF/ItoMWr + host); the bar prints no bracket and draws no residency line.  Smallest fill: four cells in python/experiments/breakdown_tor_residency/run_v1.py CELLS (S1.S1_M / S1.S0_I / S1.S0_M / S0.S0_I x CXL R nc), --pmon-idle matched, ~2 min.",
+   "the HitMe regime on P3: nc@fwd = 440 vs @dram 450 (-10, at the edge of the run's own E2 +/-10 gate) while RdShared moves -2 and host R -3; and under the HitMe entry the nc cell still reads dir_lookup_snp 0.51-0.95 where RdShared reads 0.00-0.51.  Recorded, not explained; the chain draws the GDir regime."
+  ],
+  "layout": "seven bars per path on path13, eight on path24; PAPER_ROW_IN re-measured (path13 research 0.622/0.549, paper 0.761/0.671; path24 research 0.558/0.493, paper 0.653/0.576); the same-side assert in path13's draw() admits a straddle inside REGIME_TOL_NS = 10 (printed).  y tick prints `RdC`."
+ },
+ "updated": "2026-09-15",
+ "display_groups": {
+  "DevOp": [
+   "hmc_fill",
+   "extcmp",
+   "push",
+   "hmc_install",
+   "dev_snp"
+  ],
+  "Routing": [
+   "comp",
+   "data_fwd"
+  ]
+ },
+ "uncalibrated_stage_budgets_ns": {
+  "hmc_fill": 125,
+  "push": 60,
+  "extcmp": 30,
+  "comp": 30,
+  "data_fwd": 15,
+  "hmc_install": 85
+ },
+ "stage_evidence_scope": "Author clarification, 2026-09-09, supersedes earlier claims that these five stages were measured or calibrated. None has a counter-derived duration or a controlled differential measurement isolating that duration. Mechanisms motivate the stage presence and placement; durations are hypotheses chosen for plausible cycle counts and consistency of reconstructed totals. Aggregate scenario differences and TOR residency constrain the overall account but do not calibrate these individual stages. Historical attribution language below is retained as history only.",
+ "historical_nc_structure_before_2026_09_09": {
+  "path 1 NC": "one line (2026-09-05 night): Snp 38, then the WritePull CXL 45 / 45 SERIAL -- the local snoop-filter hit holds the FastGO until the local snoop answers (wowrinvf s10.3 Fact 5) -- with Dev Data Push 56 a `beside` leg under the second 45, then the holder's write-back GDir Update 30 (booked as a second request entry, WRITES_LOCAL 2.30; its cost is the M - E step of W) and the device's line GDir Update 50, CXL 45, ExtCmp 20.  540 vs 557: +17",
+  "path 2 NC": "a FORK after TOR Insertion (2026-09-05 night): the critical path is the OSB snoop of the other socket, UPI 32 / TOR 22 (the S0 SF visit, measured 2-12, drawn at the family's 22) / UPI 32 / Comp 30 -- no memory read and no directory read at a near home (READS_LOCAL 0.01, DIR_LOOKUP <= 0.01, OSB 1.03, S0 tor_ipq 1.0) -- then GDir Update 50 (the memory-write acceptance the ExtCmp waits for), CXL 45, ExtCmp 20; the WritePull CXL 45 / 45 is a strip from the fork (FastGO at allocation on a snoop-filter miss; 88-99 at the CHA hides under the snoop's 99-106) with Dev Data Push 56 a `beside_hidden` leg under its second 45.  498 vs 482: -16",
+  "path 3 NC": "a FORK after TOR Insertion: the far snoop branch UPI 32 / Snp 38 / UPI 32 / Comp 30 / GDir Update 30 (the holder's dirty line, the RspIWb tail every P3 bar with an M holder pays) is the critical path; the WritePull CXL 45 / 45 is a strip from the fork with Dev Data Push 56 beside its second leg (2026-09-05 night: the 56 left the strip and the first Mem Wr 30 is named GDir Update like the Rd / NC Push bars' leg); then GDir Update 50 (the device's own line, ordered behind the holder's), CXL 45, ExtCmp 20.  No Data Fwd span under the Comp: the FastGO left at allocation, that pass forwards nothing.  544 vs 542: -2",
+  "path 4 NC": "the host NT W's chain with the device's head and tail (2026-09-05 night): TOR 22, UPI 32, the far home's accept TOR 22 (measured RRQ 10.7, no directory read, dir_lookup_nosnp 0.18), UPI 32, Comp 30 (with the Data Fwd 15 span: the grant becomes the data message), UPI 32, the far home's write entry TOR 22 / GDir Update 50 (the host twin's WBQ 76.3; imc_writes 1.12 / op at S0), UPI 32, Comp 30 (span: the ExtCmp is forwarded), CXL 45, ExtCmp 20; the WritePull CXL 45 / 45 a strip from the first TOR with Dev Data Push 56 beside its second leg, hidden under the first round trip.  The requester's entry 278.6 is the NT W's 275.1 within 4 ns, so the two bars share one inner chain.  614 vs 604: -10"
+ },
+ "current_nc_accounting": {
+  "1": {
+   "model_ns": 530,
+   "measured_ns": 557,
+   "residual_measured_minus_model_ns": 27
+  },
+  "2": {
+   "model_ns": 488,
+   "measured_ns": 482,
+   "residual_measured_minus_model_ns": -6
+  },
+  "3": {
+   "model_ns": 534,
+   "measured_ns": 542,
+   "residual_measured_minus_model_ns": 8
+  },
+  "4": {
+   "model_ns": 604,
+   "measured_ns": 604,
+   "residual_measured_minus_model_ns": 0
+  }
+ },
+ "push_revision_2026_09_09": {
+  "old_ns": 56,
+  "new_ns": 60,
+  "evidence": "Author-specified common DevOp push budget; not independently timed",
+  "scope": "All four NCP critical tails and all four NC parallel push branches"
+ },
+ "rdownnodata_bar_2026_09_09": {
+  "what": "FOUR MORE DEVICE BARS, one per path, on BOTH cuts: the RdOwnNoData (`owned` WRITE hint, D2H RdOwnNoData) bar, printed `RdOND`, directly under `RdO`.  Asked for by the author on 2026-09-09 ('你在 doc/writing/plots/breakdown/research_plot.png 里加上 rdond，放到 rdo 下面，然后 breakdown 一下').  Rows `InterD RdOwnNoData` (paths 1, 2) and `InterC/D RdOwnNoData` (paths 3, 4) in hypothesis_segments.csv.  First on the research cut only (the paper PNGs re-rendered byte-identical at that point); later the same evening the author asked for it on the paper cut too ('把 ond 也更新到 doc/writing/plots/breakdown/preview.png'), so DROPPED_OPCODES is EMPTY in both scripts, dropped_opcodes() stays as the switch, the paper panels carry 8 / 9 bars on the same canvas, and ../make_group_figs.py re-cut the four floats and ../_all_figs/.",
+  "status": "hypothesis proposed by this session (not the author), tested on the frozen June medians, the Sep TOR-residency run and the existing PMON census only; no run was made.  The author has not yet reviewed it.",
+  "hypothesis": "RdOwnNoData is the RdOwn ownership request answered WITHOUT the 64 B data beat (device_write_opcodes/rdownnodata.md s0).  Host side it therefore follows the NO-DATA write template the NC Push (ItoMWr) bar already draws on each path, not the data-returning RdOwn one: on Path 2 the near home reads neither the directory nor memory and resolves the line with one OSB snoop round trip to the other socket (22 . 32 . 22 . 32, no GDir Lkup 67, no Comp/relay 30); on Path 3 the far M holder's dirty line is written back to the near home's memory before the GO (IMC_WRITES_COUNT 1.00/op) -- Comp 30 + GDir Upd 30 as on NC Push; on Path 4 the far home's TOR pass and completion are SERIAL (22 . 67 . 30) because no data can hide them, as on NC Push.  Device side the DCOH installs the line in M without data: `hmc_install` 85 in place of `hmc_fill` 125.",
+  "chains": {
+   "P1 InterD RdOwnNoData   (S1.S1_M.CXL_W-owned)": "120 80 | 45 22 38 45 85 = 435",
+   "P2 InterD RdOwnNoData   (S1.CXL_W-owned)": "120 80 | 45 22 32 22 32 45 85 = 483 (RDir strip under the second 22)",
+   "P3 InterC/D RdOwnNoData (S1.S0_M.CXL_W-owned)": "120 80 | 45 22 32 38 32 30 30 45 85 = 559 (Comp 30, GDir Upd 30)",
+   "P4 InterC/D RdOwnNoData (S0.CXL_W-owned)": "120 80 | 45 22 32 22 67 30 32 15 45 85 = 595 (RDir strip under the second 22)"
+  },
+  "sums_ns": {
+   "P1": 435,
+   "P2": 483,
+   "P3": 559,
+   "P4": 595
+  },
+  "measured_ns": {
+   "P1": "434 (June 437 - 3)",
+   "P2": "474 (June 477 - 3)",
+   "P3": "549 (June 552 - 3; the Sep rerun read 571, the worst run-to-run cell of the 21-corner set, rdownnodata.md s6)",
+   "P4": "592 (June 595 - 3)"
+  },
+  "residual_measured_minus_model": {
+   "P1": -1,
+   "P2": -9,
+   "P3": -10,
+   "P4": -3
+  },
+  "shape_written_before_drawing": "with hmc_install 85 every residual lands inside +/-10; with the RdOwn install (125) they would be -41 / -49 / -50 / -43, so the no-data install is ~40 ns cheaper than the data-carrying fill on every path -- that consistency, not any one residual, is what the bar tests.",
+  "math_checks": {
+   "RdO - RdOND, June medians minus 3": "P1 40, P2 63, P3 23, P4 2",
+   "RdO - RdOND, the two chains": "P1 40 (125 - 85), P2 51 (67 + 30 read+relay against 32 + 22 + 32 OSB round trip, plus 40), P3 10 (40 minus the 30 GDir Upd the no-data write pays), P4 -12 (40 minus the 22 + 30 far TOR pass that the data bar hides)",
+   "gap between the two rows above": "0 / 12 / 13 / 14 ns: the chain under-explains the RdO-RdOND difference by ~13 ns on the three non-trivial paths, which is the RdOND residual (-9 / -10 / -3) against the RdOwn residual (+3 / +3 / +11) -- not a new mechanism, the same slack the RdO bars already carry",
+   "TOR residency (Sep run, data/tor_residency.csv) against the chain's host-side legs": "P1 57 vs 22 + 38 = 60; P2 99 vs 22 + 32 + 22 + 32 = 108; P3 175 vs 22 + 32 + 38 + 32 + 30 + 30 = 184; P4 requester 222 vs 22 + 32 + 22 + 67 + 30 + 32 + 15 = 220 and home 123 vs 22 + 67 + 30 = 119.  Within 9 ns everywhere; on P4 within 4."
+  },
+  "pmon_for": {
+   "P2 S1.CXL_W-owned (Sep, home S1C24)": "DIR_LOOKUP.SNP 0.01 / NO_SNP 0.00, IMC_READS_COUNT 0.03, OSB.* 1.02, SNOOPS_SENT.ALL 1.02; June: the other socket's tor_ipq 1.000 -- one OSB snoop, no directory read, no memory read (rdownnodata.md s4.1-4.2)",
+   "P3 S1.S0_M.CXL_W-owned (Sep, home S1C18)": "OSB 1.01, SNOOPS_SENT 1.00, snoop_resp_lnd 1.00, IMC_WRITES_COUNT 1.00, DIR_LOOKUP 0.00 -- the holder's dirty line goes to the near home's DRAM, the device's data does not (rdownnodata.md s4.1, s4.3)",
+   "P4 S0.CXL_W-owned (June, home S0C7)": "dir_lookup_nosnp 1.12, tor_rrq 1.40 -- the far home reads its directory on the RRQ, as every S0-home device write does (rdownnodata.md s4.2)",
+   "P1 S1.S1_M.CXL_W-owned (Sep, home S1C21)": "OSB 0.80, DIR_LOOKUP.SNP 0.60, IMC_WRITES_COUNT 0.40, REQUESTS.WRITES_LOCAL 0.39 -- resolved inside the socket; the partial memory write is NOT drawn (the P1 NC Push bar draws none either, sixth round above)"
+  },
+  "what_this_cannot_say": "nothing about the install itself: no counter sees the DCOH allocate, and 85 is the D8c freeze's canon T_fill (event 19, reduce_fwd_hitme.T_FILL) -- under the author's 2026-09-09 clarification it is a budget like hmc_fill 125, not a calibrated duration.  Nothing about the P1 0.40/op memory write.  The P3 cell is the noisiest of the set (June 552 / Sep 571).",
+  "open_for_the_author": [
+   "accept hmc_install 85, or set another budget",
+   "P3: Comp 30 + GDir Upd 30 (drawn, residual -10) against GDir Upd only (residual +20)",
+   "P2: no Comp 30 (drawn, residual -9) against the NC Push template's Comp 30 (residual -39)",
+   "the paper caption does not yet define RdOND (the four ../path<N>/caption.tex captions are one-liners; the bar names live in their comments and in ../path<N>/writing.tex, which is add-only for the author)"
+  ]
+ },
+ "rd2_bar_2026_09_15": {
+  "what": "ONE HOST BAR on the Path-1 PAPER SELECTION only (../path1/breakdown/render_ldir_breakdown.py, x tick `Rd2`, drawn after RdS and RdC): a host STORE to a line the DEVICE holds Modified, S1.CXL_M.S1_W, June sweep, host TSC frame.  Asked for by the author on 2026-09-15 ('在 breakdown_resid_p1 的 rds 和 rdc 后面加一个 Rd2，第一个该叫 rd1. rd2 是 device 持有 m 态，然后 host write. 也做一下 breakdown，像其他 bar 一样用 events，注意 breakdown 的时候要参考 pmon counter').  The former `Host Rd` bar is renamed `Rd1` (S1.S1_M.S1_R, unchanged).  No hypothesis_segments.csv row: the bar lives in the render script, not in all_bars(), so no other cut moves.",
+  "status": "hypothesis proposed by this session (not the author), tested on the June sweep only; no run was made.  The author has not yet reviewed it.",
+  "hypothesis": "The S1 CHA's snoop filter names the device as the M-class holder (two-structure model, s_r_insights.md), so the store is a TOR HIT that never consults the directory or memory: one CHA visit, then one H2D snoop round trip over CXL in which the DCOH looks the line up, invalidates it and returns the dirty data (RspIFwdM), then the core completes.  The device-side block is priced at the device's OWN request head, hmc_rd 120 + hmc_miss 80 = 200, in the snoop role; the CHA's completion after the response is inside it.",
+  "chain": {
+   "P1 Rd2 (S1.CXL_M.S1_W)": "22 | 45 200 45 = 312  (bucket key dev_snp, display group DevOp #6c56b2; first cut the same evening was its own entry `DevSnp` in the HMC blue #003b75, withdrawn on the author's second round: '把 devsnp 也改成 devop')"
+  },
+  "sums_ns": {
+   "P1": 312
+  },
+  "measured_ns": {
+   "P1": "312 (June 337 - 25, host drop)"
+  },
+  "residual_measured_minus_model": {
+   "P1": 0
+  },
+  "nothing_fitted": "22, the 45 leg and 120 + 80 all pre-exist in constants_ns; the 0 residual is a test of the 200 head on a corner it was never fitted to.",
+  "equivalent_cut_not_taken": "a 170 device block + Routing 30 (comp drawn separately, as on the Path-3 host write 22 32 38 32 30).  Same total.  Not taken because Rd1 (22 + 38) draws no separate completion either and the 2026-08-12 W = 286 reading keeps the host-side response handling inside the excursion.  Open for the author.",
+  "pmon_for": [
+   "S1 home CHA, June sweep chart_M_W.csv, per op: sf_e 1.00 (SF hit on the device's E/M-class entry), tor_ia_hit 1.00, tor_all 1.00",
+   "NO directory read, NO memory read, NO broadcast: dir_lookup_snp 0.00, dir_lookup_nosnp 0.00, req_rd_local 0.00, req_wr_local 0.00, osb_bcst 0.00, snoops_sent_all 0.00 (a CXL H2D snoop is off-UPI and never counts there), llc_s/e/m 0.00, dir_update 0.00; every S0 counter 0.00",
+   "the snoop is real and returns data: one CLST ip=M->I src=host beat per host access of a device-M line (unified trace, S1.CXL_M.S0_R, event_25 closed doc); +250 over the core-M store twin S1.S1_M.S1_W 87"
+  ],
+  "pmon_against": "none found.  June sweep carries no CLST / uncore_cxldp count for this cell, so 'the device was snooped' rests on sf_e + no memory read + the latency premium + the trace beat from another run.",
+  "twins_same_chain": {
+   "S1.CXL_M.S1_R (host READ of the same line)": "340 - 25 = 315 vs 312 -> +3; counters identical to Rd2",
+   "S0.CXL_M.S1_W (S0-homed)": "337 - 25 = 312 vs 312 -> 0; every S0 counter 0.00 -- the S1 CHA serves it locally whichever socket is home",
+   "S1.CXL_E.S1_W (device holds E)": "407 - 25 = 382 vs 312 + 67 = 379 -> +3; counters ADD req_rd_local 1.00, dir_lookup_snp 0.91, osb_bcst 1.00, S0 tor_ipq 0.98: the E device returns no data, so a SERIAL memory read follows the snoop (event_27: M faster than E)",
+   "S1.CXL_E.S1_R": "394 - 25 = 369 vs 379 -> -10",
+   "far writers, not drawn": "S0.CXL_M.S0_W 431 - 25 = 406 vs 22 32 (S1 IPQ pass ~0) 45 200 45 32 comp 30 = 406; S1.CXL_M.S0_W 428 - 25 = 403 vs 22 32 22 45 200 45 32 = 398 (+5)"
+  },
+  "relation_to_closed_work": "host_write_device_s_dir_and_data.md (closed 2026-08-12): the H2D-snoop excursion on the device-S remote-writer family is W = 286 = wire 220 + DCOH 66, one reproducible number.  Rd2's 312 - 22 = 290 is that number; 45 / 200 / 45 is this figure's vocabulary for it.  event 25 (closed 2026-07-06): the DCOH snoop service time is NOT measurable here, so the split inside the 290 is not claimed.",
+  "layout": "seven bars, pitch 1.057; BAR_WIDTH 0.66 -> 0.72 and X_LIM (-0.7, 7.1) -> (-0.72, 6.85) because the `200` label needs 36.45 pt at the fixed 20 pt; canvas unchanged (475.2 x 462.794 pt).  Record: ../path1/breakdown/log.md 2026-09-15."
+ }
+}

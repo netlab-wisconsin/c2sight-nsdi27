@@ -1,0 +1,95 @@
+{
+ "dev_rows": {
+  "gdir_interCD": {
+   "c": {
+    "confirm_7rep": "dev_gdir_gdir_interCD_shared_shared_rep7_20260821_1743",
+    "shared_run": "dev_gdir_gdir_interCD_shared_shared_main_20260821_1738",
+    "shared_rungs": 4,
+    "unrel_run": "p2_none_shared_d__s0dram_20260820_1804",
+    "unrel_rungs": 19
+   },
+   "nc": {
+    "confirm_7rep": null,
+    "shared_run": "dev_gdir_gdir_interCD_nc_shared_main_20260821_1738",
+    "shared_rungs": 5,
+    "unrel_run": "p2_none_nc_d__s0dram_20260820_1804",
+    "unrel_rungs": 15
+   }
+  },
+  "gdir_interD": {
+   "c": {
+    "confirm_7rep": "dev_gdir_gdir_interD_shared_shared_rep7_20260821_1743",
+    "shared_run": "dev_gdir_gdir_interD_shared_shared_main_20260821_1738",
+    "shared_rungs": 5,
+    "unrel_run": "p2_none_shared_d__s1dram_20260820_1804",
+    "unrel_rungs": 19
+   },
+   "nc": {
+    "confirm_7rep": null,
+    "shared_run": "dev_gdir_gdir_interD_nc_shared_main_20260821_1738",
+    "shared_rungs": 5,
+    "unrel_run": "p2_none_nc_d__s1dram_20260820_1804",
+    "unrel_rungs": 15
+   }
+  }
+ },
+ "gaps": [
+  "gdir_interCD / shared_rd / c / rate 8: all 3 reps invalid (only 897/1500 windows kept (<60%))"
+ ],
+ "generated_utc": "2026-09-04T18:32:41+00:00",
+ "git_sha": "60252ad9",
+ "host_rows": {
+  "gdir_hdm": {
+   "run_ids_by_curve": {
+    "shared_rd": [
+     "gdir_hdm_shared_rd_20260821_1656"
+    ],
+    "shared_wr": [
+     "gdir_hdm_shared_wr_20260821_1656"
+    ],
+    "unrel_rd": [
+     "p2_h_hdm_20260820_1814"
+    ],
+    "unrel_wr": [
+     "gdir_hdm_unrel_wr_20260821_1656"
+    ]
+   },
+   "rungs": 40
+  },
+  "gdir_interC": {
+   "run_ids_by_curve": {
+    "shared_rd": [
+     "gdir_interC_shared_rd_20260821_1656"
+    ],
+    "shared_wr": [
+     "gdir_interC_shared_wr_20260821_1656"
+    ],
+    "unrel_rd": [
+     "p2_h_s0dram_far_20260820_1814"
+    ],
+    "unrel_wr": [
+     "gdir_interC_unrel_wr_20260821_1656"
+    ]
+   },
+   "rungs": 52
+  },
+  "gdir_intraC": {
+   "run_ids_by_curve": {
+    "shared_rd": [
+     "gdir_intraC_shared_rd_20260821_1656"
+    ],
+    "shared_wr": [
+     "gdir_intraC_shared_wr_20260821_1656"
+    ],
+    "unrel_rd": [
+     "p2_h_s1dram_20260820_1814"
+    ],
+    "unrel_wr": [
+     "gdir_intraC_unrel_wr_20260821_1656"
+    ]
+   },
+   "rungs": 52
+  }
+ },
+ "note": "unrel_rd (host) and unrel (device) are SALVAGED read-only from the 2026-08-20 runs; everything else is 2026-08-21. The I-bar is the sample-level p25-p75 pooled over the rung's reps."
+}

@@ -1,0 +1,2 @@
+modal_N,N_min,N_max,ok_targets,total_targets,candidate_failed_targets,empty_noisy_targets,shrink_unstable_targets,final_unstable_targets,verdict
+-1,0,0,0,16,16,0,0,0,candidate_construction_failed

@@ -1,0 +1,107 @@
+{
+  "written": "2026-09-04T01:47:25Z",
+  "git_sha": "685d957bd2e9efa8d794ef93e46d822d619c67dd",
+  "extractor": "doc/writing/plots/mod_hitme/device/extract_device.py",
+  "panel_A": {
+    "source": "doc/writing/plots/path1/breakdown/data/fwd_result.csv",
+    "sha256": "a1ecb185fe592d0c8f7dc5fecb82168df3ef4ae1f5e8ba9e84dce5f23006ea8d",
+    "campaign": "fwd_hitme_breakdown, log/fwd_hitme_breakdown/20260828_0630/",
+    "corners": [
+      "S1.S0_M.S1_R",
+      "S1.S0_M.CXL_R-shared",
+      "S1.S0_M.CXL_R-nc"
+    ],
+    "arms": {
+      "present": "fwd",
+      "absent": "dram"
+    },
+    "note": "device cells run RAW PMON (main.c forces eff_raw=1); only the paired fwd-minus-dram difference is quotable"
+  },
+  "panel_B": {
+    "run": "log/ldir_sf_busy/attr_E_20260826_0818",
+    "lines": {
+      "core": "E1_core/sfb_interC__alloc_host",
+      "c": "E1_c/sfb_interCD_c__alloc_host",
+      "nc": "E1_nc/sfb_interCD_nc__alloc_host"
+    },
+    "rung": 0.0,
+    "normaliser": "TOR_INSERTS.RRQ at CHA X, pass 14 slot 1 (cross-checked against pass 1 slot 3, <5%)",
+    "inserts": {
+      "core": 15080075,
+      "c": 2393334,
+      "nc": 4620819
+    },
+    "counters": {
+      "hitme_lookup": {
+        "pass": 42,
+        "slot": 1
+      },
+      "hitme_hit": {
+        "pass": 42,
+        "slot": 2
+      },
+      "dir_lookup_snp": {
+        "pass": 42,
+        "slot": 3
+      },
+      "snoop_resp_fwd": {
+        "pass": 15,
+        "slot": 2
+      },
+      "imc_reads": {
+        "pass": 36,
+        "slot": 1
+      },
+      "dir_update_tor": {
+        "pass": 36,
+        "slot": 3
+      },
+      "snoops_sent_local": {
+        "pass": 15,
+        "slot": 0
+      },
+      "osb_local": {
+        "pass": 41,
+        "slot": 1
+      }
+    },
+    "per_rrq_insert": {
+      "core": {
+        "hitme_lookup": 1.9995,
+        "hitme_hit": 0.9991,
+        "dir_lookup_snp": 0.0,
+        "snoop_resp_fwd": 0.9985,
+        "imc_reads": 0.0009,
+        "dir_update_tor": 0.9992,
+        "snoops_sent_local": 0.0011,
+        "osb_local": 0.9243
+      },
+      "c": {
+        "hitme_lookup": 2.0057,
+        "hitme_hit": 0.001,
+        "dir_lookup_snp": 0.2163,
+        "snoop_resp_fwd": 0.0014,
+        "imc_reads": 0.8753,
+        "dir_update_tor": 1.0001,
+        "snoops_sent_local": 0.9404,
+        "osb_local": 0.9296
+      },
+      "nc": {
+        "hitme_lookup": 1.6346,
+        "hitme_hit": 0.0006,
+        "dir_lookup_snp": 0.0693,
+        "snoop_resp_fwd": 0.0014,
+        "imc_reads": 0.7611,
+        "dir_update_tor": 0.0005,
+        "snoops_sent_local": 0.1938,
+        "osb_local": 0.1831
+      }
+    },
+    "reps": {
+      "core": 3,
+      "c": 1,
+      "nc": 1
+    },
+    "results_owner": "doc/closed_issues/ldir_sf_busy/device_3us.md section 6.13"
+  }
+}

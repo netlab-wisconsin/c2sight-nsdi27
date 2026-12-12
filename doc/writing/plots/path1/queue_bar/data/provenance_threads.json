@@ -1,0 +1,39 @@
+{
+ "bar_is": "IRQ + TOR, the AVERAGE request of the class from the socket counter windows, plus an `unknown` segment = probe mean - (IRQ + TOR) where that is positive; no Core segment (retired 2026-09-04, value in each note); the black tick is the probe's own MEAN (probe_p50_ns kept for the record)",
+ "design_spec": "doc/specs/2026-09-03-host-selfload-threads-ds.zh.md",
+ "generated_utc": "2026-09-06T03:55:36.001323+00:00",
+ "instrument": "bin/host_bw_lat_probe --threads",
+ "paths": {
+  "2": {
+   "bars": [
+    "Host NT W N=31",
+    "Host NT W N=4",
+    "Host NT W N=6",
+    "Host R N=10",
+    "Host R N=16",
+    "Host R N=31"
+   ],
+   "source": [
+    "log/host_bw_lat/selfload_s1mem_20260904_rev2_analysis/selfload_summary.csv"
+   ]
+  },
+  "4": {
+   "bars": [
+    "Host NT W N=3",
+    "Host NT W N=31",
+    "Host NT W N=6",
+    "Host R N=10",
+    "Host R N=12",
+    "Host R N=31"
+   ],
+   "source": [
+    "log/host_bw_lat/selfload_s0mem_20260904_rev2_analysis/selfload_summary.csv"
+   ]
+  }
+ },
+ "point_rule": {
+  "bottom": "argmax(GB/s per ns) -- the elbow, bottom of the C",
+  "middle": "earliest rung within 0.5 % of max(GB/s) -- the bulge, widest bandwidth (argmax until 2026-09-04)",
+  "top": "argmax(p50) -- the top of the C"
+ }
+}

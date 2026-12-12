@@ -1,0 +1,82 @@
+{
+  "campaign": "log/path12_host_ntw/20260912_202126",
+  "aggregation": "median of three per-repetition corrected sample medians",
+  "timer": "two 32 B NT stores + MFENCE, minus each rep's empty-frame p50",
+  "display_drop_ns": 25.0,
+  "status": "research observation; independent state witness and PMON not supplied",
+  "tor_residency_ns": null,
+  "paths": {
+    "P1_M": {
+      "reps": [
+        {
+          "rep": 1,
+          "samples": 10240,
+          "source": "log/path12_host_ntw/20260912_202126/lat/PATH12.lat.P1_M.r1/rep1/result.csv",
+          "sha256": "2a599fc936673a395c10f341457b2c50864b049cd64a46d7c2bb1262399ddb2f",
+          "manifest_sha256": "3212c117c9bb164a8d8c7f14c9337680cd636e2defb45eb3cf56ee308cd6a680",
+          "raw_p50_ns": 234.0,
+          "frame_p50_ns": 30.0,
+          "corrected_p50_ns": 204.0
+        },
+        {
+          "rep": 2,
+          "samples": 10240,
+          "source": "log/path12_host_ntw/20260912_202126/lat/PATH12.lat.P1_M.r2/rep2/result.csv",
+          "sha256": "47b8d78446b3856679851420ba29b15f933deb9799bb41d88c0bfe541da1f847",
+          "manifest_sha256": "6c94b68ee8b717408376df5b52b67eac98fae061799b9d3241171f99f510d8eb",
+          "raw_p50_ns": 235.0,
+          "frame_p50_ns": 27.0,
+          "corrected_p50_ns": 208.0
+        },
+        {
+          "rep": 3,
+          "samples": 10240,
+          "source": "log/path12_host_ntw/20260912_202126/lat/PATH12.lat.P1_M.r3/rep3/result.csv",
+          "sha256": "7cf31b4101c96919a286a571c84b623f6c077c6404caee9495f4903f23db0a8d",
+          "manifest_sha256": "29d117a9f01687f1e716915d8cf1fd423462426abacff4ee75ae1e778a2cb94d",
+          "raw_p50_ns": 224.0,
+          "frame_p50_ns": 28.0,
+          "corrected_p50_ns": 196.0
+        }
+      ],
+      "measured_ns": 204.0,
+      "display_ns": 179.0
+    },
+    "P2_I": {
+      "reps": [
+        {
+          "rep": 1,
+          "samples": 10240,
+          "source": "log/path12_host_ntw/20260912_202126/lat/PATH12.lat.P2_I.r1/rep1/result.csv",
+          "sha256": "59427cc3bc2e85684845104384bb2fe210e2c65b8111b0c28d596685f7d3acf5",
+          "manifest_sha256": "750b63b22b1697ed3a36ff1b4fb46f4499e0d2be5e2c3210468e93b1239cf39d",
+          "raw_p50_ns": 215.0,
+          "frame_p50_ns": 27.0,
+          "corrected_p50_ns": 188.0
+        },
+        {
+          "rep": 2,
+          "samples": 10240,
+          "source": "log/path12_host_ntw/20260912_202126/lat/PATH12.lat.P2_I.r2/rep2/result.csv",
+          "sha256": "ad6ab6e45030546b44df1d936038337e20e2073267460f696ffdd2c7750140dc",
+          "manifest_sha256": "9b2f3e84c940074702b64a113d7ee95bffa55dcb2ad134bfc5b3d0b2b5313804",
+          "raw_p50_ns": 215.0,
+          "frame_p50_ns": 26.0,
+          "corrected_p50_ns": 189.0
+        },
+        {
+          "rep": 3,
+          "samples": 10240,
+          "source": "log/path12_host_ntw/20260912_202126/lat/PATH12.lat.P2_I.r3/rep3/result.csv",
+          "sha256": "34dcea807022704f8348debbc8264a70727f76d5fafc0288e7b847e8dc899588",
+          "manifest_sha256": "593fbe62e9792df653bd37436f0f2b749496d694312e85b5421de6b3e3dc5ea3",
+          "raw_p50_ns": 237.0,
+          "frame_p50_ns": 54.0,
+          "corrected_p50_ns": 183.0
+        }
+      ],
+      "measured_ns": 188.0,
+      "display_ns": 163.0
+    }
+  }
+}

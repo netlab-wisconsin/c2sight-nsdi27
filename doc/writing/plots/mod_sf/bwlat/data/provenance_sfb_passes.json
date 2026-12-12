@@ -1,0 +1,61 @@
+{
+  "runs": [
+    {
+      "run": "log/ldir_sf_busy/qcensus_20260826_1101/Q1/sfb_intraC__fwd_host",
+      "line": "sfb_intraC x fwd.host:none",
+      "git_sha": "d66c9dd6",
+      "pmon_passes": "1,4,43,44,45,46,47,48,49,14,51,52,53,54,13,9,10",
+      "filter0_written": 0,
+      "tid_probe": -1,
+      "tid_press": -1,
+      "undoc_umask_ab": "not_run",
+      "census_chas": "s0=34 s1=34",
+      "cha_x": 0,
+      "cha_y": 1
+    },
+    {
+      "run": "log/ldir_sf_busy/qcensus_20260826_1101/Q2/sfb_intraC__alloc_host",
+      "line": "sfb_intraC x alloc.host:victim",
+      "git_sha": "e18121f7",
+      "pmon_passes": "1,4,43,44,45,46,47,48,49,14,51,52,53,54,13,9,10",
+      "filter0_written": 0,
+      "tid_probe": -1,
+      "tid_press": -1,
+      "undoc_umask_ab": "not_run",
+      "census_chas": "s0=34 s1=34",
+      "cha_x": 0,
+      "cha_y": 1
+    },
+    {
+      "run": "log/ldir_sf_busy/qcensus_20260826_1101/Q3/sfb_interC__fwd_host",
+      "line": "sfb_interC x fwd.host:none",
+      "git_sha": "e18121f7",
+      "pmon_passes": "1,5,4,43,44,45,46,47,48,49,14,51,52,53,54,13,9,10",
+      "filter0_written": 0,
+      "tid_probe": -1,
+      "tid_press": -1,
+      "undoc_umask_ab": "not_run",
+      "census_chas": "s0=34 s1=34",
+      "cha_x": 0,
+      "cha_y": 1
+    },
+    {
+      "run": "log/ldir_sf_busy/qcensus_20260826_1101/Q4/sfb_interC__alloc_host",
+      "line": "sfb_interC x alloc.host:victim",
+      "git_sha": "e18121f7",
+      "pmon_passes": "1,5,4,43,44,45,46,47,48,49,14,51,52,53,54,13,9,10",
+      "filter0_written": 0,
+      "tid_probe": -1,
+      "tid_press": -1,
+      "undoc_umask_ab": "not_run",
+      "census_chas": "s0=34 s1=34",
+      "cha_x": 0,
+      "cha_y": 1
+    }
+  ],
+  "skipped": [],
+  "notes": [
+    "Values are RAW counts over each cell's window, medians over reps. No per-op normalisation is applied here: which denominator is right differs per hypothesis (ds 6.2), so the arithmetic belongs in the results index beside the choice.",
+    "undoc=1 rows come from pass 11, whose primary counter is an undocumented umask (ds 9 rule 2). Do not plot them until the A/B verdict is written in the results index."
+  ]
+}

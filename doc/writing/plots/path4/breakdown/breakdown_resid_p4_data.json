@@ -1,0 +1,262 @@
+[
+  {
+    "label": "InterC/D RdShared",
+    "opcode": "RdShared",
+    "corner": "S0.CXL_R-shared",
+    "measured_ns": 592.0,
+    "omitted_ns": 203.0,
+    "model_ns": 383.0,
+    "residual_ns": 6.0,
+    "segments": [
+      [
+        "link",
+        45.0
+      ],
+      [
+        "tor",
+        22.0
+      ],
+      [
+        "upi",
+        32.0
+      ],
+      [
+        "gdir",
+        67.0
+      ],
+      [
+        "upi",
+        32.0
+      ],
+      [
+        "data_fwd",
+        15.0
+      ],
+      [
+        "link",
+        45.0
+      ],
+      [
+        "hmc_fill",
+        125.0
+      ]
+    ],
+    "source_run": "cacheline_state_lat_20260615_new_s_construction"
+  },
+  {
+    "label": "InterC/D RdCurr",
+    "opcode": "RdCurr",
+    "corner": "S0.CXL_R-nc",
+    "measured_ns": 465.0,
+    "omitted_ns": 203.0,
+    "model_ns": 258.0,
+    "residual_ns": 4.0,
+    "segments": [
+      [
+        "link",
+        45.0
+      ],
+      [
+        "tor",
+        22.0
+      ],
+      [
+        "upi",
+        32.0
+      ],
+      [
+        "gdir",
+        67.0
+      ],
+      [
+        "upi",
+        32.0
+      ],
+      [
+        "data_fwd",
+        15.0
+      ],
+      [
+        "link",
+        45.0
+      ]
+    ],
+    "source_run": "cacheline_state_lat_20260615_new_s_construction"
+  },
+  {
+    "label": "InterC/D ItoMWr",
+    "opcode": "ItoMWr",
+    "corner": "S0.CXL_W-nc_push",
+    "measured_ns": 570.0,
+    "omitted_ns": 203.0,
+    "model_ns": 370.0,
+    "residual_ns": -3.0,
+    "segments": [
+      [
+        "link",
+        45.0
+      ],
+      [
+        "tor",
+        22.0
+      ],
+      [
+        "upi",
+        32.0
+      ],
+      [
+        "tor",
+        22.0
+      ],
+      [
+        "gdir",
+        67.0
+      ],
+      [
+        "comp",
+        30.0
+      ],
+      [
+        "upi",
+        32.0
+      ],
+      [
+        "data_fwd",
+        15.0
+      ],
+      [
+        "link",
+        45.0
+      ],
+      [
+        "push",
+        60.0
+      ]
+    ],
+    "source_run": "cacheline_state_lat_20260615_new_s_construction"
+  },
+  {
+    "label": "InterC/D WOWrInvF",
+    "opcode": "WOWrInvF",
+    "corner": "S0.CXL_W-nc",
+    "measured_ns": 607.0,
+    "omitted_ns": 203.0,
+    "model_ns": 404.0,
+    "residual_ns": -0.0,
+    "segments": [
+      [
+        "link",
+        45.0
+      ],
+      [
+        "tor",
+        22.0
+      ],
+      [
+        "upi",
+        32.0
+      ],
+      [
+        "tor",
+        22.0
+      ],
+      [
+        "upi",
+        32.0
+      ],
+      [
+        "comp",
+        30.0
+      ],
+      [
+        "upi",
+        32.0
+      ],
+      [
+        "tor",
+        22.0
+      ],
+      [
+        "mem_wr",
+        30.0
+      ],
+      [
+        "upi",
+        32.0
+      ],
+      [
+        "comp",
+        30.0
+      ],
+      [
+        "link",
+        45.0
+      ],
+      [
+        "extcmp",
+        30.0
+      ]
+    ],
+    "source_run": "cacheline_state_lat_20260615_new_s_construction"
+  },
+  {
+    "label": "InterC/D WrInv",
+    "opcode": "WrInv",
+    "corner": "rs_none_i.nc_push.lo63",
+    "measured_ns": 780.0,
+    "omitted_ns": 200,
+    "model_ns": 483,
+    "residual_ns": 97.0,
+    "segments": [
+      [
+        "link",
+        45
+      ],
+      [
+        "tor",
+        22
+      ],
+      [
+        "upi",
+        32
+      ],
+      [
+        "link",
+        45
+      ],
+      [
+        "push",
+        60
+      ],
+      [
+        "link",
+        45
+      ],
+      [
+        "gdir",
+        67
+      ],
+      [
+        "mem_wr",
+        30
+      ],
+      [
+        "comp",
+        30
+      ],
+      [
+        "upi",
+        32
+      ],
+      [
+        "link",
+        45
+      ],
+      [
+        "extcmp",
+        30
+      ]
+    ],
+    "source_run": "partial_write_paths/20260911_013521_remeasure (lo63, plain, task_cycles)"
+  }
+]

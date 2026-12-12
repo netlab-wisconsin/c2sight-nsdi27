@@ -1,0 +1,35 @@
+# plat_addr_map v1 -- measured PA->CHA slice map, one 1 GiB window
+base_pa 0x26c0000000
+base_cha 0
+sock 1
+node 2
+nslice 15
+linear 1
+lin_tested 8
+lin_ok 8
+set_lo 0
+set_hi 0
+delta 6 1
+delta 7 2
+delta 8 4
+delta 9 8
+delta 10 1
+delta 11 2
+delta 12 13
+delta 13 6
+delta 14 1
+delta 15 2
+delta 16 13
+delta 17 11
+delta 18 1
+delta 19 14
+delta 20 3
+delta 21 10
+delta 22 15
+delta 23 14
+delta 24 3
+delta 25 9
+delta 26 15
+delta 27 13
+delta 28 3
+delta 29 10

@@ -1,0 +1,13 @@
+probe_path,imc_rel,rate_level,rep,logical_cell_id,home_socket,pressure_imc_box,target_dram_gbps,pressure_dram_gbps,delta_latency_ns,solo_before_ns,solo_after_ns,solo_interp_ns,loaded_latency_ns,loaded_p25_ns,loaded_p75_ns,pressure_completed_ops,pressure_cha_maxdev,imc_target_share,probe_dir_per_op,witness_blind,ambient_dir_per_s,gate_mask,pass_id
+InterC,same_imc,unpaced,0,InterC.same.unpaced.r0,0,2,0,31.5534,577.156,157.188,157.625,157.406,734.562,711.125,755.938,1529344,0.000247835,0.996047,0.188153,1,1.18578e+06,0x0,calib.base
+InterC,same_imc,unpaced,1,InterC.same.unpaced.r1,0,2,0,31.9244,533.969,156.75,157.438,157.094,691.062,661.25,720,1494528,0.000315085,0.988144,2.04647,0,7742.12,0x1,calib.base
+InterC,same_imc,unpaced,2,InterC.same.unpaced.r2,0,2,0,31.8226,535.219,156,157.062,156.531,691.75,658.75,721.562,1461920,0.000155111,0.995903,0.0683086,1,1.49594e+06,0x0,calib.base
+InterC,different_imc,unpaced,0,InterC.diff.unpaced.r0,0,0,0,32.2982,-0.40625,157.625,156.562,157.094,156.688,152.188,161.062,372960,0.00055727,1.0019,1.11205,0,35581.7,0x0,calib.base
+InterC,different_imc,unpaced,1,InterC.diff.unpaced.r1,0,0,0,32.5722,0.03125,156.625,156.312,156.469,156.5,152.562,162.125,394816,0.00056422,0.991788,1.01959,0,7550.79,0x0,calib.base
+InterC,different_imc,unpaced,2,InterC.diff.unpaced.r2,0,0,0,32.531,-0.375,156.938,157.188,157.062,156.688,152.688,162,381184,0.00126559,0.995084,1.19048,1,383474,0x0,calib.base
+IntraC,same_imc,unpaced,0,IntraC.same.unpaced.r0,1,2,0,31.9359,608.875,98.6875,99.8125,99.25,708.125,661.812,758.688,1516000,0.00023316,1.00129,1.68111,1,514412,0x0,calib.base
+IntraC,same_imc,unpaced,1,IntraC.same.unpaced.r1,1,2,0,32.0985,608.969,99.125,100.438,99.7812,708.75,643.938,771.75,1547744,0.000343805,1.00588,0.635083,1,4.92819e+06,0x0,calib.base
+IntraC,same_imc,unpaced,2,IntraC.same.unpaced.r2,1,2,0,32.17,565.125,100.188,101.438,100.812,665.938,625.188,715,1602368,0.000239175,0.996468,0.801163,1,460155,0x0,calib.base
+IntraC,different_imc,unpaced,0,IntraC.diff.unpaced.r0,1,0,0,31.8312,35.25,101,100.5,100.75,136,114.5,172.75,362624,0.000660745,1.00446,-2.31725,1,5.81113e+06,0x0,calib.base
+IntraC,different_imc,unpaced,1,IntraC.diff.unpaced.r1,1,0,0,32.3641,34.6875,101.062,98.1875,99.625,134.312,111.062,190.688,396864,0.000681076,1.0152,2.56092,0,205517,0x0,calib.base
+IntraC,different_imc,unpaced,2,IntraC.diff.unpaced.r2,1,0,0,34.4673,39.25,99,101.375,100.188,139.438,109.625,178.375,381440,0.00254079,0.861544,2.21261,1,554232,0x6,calib.base

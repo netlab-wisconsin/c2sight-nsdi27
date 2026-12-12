@@ -1,0 +1,404 @@
+{
+ "run_id": "20260828_0630",
+ "run_dir": "log/fwd_hitme_breakdown/20260828_0630",
+ "git_sha": "685d957bd2e9efa8d794ef93e46d822d619c67dd",
+ "sources": [
+  "result.csv"
+ ],
+ "segments_from": "reduce_fwd_hitme.segments(result.csv)",
+ "manifest": {
+  "run_id": "20260828_0630",
+  "argv": [
+   "python/experiments/fwd_hitme_breakdown/run_fwd_hitme.py"
+  ],
+  "args": {
+   "out_dir": "log/fwd_hitme_breakdown",
+   "run_id": null,
+   "cells": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "reps": 3,
+   "tests": 128,
+   "iters": 64,
+   "pmon_reps": 5,
+   "seed": 0,
+   "cha_pin": 15,
+   "cha_bucket": 16,
+   "cpu_s0": 2,
+   "cpu_s1": 34,
+   "op_cpu_s0": 4,
+   "op_cpu_s1": 36,
+   "bdf": "0000:bd:00.1",
+   "bin_dir": "bin",
+   "timeout": 1800,
+   "smoke": false,
+   "force": false,
+   "dry_run": false
+  },
+  "hostname": "host-3",
+  "git_sha": "c0b8bac06a61127b41a0cf6f4758243459684eaa",
+  "start": "2026-08-28T06:30:50.957118",
+  "cells": [
+   [
+    1,
+    "S1.S0_M.S1_R",
+    "S1",
+    "S0",
+    "M",
+    "S1",
+    "R",
+    null,
+    "dram",
+    "host bar, GDir"
+   ],
+   [
+    2,
+    "S1.S0_M.S1_R",
+    "S1",
+    "S0",
+    "M",
+    "S1",
+    "R",
+    null,
+    "fwd",
+    "host bar, HitMe"
+   ],
+   [
+    3,
+    "S1.S0_M.CXL_R-shared",
+    "S1",
+    "S0",
+    "M",
+    "CXL",
+    "R",
+    "shared",
+    "dram",
+    "device bar, GDir"
+   ],
+   [
+    4,
+    "S1.S0_M.CXL_R-shared",
+    "S1",
+    "S0",
+    "M",
+    "CXL",
+    "R",
+    "shared",
+    "fwd",
+    "device bar, HitMe"
+   ],
+   [
+    5,
+    "S1.S0_M.CXL_R-nc",
+    "S1",
+    "S0",
+    "M",
+    "CXL",
+    "R",
+    "nc",
+    "dram",
+    "device fill differential"
+   ],
+   [
+    6,
+    "S1.S0_M.CXL_R-nc",
+    "S1",
+    "S0",
+    "M",
+    "CXL",
+    "R",
+    "nc",
+    "fwd",
+    "device fill differential"
+   ],
+   [
+    7,
+    "S1.S1_M.S1_R",
+    "S1",
+    "S1",
+    "M",
+    "S1",
+    "R",
+    null,
+    "dram",
+    "twin: local holder"
+   ],
+   [
+    8,
+    "S1.S1_M.CXL_R-nc",
+    "S1",
+    "S1",
+    "M",
+    "CXL",
+    "R",
+    "nc",
+    "dram",
+    "twin: local holder"
+   ],
+   [
+    9,
+    "S1.S1_M.CXL_R-shared",
+    "S1",
+    "S1",
+    "M",
+    "CXL",
+    "R",
+    "shared",
+    "dram",
+    "twin: local holder"
+   ],
+   [
+    10,
+    "S1.CXL_E.CXL_R-nc",
+    "S1",
+    "CXL",
+    "E",
+    "CXL",
+    "R",
+    "nc",
+    "dram",
+    "twin: HMC Lkup"
+   ],
+   [
+    11,
+    "S1.S1_S.CXL_R-nc",
+    "S1",
+    "S1",
+    "S",
+    "CXL",
+    "R",
+    "nc",
+    "dram",
+    "twin: CXL Cross"
+   ],
+   [
+    12,
+    "S1.S1_S.CXL_R-shared",
+    "S1",
+    "S1",
+    "S",
+    "CXL",
+    "R",
+    "shared",
+    "dram",
+    "twin: HMC Fill"
+   ]
+  ],
+  "order": {
+   "r1": [
+    "S1.S1_M.CXL_R-shared@dram",
+    "S1.CXL_E.CXL_R-nc@dram",
+    "S1.S1_S.CXL_R-nc@dram",
+    "S1.S1_M.CXL_R-nc@dram",
+    "S1.S1_M.S1_R@dram",
+    "S1.S0_M.S1_R@fwd",
+    "S1.S0_M.S1_R@dram",
+    "S1.S1_S.CXL_R-shared@dram",
+    "S1.S0_M.CXL_R-shared@fwd",
+    "S1.S0_M.CXL_R-shared@dram",
+    "S1.S0_M.CXL_R-nc@dram",
+    "S1.S0_M.CXL_R-nc@fwd"
+   ],
+   "r2": [
+    "S1.S1_M.S1_R@dram",
+    "S1.CXL_E.CXL_R-nc@dram",
+    "S1.S1_M.CXL_R-nc@dram",
+    "S1.S1_M.CXL_R-shared@dram",
+    "S1.S1_S.CXL_R-nc@dram",
+    "S1.S0_M.CXL_R-nc@fwd",
+    "S1.S0_M.CXL_R-nc@dram",
+    "S1.S1_S.CXL_R-shared@dram",
+    "S1.S0_M.CXL_R-shared@fwd",
+    "S1.S0_M.CXL_R-shared@dram",
+    "S1.S0_M.S1_R@dram",
+    "S1.S0_M.S1_R@fwd"
+   ],
+   "r3": [
+    "S1.S0_M.CXL_R-shared@dram",
+    "S1.S0_M.CXL_R-shared@fwd",
+    "S1.S1_M.CXL_R-shared@dram",
+    "S1.CXL_E.CXL_R-nc@dram",
+    "S1.S0_M.S1_R@dram",
+    "S1.S0_M.S1_R@fwd",
+    "S1.S1_S.CXL_R-shared@dram",
+    "S1.S1_M.CXL_R-nc@dram",
+    "S1.S1_S.CXL_R-nc@dram",
+    "S1.S0_M.CXL_R-nc@fwd",
+    "S1.S0_M.CXL_R-nc@dram",
+    "S1.S1_M.S1_R@dram"
+   ]
+  },
+  "cpu_s0": 2,
+  "cpu_s1": 34,
+  "op_cpu_s0": 4,
+  "op_cpu_s1": 36,
+  "cha_pin": 15,
+  "cha_bucket": 16,
+  "rig": {
+   "msr_1a4_before_run": [
+    "20"
+   ],
+   "pci_command_after_enable": "0006",
+   "probes_checked": [
+    "cacheline_state",
+    "hitme_s1_batch_",
+    "hitme_bwlat_pro",
+    "home_interf_pro",
+    "device_bw_lat_p",
+    "host_bw_lat_pro",
+    "hitme_warm_col",
+    "imc_pa_map_pro",
+    "coh_runner",
+    "bw_run",
+    "walker_probe",
+    "dram_bwlat_prob",
+    "cha_imc_bottlen"
+   ],
+   "locks_checked": [
+    "log/gdir_bw_lat/.rig.lock",
+    "log/hitme_bwlat/.rig.lock",
+    "log/home_interference/.rig.lock",
+    "log/hitme_bwlat_s1_batch/.rig.lock"
+   ]
+  },
+  "rc": {
+   "S1.S1_M.CXL_R-shared@dram": {
+    "r1": 0,
+    "r2": 0,
+    "r3": 0
+   },
+   "S1.CXL_E.CXL_R-nc@dram": {
+    "r1": 0,
+    "r2": 0,
+    "r3": 0
+   },
+   "S1.S1_S.CXL_R-nc@dram": {
+    "r1": 0,
+    "r2": 0,
+    "r3": 0
+   },
+   "S1.S1_M.CXL_R-nc@dram": {
+    "r1": 0,
+    "r2": 0,
+    "r3": 0
+   },
+   "S1.S1_M.S1_R@dram": {
+    "r1": 0,
+    "r2": 0,
+    "r3": 0
+   },
+   "S1.S0_M.S1_R@fwd": {
+    "r1": 0,
+    "r2": 0,
+    "r3": 0
+   },
+   "S1.S0_M.S1_R@dram": {
+    "r1": 0,
+    "r2": 0,
+    "r3": 0
+   },
+   "S1.S1_S.CXL_R-shared@dram": {
+    "r1": 0,
+    "r2": 0,
+    "r3": 0
+   },
+   "S1.S0_M.CXL_R-shared@fwd": {
+    "r1": 0,
+    "r2": 0,
+    "r3": 0
+   },
+   "S1.S0_M.CXL_R-shared@dram": {
+    "r1": 0,
+    "r2": 0,
+    "r3": 0
+   },
+   "S1.S0_M.CXL_R-nc@dram": {
+    "r1": 0,
+    "r2": 0,
+    "r3": 0
+   },
+   "S1.S0_M.CXL_R-nc@fwd": {
+    "r1": 0,
+    "r2": 0,
+    "r3": 0
+   }
+  },
+  "seconds": {
+   "S1.S1_M.CXL_R-shared@dram": {
+    "r1": 2,
+    "r2": 2,
+    "r3": 2
+   },
+   "S1.CXL_E.CXL_R-nc@dram": {
+    "r1": 2,
+    "r2": 2,
+    "r3": 2
+   },
+   "S1.S1_S.CXL_R-nc@dram": {
+    "r1": 2,
+    "r2": 2,
+    "r3": 2
+   },
+   "S1.S1_M.CXL_R-nc@dram": {
+    "r1": 2,
+    "r2": 2,
+    "r3": 2
+   },
+   "S1.S1_M.S1_R@dram": {
+    "r1": 1,
+    "r2": 1,
+    "r3": 1
+   },
+   "S1.S0_M.S1_R@fwd": {
+    "r1": 1,
+    "r2": 1,
+    "r3": 1
+   },
+   "S1.S0_M.S1_R@dram": {
+    "r1": 1,
+    "r2": 1,
+    "r3": 1
+   },
+   "S1.S1_S.CXL_R-shared@dram": {
+    "r1": 2,
+    "r2": 2,
+    "r3": 2
+   },
+   "S1.S0_M.CXL_R-shared@fwd": {
+    "r1": 2,
+    "r2": 2,
+    "r3": 2
+   },
+   "S1.S0_M.CXL_R-shared@dram": {
+    "r1": 2,
+    "r2": 2,
+    "r3": 2
+   },
+   "S1.S0_M.CXL_R-nc@dram": {
+    "r1": 2,
+    "r2": 2,
+    "r3": 2
+   },
+   "S1.S0_M.CXL_R-nc@fwd": {
+    "r1": 2,
+    "r2": 2,
+    "r3": 2
+   }
+  },
+  "msr_1a4_after_run": [
+   "20"
+  ],
+  "end": "2026-08-28T06:32:07.625426"
+ }
+}

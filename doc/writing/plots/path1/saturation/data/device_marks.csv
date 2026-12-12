@@ -1,0 +1,5 @@
+series,run_token,holder_socket,home_node,hint,ports,rungs_mops,rungs_dropped,best_rung_mops,mops_best,gbs_best,cap_frac,ach_cap_min,kind,duty_min,hollow,cas_rd_per_op_best,cas_wr_per_op_best,source,cold_cas_ratio_best,reps,placement,run_dir
+InterD,IntraD,1,1,nc,2,400+600+796,,796.0,779.719,49.902,0.9795,0.9795,bound,0.4271,1,0.0187,0.01335,holder-cache,0.0086,3,dev_shard:shard1M,log/path1_bw_lat/c2c_shard_20260901_2054
+InterC/D,InterD,0,0,nc,2,400+600+796,,796.0,776.158,49.674,0.9751,0.9751,bound,0.4314,1,0.5743,0.02025,holder-cache,0.5613,3,dev_shard:shard1M,log/path1_bw_lat/c2c_shard_20260901_2054
+InterD,IntraD,1,1,shared,2,400+796,,796.0,128.66,8.234,0.1616,0.1616,ceiling,0.9875,1,0.0111,0.00823,holder-cache,0.0084,3,dev_shared:shared,log/path1_bw_lat/c2c_20260820_2220
+InterC/D,InterD,0,0,shared,2,400+796,,400.0,128.282,8.21,0.1612,0.1605,ceiling,0.9876,1,1.055,1.04225,memory,0.9962,3,dev_shared:shared,log/path1_bw_lat/c2c_20260820_2220

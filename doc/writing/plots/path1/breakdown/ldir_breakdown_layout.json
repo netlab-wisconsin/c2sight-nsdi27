@@ -1,0 +1,591 @@
+{
+  "canvas_inches": [
+    6.6,
+    6.6777
+  ],
+  "segment_font_pt": 26.0,
+  "furniture_font_pt": 26.0,
+  "legend_font_pt": 26.0,
+  "y_min_ns": 200,
+  "y_max_ns": 740,
+  "segment_frame": "model ns; drawn at y_min_ns + start_ns",
+  "paper_merge": {
+    "CHA": [
+      "tor",
+      "snp"
+    ],
+    "MemWr": [
+      "comp",
+      "mem_wr",
+      "dirty_wb",
+      "partial_wr"
+    ]
+  },
+  "legend": [
+    "CHA",
+    "DevOp",
+    "CXLCross",
+    "MemWr",
+    "MemRd"
+  ],
+  "points_per_ns": 0.7614266666666667,
+  "strip_width": 0.13,
+  "omission_note": "",
+  "png_dpi": 300,
+  "layout_checks": "PASS",
+  "bars": [
+    {
+      "corner": "S1.S1_M.CXL_R-shared",
+      "center_x": 0.0,
+      "tick_x": 0.0,
+      "orientation": "vertical",
+      "height_scale": "linear_ns",
+      "model_ns": 275.0,
+      "bar_width": 0.95,
+      "segments": [
+        {
+          "bucket": "CXLCross",
+          "keys": [
+            "link"
+          ],
+          "start_ns": 0.0,
+          "height_ns": 45.0,
+          "members": [
+            {
+              "bucket": "link",
+              "start_ns": 0.0,
+              "height_ns": 45.0
+            }
+          ]
+        },
+        {
+          "bucket": "CHA",
+          "keys": [
+            "tor",
+            "snp"
+          ],
+          "start_ns": 45.0,
+          "height_ns": 60.0,
+          "members": [
+            {
+              "bucket": "tor",
+              "start_ns": 45.0,
+              "height_ns": 22.0
+            },
+            {
+              "bucket": "snp",
+              "start_ns": 67.0,
+              "height_ns": 38.0
+            }
+          ]
+        },
+        {
+          "bucket": "CXLCross",
+          "keys": [
+            "link"
+          ],
+          "start_ns": 105.0,
+          "height_ns": 45.0,
+          "members": [
+            {
+              "bucket": "link",
+              "start_ns": 105.0,
+              "height_ns": 45.0
+            }
+          ]
+        },
+        {
+          "bucket": "DevOp",
+          "keys": [
+            "hmc_fill"
+          ],
+          "start_ns": 150.0,
+          "height_ns": 125.0,
+          "members": [
+            {
+              "bucket": "hmc_fill",
+              "start_ns": 150.0,
+              "height_ns": 125.0
+            }
+          ]
+        }
+      ],
+      "strips": [],
+      "tor_start_ns": 56.0,
+      "tor_residency_ns": 64.843
+    },
+    {
+      "corner": "S1.S1_M.CXL_R-nc",
+      "center_x": 1.55,
+      "tick_x": 1.5499999999999998,
+      "orientation": "vertical",
+      "height_scale": "linear_ns",
+      "model_ns": 150.0,
+      "bar_width": 0.95,
+      "segments": [
+        {
+          "bucket": "CXLCross",
+          "keys": [
+            "link"
+          ],
+          "start_ns": 0.0,
+          "height_ns": 45.0,
+          "members": [
+            {
+              "bucket": "link",
+              "start_ns": 0.0,
+              "height_ns": 45.0
+            }
+          ]
+        },
+        {
+          "bucket": "CHA",
+          "keys": [
+            "tor",
+            "snp"
+          ],
+          "start_ns": 45.0,
+          "height_ns": 60.0,
+          "members": [
+            {
+              "bucket": "tor",
+              "start_ns": 45.0,
+              "height_ns": 22.0
+            },
+            {
+              "bucket": "snp",
+              "start_ns": 67.0,
+              "height_ns": 38.0
+            }
+          ]
+        },
+        {
+          "bucket": "CXLCross",
+          "keys": [
+            "link"
+          ],
+          "start_ns": 105.0,
+          "height_ns": 45.0,
+          "members": [
+            {
+              "bucket": "link",
+              "start_ns": 105.0,
+              "height_ns": 45.0
+            }
+          ]
+        }
+      ],
+      "strips": [],
+      "tor_start_ns": 56.0,
+      "tor_residency_ns": 56.526
+    },
+    {
+      "corner": "S1.S1_M.CXL_W-nc_push",
+      "center_x": 3.1,
+      "tick_x": 3.0999999999999996,
+      "orientation": "vertical",
+      "height_scale": "linear_ns",
+      "model_ns": 210.0,
+      "bar_width": 0.95,
+      "segments": [
+        {
+          "bucket": "CXLCross",
+          "keys": [
+            "link"
+          ],
+          "start_ns": 0.0,
+          "height_ns": 45.0,
+          "members": [
+            {
+              "bucket": "link",
+              "start_ns": 0.0,
+              "height_ns": 45.0
+            }
+          ]
+        },
+        {
+          "bucket": "CHA",
+          "keys": [
+            "tor",
+            "snp"
+          ],
+          "start_ns": 45.0,
+          "height_ns": 60.0,
+          "members": [
+            {
+              "bucket": "tor",
+              "start_ns": 45.0,
+              "height_ns": 22.0
+            },
+            {
+              "bucket": "snp",
+              "start_ns": 67.0,
+              "height_ns": 38.0
+            }
+          ]
+        },
+        {
+          "bucket": "CXLCross",
+          "keys": [
+            "link"
+          ],
+          "start_ns": 105.0,
+          "height_ns": 45.0,
+          "members": [
+            {
+              "bucket": "link",
+              "start_ns": 105.0,
+              "height_ns": 45.0
+            }
+          ]
+        },
+        {
+          "bucket": "DevOp",
+          "keys": [
+            "push"
+          ],
+          "start_ns": 150.0,
+          "height_ns": 60.0,
+          "members": [
+            {
+              "bucket": "push",
+              "start_ns": 150.0,
+              "height_ns": 60.0
+            }
+          ]
+        }
+      ],
+      "strips": [],
+      "tor_start_ns": 56.0,
+      "tor_residency_ns": 147.839
+    },
+    {
+      "corner": "S1.S1_M.CXL_W-nc",
+      "center_x": 4.65,
+      "tick_x": 4.65,
+      "orientation": "vertical",
+      "height_scale": "linear_ns",
+      "model_ns": 330.0,
+      "bar_width": 0.95,
+      "segments": [
+        {
+          "bucket": "CXLCross",
+          "keys": [
+            "link"
+          ],
+          "start_ns": 0.0,
+          "height_ns": 45.0,
+          "members": [
+            {
+              "bucket": "link",
+              "start_ns": 0.0,
+              "height_ns": 45.0
+            }
+          ]
+        },
+        {
+          "bucket": "CHA",
+          "keys": [
+            "tor",
+            "snp"
+          ],
+          "start_ns": 45.0,
+          "height_ns": 60.0,
+          "members": [
+            {
+              "bucket": "tor",
+              "start_ns": 45.0,
+              "height_ns": 22.0
+            },
+            {
+              "bucket": "snp",
+              "start_ns": 67.0,
+              "height_ns": 38.0
+            }
+          ]
+        },
+        {
+          "bucket": "MemWr",
+          "keys": [
+            "mem_wr"
+          ],
+          "start_ns": 105.0,
+          "height_ns": 30.0,
+          "members": [
+            {
+              "bucket": "mem_wr",
+              "start_ns": 105.0,
+              "height_ns": 30.0
+            }
+          ]
+        },
+        {
+          "bucket": "CXLCross",
+          "keys": [
+            "link"
+          ],
+          "start_ns": 135.0,
+          "height_ns": 45.0,
+          "members": [
+            {
+              "bucket": "link",
+              "start_ns": 135.0,
+              "height_ns": 45.0
+            }
+          ]
+        },
+        {
+          "bucket": "CXLCross",
+          "keys": [
+            "link"
+          ],
+          "start_ns": 180.0,
+          "height_ns": 45.0,
+          "members": [
+            {
+              "bucket": "link",
+              "start_ns": 180.0,
+              "height_ns": 45.0
+            }
+          ]
+        },
+        {
+          "bucket": "MemWr",
+          "keys": [
+            "mem_wr"
+          ],
+          "start_ns": 225.0,
+          "height_ns": 30.0,
+          "members": [
+            {
+              "bucket": "mem_wr",
+              "start_ns": 225.0,
+              "height_ns": 30.0
+            }
+          ]
+        },
+        {
+          "bucket": "CXLCross",
+          "keys": [
+            "link"
+          ],
+          "start_ns": 255.0,
+          "height_ns": 45.0,
+          "members": [
+            {
+              "bucket": "link",
+              "start_ns": 255.0,
+              "height_ns": 45.0
+            }
+          ]
+        },
+        {
+          "bucket": "DevOp",
+          "keys": [
+            "extcmp"
+          ],
+          "start_ns": 300.0,
+          "height_ns": 30.0,
+          "members": [
+            {
+              "bucket": "extcmp",
+              "start_ns": 300.0,
+              "height_ns": 30.0
+            }
+          ]
+        }
+      ],
+      "strips": [
+        {
+          "bucket": "push",
+          "start_ns": 180.0,
+          "height_ns": 60.0
+        }
+      ],
+      "tor_start_ns": 56.0,
+      "tor_residency_ns": 234.235
+    },
+    {
+      "corner": "ls_ls_m.nc_push.lo63",
+      "center_x": 6.2,
+      "tick_x": 6.199999999999998,
+      "orientation": "vertical",
+      "height_scale": "linear_ns",
+      "model_ns": 517.0,
+      "bar_width": 0.95,
+      "segments": [
+        {
+          "bucket": "CXLCross",
+          "keys": [
+            "link"
+          ],
+          "start_ns": 0.0,
+          "height_ns": 45,
+          "members": [
+            {
+              "bucket": "link",
+              "start_ns": 0.0,
+              "height_ns": 45
+            }
+          ]
+        },
+        {
+          "bucket": "CHA",
+          "keys": [
+            "tor",
+            "snp"
+          ],
+          "start_ns": 45.0,
+          "height_ns": 60,
+          "members": [
+            {
+              "bucket": "tor",
+              "start_ns": 45.0,
+              "height_ns": 22
+            },
+            {
+              "bucket": "snp",
+              "start_ns": 67.0,
+              "height_ns": 38
+            }
+          ]
+        },
+        {
+          "bucket": "MemWr",
+          "keys": [
+            "comp",
+            "dirty_wb"
+          ],
+          "start_ns": 105.0,
+          "height_ns": 60,
+          "members": [
+            {
+              "bucket": "comp",
+              "start_ns": 105.0,
+              "height_ns": 30
+            },
+            {
+              "bucket": "dirty_wb",
+              "start_ns": 135.0,
+              "height_ns": 30
+            }
+          ]
+        },
+        {
+          "bucket": "CXLCross",
+          "keys": [
+            "link"
+          ],
+          "start_ns": 165.0,
+          "height_ns": 45,
+          "members": [
+            {
+              "bucket": "link",
+              "start_ns": 165.0,
+              "height_ns": 45
+            }
+          ]
+        },
+        {
+          "bucket": "DevOp",
+          "keys": [
+            "partial_prep"
+          ],
+          "start_ns": 210.0,
+          "height_ns": 60,
+          "members": [
+            {
+              "bucket": "partial_prep",
+              "start_ns": 210.0,
+              "height_ns": 60
+            }
+          ]
+        },
+        {
+          "bucket": "CXLCross",
+          "keys": [
+            "link"
+          ],
+          "start_ns": 270.0,
+          "height_ns": 45,
+          "members": [
+            {
+              "bucket": "link",
+              "start_ns": 270.0,
+              "height_ns": 45
+            }
+          ]
+        },
+        {
+          "bucket": "MemRd",
+          "keys": [
+            "rmw_rd"
+          ],
+          "start_ns": 315.0,
+          "height_ns": 67,
+          "members": [
+            {
+              "bucket": "rmw_rd",
+              "start_ns": 315.0,
+              "height_ns": 67
+            }
+          ]
+        },
+        {
+          "bucket": "MemWr",
+          "keys": [
+            "partial_wr",
+            "comp"
+          ],
+          "start_ns": 382.0,
+          "height_ns": 60,
+          "members": [
+            {
+              "bucket": "partial_wr",
+              "start_ns": 382.0,
+              "height_ns": 30
+            },
+            {
+              "bucket": "comp",
+              "start_ns": 412.0,
+              "height_ns": 30
+            }
+          ]
+        },
+        {
+          "bucket": "CXLCross",
+          "keys": [
+            "link"
+          ],
+          "start_ns": 442.0,
+          "height_ns": 45,
+          "members": [
+            {
+              "bucket": "link",
+              "start_ns": 442.0,
+              "height_ns": 45
+            }
+          ]
+        },
+        {
+          "bucket": "DevOp",
+          "keys": [
+            "go_retire"
+          ],
+          "start_ns": 487.0,
+          "height_ns": 30,
+          "members": [
+            {
+              "bucket": "go_retire",
+              "start_ns": 487.0,
+              "height_ns": 30
+            }
+          ]
+        }
+      ],
+      "strips": [],
+      "tor_start_ns": 56.0,
+      "tor_residency_ns": 390.9580314009662
+    }
+  ]
+}

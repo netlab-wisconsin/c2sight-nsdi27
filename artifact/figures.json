@@ -1,0 +1,925 @@
+{
+  "figures": {
+    "1": {
+      "title": "CXL.cache substrate",
+      "panels": {
+        "whole": {
+          "description": "Architecture overview",
+          "level": "reference"
+        }
+      }
+    },
+    "2": {
+      "title": "Coherence paths",
+      "panels": {
+        "a": {
+          "description": "Logical handling of requests and responses",
+          "level": "reference"
+        },
+        "b": {
+          "description": "Intel SPR server and CXL.cache device",
+          "level": "reference"
+        }
+      }
+    },
+    "3": {
+      "title": "C²Sight architecture",
+      "panels": {
+        "whole": {
+          "description": "System components and interfaces",
+          "level": "reference"
+        }
+      }
+    },
+    "4": {
+      "title": "CHA and memory hierarchy",
+      "panels": {
+        "a": {
+          "description": "CHA ingress, TOR and coherence pipeline",
+          "level": "reference"
+        },
+        "b": {
+          "description": "Achieved host and device bandwidth (GB/s) versus working set",
+          "level": "partly-recomputed",
+          "job": "ws",
+          "pdf": "doc/writing/plots/overview/ws_hierarchy/ws_bw.pdf",
+          "expected_text": [
+            "Working Set (B)",
+            "Achieved BW (GB/s)",
+            "IntraC",
+            "InterC/D"
+          ]
+        }
+      }
+    },
+    "5": {
+      "title": "Path 1, local Modified holder",
+      "panels": {
+        "a": {
+          "description": "Host and device scenarios",
+          "level": "reference"
+        },
+        "b": {
+          "description": "Host scaling by thread count and device throughput table (GB/s)",
+          "level": "partly-recomputed",
+          "job": "saturation1",
+          "pdf": "doc/writing/plots/path1/saturation/path1_bw_saturation.pdf",
+          "expected_text": [
+            "Thread (#)",
+            "Achieved BW (GB/s)",
+            "RdS",
+            "RdC",
+            "RdOND",
+            "Part-WO",
+            "Full-WO",
+            "247.4"
+          ]
+        },
+        "c": {
+          "description": "Latency breakdown (ns), including modeled segments",
+          "level": "partly-recomputed",
+          "job": "latency1",
+          "pdf": "doc/writing/plots/path1/breakdown/breakdown_resid_p1.pdf",
+          "expected_text": [
+            "Latency (ns)",
+            "CHA",
+            "DevOp",
+            "MemRd",
+            "MemWr",
+            "CXLCross"
+          ]
+        }
+      }
+    },
+    "6": {
+      "title": "Path 1 snoop filter interference",
+      "panels": {
+        "a": {
+          "description": "Latency (ns) and bandwidth (GB/s) versus per-core working set",
+          "level": "partly-recomputed",
+          "job": "knee",
+          "pdf": "doc/writing/plots/mod_sf/knee/host_ws_knee.pdf",
+          "expected_text": [
+            "MB/core",
+            "SF Size",
+            "Latency (ns)",
+            "Achieved BW (GB/s)"
+          ]
+        },
+        "b": {
+          "description": "SF evictions and LLC victims per second",
+          "level": "frozen-only",
+          "job": "counters",
+          "pdf": "doc/writing/plots/mod_sf/knee_counters/knee_counters.pdf",
+          "expected_text": [
+            "CHA Events (/s)",
+            "SF Eviction",
+            "LLC Victim"
+          ]
+        },
+        "c": {
+          "description": "SF lookup pressure, added probe latency (ns) versus bandwidth (GB/s)",
+          "level": "partly-recomputed",
+          "job": "sf1",
+          "pdf": "doc/writing/plots/mod_sf/bwlat/sfb_4_figs/sfb_path1_lookup.pdf",
+          "expected_text": [
+            "Added Latency (ns)",
+            "Achieved BW (GB/s)",
+            "intraC_same",
+            "interD_diff"
+          ]
+        },
+        "d": {
+          "description": "SF alloc pressure, added probe latency (ns) versus bandwidth (GB/s)",
+          "level": "partly-recomputed",
+          "job": "sf1",
+          "pdf": "doc/writing/plots/mod_sf/bwlat/sfb_4_figs/sfb_path1_alloc.pdf",
+          "expected_text": [
+            "Added Latency (ns)",
+            "Achieved BW (GB/s)",
+            "intraC_same",
+            "interD_diff"
+          ]
+        }
+      }
+    },
+    "7": {
+      "title": "Path 2, uncached, local home",
+      "panels": {
+        "a": {
+          "description": "Host and device scenarios",
+          "level": "reference"
+        },
+        "b": {
+          "description": "Host scaling by thread count and device throughput table (GB/s)",
+          "level": "partly-recomputed",
+          "job": "saturation2",
+          "pdf": "doc/writing/plots/path2/saturation/path2_bw_saturation.pdf",
+          "expected_text": [
+            "Thread (#)",
+            "Achieved BW (GB/s)",
+            "RdS",
+            "RdC",
+            "RdOND",
+            "Part-WO",
+            "Full-WO",
+            "137.4"
+          ]
+        },
+        "c": {
+          "description": "Latency breakdown (ns), including modeled segments",
+          "level": "partly-recomputed",
+          "job": "latency2",
+          "pdf": "doc/writing/plots/path2/breakdown/breakdown_resid_p2.pdf",
+          "expected_text": [
+            "Latency (ns)",
+            "CHA",
+            "DevOp",
+            "MemRd",
+            "MemWr",
+            "CXLCross"
+          ]
+        },
+        "d": {
+          "description": "Self-load curves and nested queue residency estimates (ns)",
+          "level": "frozen-only",
+          "job": "selfload2",
+          "pdf": "doc/writing/plots/path1/queue_bar/selfload_pair_path2.pdf",
+          "expected_text": [
+            "Self-Load BW (GB/s)",
+            "Latency (ns)",
+            "IRQ",
+            "TOR",
+            "RPQ",
+            "Unknown"
+          ]
+        }
+      }
+    },
+    "8": {
+      "title": "Path 2 memory controller interference",
+      "panels": {
+        "a": {
+          "description": "Added uncached read latency (ns) under read pressure (GB/s)",
+          "level": "partly-recomputed",
+          "job": "pressure",
+          "pdf": "doc/writing/plots/mod_imc/figs/path2_probe_read_pressure_read.pdf",
+          "expected_text": [
+            "Added Latency (ns)",
+            "Read Pressure BW (GB/s)",
+            "same iMC",
+            "diff iMC",
+            "InterD"
+          ]
+        },
+        "b": {
+          "description": "Added uncached read latency (ns) under write pressure (GB/s)",
+          "level": "partly-recomputed",
+          "job": "pressure",
+          "pdf": "doc/writing/plots/mod_imc/figs/path2_probe_read_pressure_write.pdf",
+          "expected_text": [
+            "Added Latency (ns)",
+            "Write Pressure BW (GB/s)",
+            "same iMC",
+            "diff iMC",
+            "InterD"
+          ]
+        },
+        "c": {
+          "description": "Added dirty-line writeback latency (ns) under read pressure (GB/s)",
+          "level": "partly-recomputed",
+          "job": "pressure",
+          "pdf": "doc/writing/plots/mod_imc/figs/path2_probe_write_pressure_read.pdf",
+          "expected_text": [
+            "Added Latency (ns)",
+            "Read Pressure BW (GB/s)",
+            "same iMC",
+            "diff iMC",
+            "InterD"
+          ]
+        },
+        "d": {
+          "description": "Added dirty-line writeback latency (ns) under write pressure (GB/s)",
+          "level": "partly-recomputed",
+          "job": "pressure",
+          "pdf": "doc/writing/plots/mod_imc/figs/path2_probe_write_pressure_write.pdf",
+          "expected_text": [
+            "Added Latency (ns)",
+            "Write Pressure BW (GB/s)",
+            "same iMC",
+            "diff iMC",
+            "InterD"
+          ]
+        }
+      }
+    },
+    "9": {
+      "title": "Path 3, remote Modified holder",
+      "panels": {
+        "a": {
+          "description": "Host and device scenarios",
+          "level": "reference"
+        },
+        "b": {
+          "description": "Host scaling by thread count and device throughput table (GB/s)",
+          "level": "partly-recomputed",
+          "job": "saturation3",
+          "pdf": "doc/writing/plots/path3/saturation/path3_bw_saturation.pdf",
+          "expected_text": [
+            "Thread (#)",
+            "Achieved BW (GB/s)",
+            "RdS",
+            "RdC",
+            "RdOND",
+            "Part-WO",
+            "Full-WO",
+            "93.8"
+          ]
+        },
+        "c": {
+          "description": "Latency breakdown (ns), including modeled segments",
+          "level": "partly-recomputed",
+          "job": "latency3",
+          "pdf": "doc/writing/plots/path3/breakdown/breakdown_resid_p3.pdf",
+          "expected_text": [
+            "Latency (ns)",
+            "CHA",
+            "DevOp",
+            "MemRd",
+            "MemWr",
+            "CXLCross"
+          ]
+        }
+      }
+    },
+    "10": {
+      "title": "Path 3 snoop filter interference",
+      "panels": {
+        "a": {
+          "description": "SF lookup pressure, added probe latency (ns) versus bandwidth (GB/s)",
+          "level": "partly-recomputed",
+          "job": "sf3",
+          "pdf": "doc/writing/plots/mod_sf/bwlat/sfb_4_figs/sfb_path3_lookup.pdf",
+          "expected_text": [
+            "Added Latency (ns)",
+            "Achieved BW (GB/s)",
+            "InterC/D",
+            "diff CHA",
+            "same CHA"
+          ]
+        },
+        "b": {
+          "description": "SF alloc pressure, added probe latency (ns) versus bandwidth (GB/s)",
+          "level": "partly-recomputed",
+          "job": "sf3",
+          "pdf": "doc/writing/plots/mod_sf/bwlat/sfb_4_figs/sfb_path3_alloc.pdf",
+          "expected_text": [
+            "Added Latency (ns)",
+            "Achieved BW (GB/s)",
+            "InterC/D",
+            "diff CHA",
+            "same CHA"
+          ]
+        }
+      }
+    },
+    "11": {
+      "title": "Remote snoop filter capacity and tail latency",
+      "panels": {
+        "a": {
+          "description": "Median latency (ns) versus working set, fixed 128 Mops/s offer",
+          "level": "recomputed",
+          "job": "rsf",
+          "pdf": "doc/writing/plots/mod_rsf/ws_bwlat/rsf_bw_lat.pdf",
+          "expected_text": [
+            "Median Latency (ns)",
+            "Working Set (MB)",
+            "RS->HDM",
+            "LS->HDM",
+            "RS->LS DRAM"
+          ]
+        },
+        "b": {
+          "description": "Normalized p95 versus relative load, including the unstable 16 MiB row",
+          "level": "recomputed",
+          "job": "tail",
+          "pdf": "doc/writing/plots/mod_rsf/ws_bwlat/rsf_ws_bw_lat_b_p95.pdf",
+          "expected_text": [
+            "p95 Growth Ratio",
+            "BW Load Ratio",
+            "12 MB",
+            "16 MB",
+            "20 MB",
+            "28 MB"
+          ]
+        }
+      }
+    },
+    "12": {
+      "title": "Remote snoop filter replacement",
+      "panels": {
+        "a": {
+          "description": "Eviction probability and replacement models",
+          "level": "model-from-table",
+          "job": "replacement",
+          "pdf": "doc/writing/plots/re_appendix/a9_rsf_random_replacement/a9_rsf_random_replacement.pdf",
+          "expected_text": [
+            "P(Evicted)",
+            "Fill Size (MB)",
+            "Deterministic",
+            "Random",
+            "Measured"
+          ]
+        },
+        "b": {
+          "description": "Eviction rate (%) versus congruent line count and way predictions",
+          "level": "model-from-table",
+          "job": "ways",
+          "pdf": "doc/writing/plots/re_appendix/a11_rsf_ways_curve/a11_rsf_ways_curve.pdf",
+          "expected_text": [
+            "Evict Rate (%)",
+            "Congruent Lines",
+            "way=3",
+            "way=4",
+            "way=5"
+          ]
+        }
+      }
+    },
+    "13": {
+      "title": "Path 4, uncached, remote home",
+      "panels": {
+        "a": {
+          "description": "Host and device scenarios",
+          "level": "reference"
+        },
+        "b": {
+          "description": "Host scaling by thread count and device throughput table (GB/s)",
+          "level": "partly-recomputed",
+          "job": "saturation4",
+          "pdf": "doc/writing/plots/path4/saturation/path4_bw_saturation.pdf",
+          "expected_text": [
+            "Thread (#)",
+            "Achieved BW (GB/s)",
+            "RdS",
+            "RdC",
+            "RdOND",
+            "Part-WO",
+            "Full-WO",
+            "96.0"
+          ]
+        },
+        "c": {
+          "description": "Latency breakdown (ns), including modeled segments",
+          "level": "partly-recomputed",
+          "job": "latency4",
+          "pdf": "doc/writing/plots/path4/breakdown/breakdown_resid_p4.pdf",
+          "expected_text": [
+            "Latency (ns)",
+            "CHA",
+            "DevOp",
+            "MemRd",
+            "MemWr",
+            "CXLCross"
+          ]
+        },
+        "d": {
+          "description": "Self-load curves and nested queue residency estimates (ns)",
+          "level": "frozen-only",
+          "job": "selfload4",
+          "pdf": "doc/writing/plots/path1/queue_bar/selfload_pair_path4.pdf",
+          "expected_text": [
+            "Self-Load BW (GB/s)",
+            "Latency (ns)",
+            "IRQ",
+            "TOR",
+            "RPQ",
+            "Unknown"
+          ]
+        }
+      }
+    },
+    "14": {
+      "title": "Path 4 memory controller interference",
+      "panels": {
+        "a": {
+          "description": "Added uncached read latency (ns) under read pressure (GB/s)",
+          "level": "partly-recomputed",
+          "job": "pressure",
+          "pdf": "doc/writing/plots/mod_imc/figs/path4_probe_read_pressure_read.pdf",
+          "expected_text": [
+            "Added Latency (ns)",
+            "Read Pressure BW (GB/s)",
+            "same iMC",
+            "diff iMC",
+            "InterC/D"
+          ]
+        },
+        "b": {
+          "description": "Added uncached read latency (ns) under write pressure (GB/s)",
+          "level": "partly-recomputed",
+          "job": "pressure",
+          "pdf": "doc/writing/plots/mod_imc/figs/path4_probe_read_pressure_write.pdf",
+          "expected_text": [
+            "Added Latency (ns)",
+            "Write Pressure BW (GB/s)",
+            "same iMC",
+            "diff iMC",
+            "InterC/D"
+          ]
+        },
+        "c": {
+          "description": "Added dirty-line writeback latency (ns) under read pressure (GB/s)",
+          "level": "partly-recomputed",
+          "job": "pressure",
+          "pdf": "doc/writing/plots/mod_imc/figs/path4_probe_write_pressure_read.pdf",
+          "expected_text": [
+            "Added Latency (ns)",
+            "Read Pressure BW (GB/s)",
+            "same iMC",
+            "diff iMC",
+            "InterC/D"
+          ]
+        },
+        "d": {
+          "description": "Added dirty-line writeback latency (ns) under write pressure (GB/s)",
+          "level": "partly-recomputed",
+          "job": "pressure",
+          "pdf": "doc/writing/plots/mod_imc/figs/path4_probe_write_pressure_write.pdf",
+          "expected_text": [
+            "Added Latency (ns)",
+            "Write Pressure BW (GB/s)",
+            "same iMC",
+            "diff iMC",
+            "InterC/D"
+          ]
+        }
+      }
+    }
+  },
+  "jobs": {
+    "ws": {
+      "script": "doc/writing/plots/overview/ws_hierarchy/plot_ws_hierarchy.py",
+      "args": [],
+      "inputs": [
+        "doc/writing/plots/overview/ws_hierarchy/data/device_bw.csv",
+        "doc/writing/plots/overview/ws_hierarchy/data/device_lat.csv",
+        "doc/writing/plots/overview/ws_hierarchy/data/host_bw.csv",
+        "doc/writing/plots/overview/ws_hierarchy/data/host_lat.csv",
+        "doc/writing/plots/overview/ws_hierarchy/plot_ws_hierarchy.py",
+        "doc/writing/plots/paperstyle.py"
+      ]
+    },
+    "knee": {
+      "script": "doc/writing/plots/mod_sf/knee/plot_host_ws_knee.py",
+      "args": [],
+      "inputs": [
+        "doc/writing/plots/mod_sf/knee/data/host_ws_knee_paced.csv",
+        "doc/writing/plots/mod_sf/knee/data/provenance_paced.json",
+        "doc/writing/plots/mod_sf/knee/plot_host_ws_knee.py",
+        "doc/writing/plots/paperstyle.py",
+        "python/experiments/sf_cliff_two_sided/plot_host_ws_knee.py"
+      ]
+    },
+    "counters": {
+      "script": "doc/writing/plots/mod_sf/knee_counters/plot_knee_counters.py",
+      "args": [],
+      "inputs": [
+        "doc/writing/plots/mod_sf/knee_counters/data/knee_counters_paced.csv",
+        "doc/writing/plots/mod_sf/knee_counters/plot_knee_counters.py",
+        "doc/writing/plots/paperstyle.py"
+      ]
+    },
+    "pressure": {
+      "script": "doc/writing/plots/mod_imc/plot_probe_pressure.py",
+      "args": [],
+      "inputs": [
+        "doc/writing/plots/mod_imc/path2/data/probe_read_pressure_read_points.csv",
+        "doc/writing/plots/mod_imc/path2/data/probe_read_pressure_write_points.csv",
+        "doc/writing/plots/mod_imc/path2/data/probe_write_pressure_read_points.csv",
+        "doc/writing/plots/mod_imc/path2/data/probe_write_pressure_write_points.csv",
+        "doc/writing/plots/mod_imc/path4/data/probe_read_pressure_read_points.csv",
+        "doc/writing/plots/mod_imc/path4/data/probe_read_pressure_write_points.csv",
+        "doc/writing/plots/mod_imc/path4/data/probe_write_pressure_read_points.csv",
+        "doc/writing/plots/mod_imc/path4/data/probe_write_pressure_write_points.csv",
+        "doc/writing/plots/mod_imc/plot_probe_pressure.py",
+        "doc/writing/plots/mod_imc/probe_pressure_provenance.json",
+        "doc/writing/plots/mod_imc/rw_panel.py",
+        "doc/writing/plots/paperstyle.py"
+      ]
+    },
+    "rsf": {
+      "script": "doc/writing/plots/mod_rsf/ws_bwlat/plot_rsf_bw_lat.py",
+      "args": [],
+      "inputs": [
+        "doc/writing/plots/mod_rsf/ws_bwlat/data/provenance_fixed.json",
+        "doc/writing/plots/mod_rsf/ws_bwlat/data/ws_fixed_r128.csv",
+        "doc/writing/plots/mod_rsf/ws_bwlat/plot_rsf_bw_lat.py",
+        "doc/writing/plots/paperstyle.py"
+      ]
+    },
+    "tail": {
+      "script": "doc/writing/plots/mod_rsf/ws_bwlat/plot_rsf_ws_bw_lat.py",
+      "args": [],
+      "inputs": [
+        "doc/writing/plots/mod_rsf/ws_bwlat/data/ceiling_cells.csv",
+        "doc/writing/plots/mod_rsf/ws_bwlat/data/relative_load.csv",
+        "doc/writing/plots/mod_rsf/ws_bwlat/data/relative_load_16mb_mean.csv",
+        "doc/writing/plots/mod_rsf/ws_bwlat/data/relative_load_ceilings.csv",
+        "doc/writing/plots/mod_rsf/ws_bwlat/plot_rsf_ws_bw_lat.py",
+        "doc/writing/plots/paperstyle.py"
+      ]
+    },
+    "replacement": {
+      "script": "doc/writing/plots/re_appendix/a9_rsf_random_replacement/plot_a9_rsf_random_replacement.py",
+      "args": [],
+      "inputs": [
+        "doc/writing/plots/paperstyle.py",
+        "doc/writing/plots/re_appendix/a9_rsf_random_replacement/data/stab_pass2_runs.csv",
+        "doc/writing/plots/re_appendix/a9_rsf_random_replacement/data/stab_pass3_onset.csv",
+        "doc/writing/plots/re_appendix/a9_rsf_random_replacement/data/stab_spread_v0.csv",
+        "doc/writing/plots/re_appendix/a9_rsf_random_replacement/data/stab_spread_v23.csv",
+        "doc/writing/plots/re_appendix/a9_rsf_random_replacement/data/stab_spread_v7.csv",
+        "doc/writing/plots/re_appendix/a9_rsf_random_replacement/plot_a9_rsf_random_replacement.py"
+      ]
+    },
+    "ways": {
+      "script": "doc/writing/plots/re_appendix/a11_rsf_ways_curve/plot_a11_rsf_ways_curve.py",
+      "args": [],
+      "inputs": [
+        "doc/writing/plots/paperstyle.py",
+        "doc/writing/plots/re_appendix/a11_rsf_ways_curve/data/cs_ladder_dram_remote.csv",
+        "doc/writing/plots/re_appendix/a11_rsf_ways_curve/data/cs_ladder_hdm_remote.csv",
+        "doc/writing/plots/re_appendix/a11_rsf_ways_curve/plot_a11_rsf_ways_curve.py"
+      ]
+    },
+    "latency1": {
+      "script": "doc/writing/plots/path1/breakdown/render_ldir_breakdown.py",
+      "args": [],
+      "inputs": [
+        "doc/writing/plots/breakdown/host_ntw/integrate.py",
+        "doc/writing/plots/breakdown/hypothesis_segments.csv",
+        "doc/writing/plots/breakdown/partial_writes/data/bars.json",
+        "doc/writing/plots/breakdown/partial_writes/data/path1_ncp_revision.json",
+        "doc/writing/plots/breakdown/partial_writes/integrate.py",
+        "doc/writing/plots/breakdown/path13/data/fwd_result.csv",
+        "doc/writing/plots/breakdown/path13/data/fwd_segments.csv",
+        "doc/writing/plots/breakdown/path13/data/provenance_tor.json",
+        "doc/writing/plots/breakdown/path13/data/tor_residency.csv",
+        "doc/writing/plots/breakdown/path13/data/write_segments.csv",
+        "doc/writing/plots/breakdown/path13/plot_path1_breakdown.py",
+        "doc/writing/plots/paperstyle.py",
+        "doc/writing/plots/path1/breakdown/render_ldir_breakdown.py",
+        "results/cacheline_state_lat_20260615_new_s_construction/chart/chart_E_R.csv",
+        "results/cacheline_state_lat_20260615_new_s_construction/chart/chart_M_R.csv",
+        "results/cacheline_state_lat_20260615_new_s_construction/chart/chart_S_R.csv"
+      ]
+    },
+    "saturation1": {
+      "script": "doc/writing/plots/plot_saturation_tables.py",
+      "args": [
+        "--path",
+        "1"
+      ],
+      "inputs": [
+        "doc/writing/plots/paperstyle.py",
+        "doc/writing/plots/path1/saturation/data/device_op_saturation.csv",
+        "doc/writing/plots/path1/saturation/data/host_curves.csv",
+        "doc/writing/plots/path1/saturation/data/host_curves_wr.csv",
+        "doc/writing/plots/path1/saturation/data/partial_write_saturation.csv",
+        "doc/writing/plots/path1/saturation/plot_path1_saturation.py",
+        "doc/writing/plots/path2/saturation/data/device_op_saturation.csv",
+        "doc/writing/plots/path2/saturation/data/host_selfload.csv",
+        "doc/writing/plots/path2/saturation/data/partial_write_saturation.csv",
+        "doc/writing/plots/path2/saturation/plot_path2_saturation.py",
+        "doc/writing/plots/plot_saturation_tables.py",
+        "doc/writing/plots/saturation_payload_table.py"
+      ]
+    },
+    "sf1": {
+      "script": "doc/writing/plots/mod_sf/bwlat/plot_sfb.py",
+      "args": [
+        "--path-panels",
+        "1",
+        "--no-tor-preview"
+      ],
+      "inputs": [
+        "doc/writing/plots/mod_imc/plot_probe_pressure.py",
+        "doc/writing/plots/mod_imc/rw_panel.py",
+        "doc/writing/plots/mod_sf/bwlat/data/summary_sfb.csv",
+        "doc/writing/plots/mod_sf/bwlat/plot_sfb.py",
+        "doc/writing/plots/paperstyle.py"
+      ]
+    },
+    "latency2": {
+      "script": "doc/writing/plots/path2/breakdown/render_gdir_breakdown.py",
+      "args": [],
+      "inputs": [
+        "doc/writing/plots/breakdown/host_ntw/integrate.py",
+        "doc/writing/plots/breakdown/hypothesis_segments.csv",
+        "doc/writing/plots/breakdown/partial_writes/data/bars.json",
+        "doc/writing/plots/breakdown/partial_writes/data/path2_ncp_revision.json",
+        "doc/writing/plots/breakdown/partial_writes/integrate.py",
+        "doc/writing/plots/breakdown/path24/data/i_segments.csv",
+        "doc/writing/plots/breakdown/path24/data/i_write_segments.csv",
+        "doc/writing/plots/breakdown/path24/data/nt_bars.csv",
+        "doc/writing/plots/breakdown/path24/data/provenance_tor.json",
+        "doc/writing/plots/breakdown/path24/data/rdcurr_segments.csv",
+        "doc/writing/plots/breakdown/path24/data/tor_residency.csv",
+        "doc/writing/plots/breakdown/path24/plot_gdir_lat_breakdown.py",
+        "doc/writing/plots/paperstyle.py",
+        "doc/writing/plots/path2/breakdown/data/partial_tor_residency.json",
+        "doc/writing/plots/path2/breakdown/render_gdir_breakdown.py"
+      ]
+    },
+    "saturation2": {
+      "script": "doc/writing/plots/plot_saturation_tables.py",
+      "args": [
+        "--path",
+        "2"
+      ],
+      "inputs": [
+        "doc/writing/plots/paperstyle.py",
+        "doc/writing/plots/path1/saturation/data/device_op_saturation.csv",
+        "doc/writing/plots/path1/saturation/data/host_curves.csv",
+        "doc/writing/plots/path1/saturation/data/host_curves_wr.csv",
+        "doc/writing/plots/path1/saturation/data/partial_write_saturation.csv",
+        "doc/writing/plots/path1/saturation/plot_path1_saturation.py",
+        "doc/writing/plots/path2/saturation/data/device_op_saturation.csv",
+        "doc/writing/plots/path2/saturation/data/host_selfload.csv",
+        "doc/writing/plots/path2/saturation/data/partial_write_saturation.csv",
+        "doc/writing/plots/path2/saturation/plot_path2_saturation.py",
+        "doc/writing/plots/plot_saturation_tables.py",
+        "doc/writing/plots/saturation_payload_table.py"
+      ]
+    },
+    "selfload2": {
+      "script": "doc/writing/plots/path1/queue_bar/plot_selfload_pair.py",
+      "args": [
+        "--path",
+        "2"
+      ],
+      "inputs": [
+        "doc/writing/plots/paperstyle.py",
+        "doc/writing/plots/path1/queue_bar/data/segments_path2_threads.csv",
+        "doc/writing/plots/path1/queue_bar/plot_queue_bar.py",
+        "doc/writing/plots/path1/queue_bar/plot_queue_bar_knees.py",
+        "doc/writing/plots/path1/queue_bar/plot_selfload_pair.py",
+        "doc/writing/plots/path2/bwlat/data/selfload_p2_nt.csv",
+        "doc/writing/plots/path2/bwlat/data/selfload_p2_rd.csv",
+        "doc/writing/plots/path2/bwlat/plot_gdir_bwlat.py"
+      ]
+    },
+    "latency3": {
+      "script": "doc/writing/plots/path3/breakdown/render_p3_breakdown.py",
+      "args": [],
+      "inputs": [
+        "doc/writing/plots/breakdown/host_ntw/integrate.py",
+        "doc/writing/plots/breakdown/hypothesis_segments.csv",
+        "doc/writing/plots/breakdown/partial_writes/data/bars.json",
+        "doc/writing/plots/breakdown/partial_writes/integrate.py",
+        "doc/writing/plots/breakdown/path13/data/fwd_result.csv",
+        "doc/writing/plots/breakdown/path13/data/fwd_segments.csv",
+        "doc/writing/plots/breakdown/path13/data/provenance_tor.json",
+        "doc/writing/plots/breakdown/path13/data/tor_residency.csv",
+        "doc/writing/plots/breakdown/path13/data/write_segments.csv",
+        "doc/writing/plots/breakdown/path13/plot_path1_breakdown.py",
+        "doc/writing/plots/breakdown/render_far_vertical.py",
+        "doc/writing/plots/paperstyle.py",
+        "doc/writing/plots/path3/breakdown/render_p3_breakdown.py",
+        "results/cacheline_state_lat_20260615_new_s_construction/chart/chart_E_R.csv",
+        "results/cacheline_state_lat_20260615_new_s_construction/chart/chart_M_R.csv",
+        "results/cacheline_state_lat_20260615_new_s_construction/chart/chart_S_R.csv"
+      ]
+    },
+    "saturation3": {
+      "script": "doc/writing/plots/plot_saturation_tables.py",
+      "args": [
+        "--path",
+        "3"
+      ],
+      "inputs": [
+        "doc/writing/plots/paperstyle.py",
+        "doc/writing/plots/path1/saturation/data/device_op_saturation.csv",
+        "doc/writing/plots/path1/saturation/data/host_curves.csv",
+        "doc/writing/plots/path1/saturation/data/host_curves_wr.csv",
+        "doc/writing/plots/path1/saturation/data/partial_write_saturation.csv",
+        "doc/writing/plots/path1/saturation/plot_path1_saturation.py",
+        "doc/writing/plots/path2/saturation/data/device_op_saturation.csv",
+        "doc/writing/plots/path2/saturation/data/host_selfload.csv",
+        "doc/writing/plots/path2/saturation/data/partial_write_saturation.csv",
+        "doc/writing/plots/path2/saturation/plot_path2_saturation.py",
+        "doc/writing/plots/plot_saturation_tables.py",
+        "doc/writing/plots/saturation_payload_table.py"
+      ]
+    },
+    "sf3": {
+      "script": "doc/writing/plots/mod_sf/bwlat/plot_sfb.py",
+      "args": [
+        "--path-panels",
+        "3",
+        "--no-tor-preview"
+      ],
+      "inputs": [
+        "doc/writing/plots/mod_imc/plot_probe_pressure.py",
+        "doc/writing/plots/mod_imc/rw_panel.py",
+        "doc/writing/plots/mod_sf/bwlat/data/summary_sfb.csv",
+        "doc/writing/plots/mod_sf/bwlat/plot_sfb.py",
+        "doc/writing/plots/paperstyle.py"
+      ]
+    },
+    "latency4": {
+      "script": "doc/writing/plots/path4/breakdown/render_p4_breakdown.py",
+      "args": [],
+      "inputs": [
+        "doc/writing/plots/breakdown/host_ntw/integrate.py",
+        "doc/writing/plots/breakdown/hypothesis_segments.csv",
+        "doc/writing/plots/breakdown/partial_writes/data/bars.json",
+        "doc/writing/plots/breakdown/partial_writes/integrate.py",
+        "doc/writing/plots/breakdown/path24/data/i_segments.csv",
+        "doc/writing/plots/breakdown/path24/data/i_write_segments.csv",
+        "doc/writing/plots/breakdown/path24/data/nt_bars.csv",
+        "doc/writing/plots/breakdown/path24/data/provenance_tor.json",
+        "doc/writing/plots/breakdown/path24/data/rdcurr_segments.csv",
+        "doc/writing/plots/breakdown/path24/data/tor_residency.csv",
+        "doc/writing/plots/breakdown/path24/plot_gdir_lat_breakdown.py",
+        "doc/writing/plots/breakdown/render_far_vertical.py",
+        "doc/writing/plots/paperstyle.py",
+        "doc/writing/plots/path4/breakdown/render_p4_breakdown.py"
+      ]
+    },
+    "saturation4": {
+      "script": "doc/writing/plots/plot_saturation_tables.py",
+      "args": [
+        "--path",
+        "4"
+      ],
+      "inputs": [
+        "doc/writing/plots/paperstyle.py",
+        "doc/writing/plots/path1/saturation/data/device_op_saturation.csv",
+        "doc/writing/plots/path1/saturation/data/host_curves.csv",
+        "doc/writing/plots/path1/saturation/data/host_curves_wr.csv",
+        "doc/writing/plots/path1/saturation/data/partial_write_saturation.csv",
+        "doc/writing/plots/path1/saturation/plot_path1_saturation.py",
+        "doc/writing/plots/path2/saturation/data/device_op_saturation.csv",
+        "doc/writing/plots/path2/saturation/data/host_selfload.csv",
+        "doc/writing/plots/path2/saturation/data/partial_write_saturation.csv",
+        "doc/writing/plots/path2/saturation/plot_path2_saturation.py",
+        "doc/writing/plots/plot_saturation_tables.py",
+        "doc/writing/plots/saturation_payload_table.py"
+      ]
+    },
+    "selfload4": {
+      "script": "doc/writing/plots/path1/queue_bar/plot_selfload_pair.py",
+      "args": [
+        "--path",
+        "4"
+      ],
+      "inputs": [
+        "doc/writing/plots/paperstyle.py",
+        "doc/writing/plots/path1/queue_bar/data/segments_path4_threads.csv",
+        "doc/writing/plots/path1/queue_bar/plot_queue_bar.py",
+        "doc/writing/plots/path1/queue_bar/plot_queue_bar_knees.py",
+        "doc/writing/plots/path1/queue_bar/plot_selfload_pair.py",
+        "doc/writing/plots/path2/bwlat/data/selfload_p4_nt.csv",
+        "doc/writing/plots/path2/bwlat/data/selfload_p4_rd.csv",
+        "doc/writing/plots/path2/bwlat/data/selfload_p4_wb.csv",
+        "doc/writing/plots/path2/bwlat/plot_gdir_bwlat.py"
+      ]
+    }
+  },
+  "sha256": {
+    "doc/writing/plots/breakdown/host_ntw/integrate.py": "1e3d894d5e0059c6abf01ec300b0ed425235aab4fdb704b17a9c6faf1def0284",
+    "doc/writing/plots/breakdown/hypothesis_segments.csv": "d9d56116c4fd768ae03e06518216701bec72d9e383de9717996e856c31380100",
+    "doc/writing/plots/breakdown/partial_writes/data/bars.json": "883c3800b87eaf9cb10678a7a5504f62b30fedefe03dcef61aa6665a99841082",
+    "doc/writing/plots/breakdown/partial_writes/data/path1_ncp_revision.json": "1241731f78a6ac0fa5836c2416eccd0286d7794fce0190fc937cb25dd870a5ee",
+    "doc/writing/plots/breakdown/partial_writes/data/path2_ncp_revision.json": "6e6ed4cfc4f0b1953f823420c6928f2dd5e34025e63d90fc9ceb1d6a49d86d4d",
+    "doc/writing/plots/breakdown/partial_writes/integrate.py": "bcf2409f770f7216bfdacfec5f028f9180fc595b39c18b775a161d97bfaeb613",
+    "doc/writing/plots/breakdown/path13/data/fwd_result.csv": "a1ecb185fe592d0c8f7dc5fecb82168df3ef4ae1f5e8ba9e84dce5f23006ea8d",
+    "doc/writing/plots/breakdown/path13/data/fwd_segments.csv": "5165d44994d555d180ffa7da859de5464c96d3e54d0ef240398274d9be0c6fa5",
+    "doc/writing/plots/breakdown/path13/data/provenance_tor.json": "9ad71903bfe171bf96d6a996632738e86f131d58e4a24cac6cf14dcf957c2f6d",
+    "doc/writing/plots/breakdown/path13/data/tor_residency.csv": "dbae877ea66b7b79513fd5e0929ef997c3981ee2ceff9b04a69c5abd4085b850",
+    "doc/writing/plots/breakdown/path13/data/write_segments.csv": "09df729d58bfd6124acbd7d09c373a314c345ea5f16d5437b9edf36c54a2081d",
+    "doc/writing/plots/breakdown/path13/plot_path1_breakdown.py": "5482ba501c24c25c7a7670d281417fca98c4724bd8e149ae9b68875aac66fbb7",
+    "doc/writing/plots/breakdown/path24/data/i_segments.csv": "f72677ca29a5426fe84b02377e9097f0387a7aa4e1a5fb64d9b744633b326110",
+    "doc/writing/plots/breakdown/path24/data/i_write_segments.csv": "e7661909a7406a3813e9e68165dcf82d77feb9c00b2dce78209f1930a0c4c24e",
+    "doc/writing/plots/breakdown/path24/data/nt_bars.csv": "f537b4f33e7fb5f5076152e0cb1c1d07f998cb36970c0c0ef003877e57c928c4",
+    "doc/writing/plots/breakdown/path24/data/provenance_tor.json": "6b91777455fdcb7780975200d8a9e6686eec2f7a1a7abc99732c6ce7364e5b44",
+    "doc/writing/plots/breakdown/path24/data/rdcurr_segments.csv": "21f24fe6f4091c217134ae7c47b3a0cb295b943189c180dd16bb93952b953e5b",
+    "doc/writing/plots/breakdown/path24/data/tor_residency.csv": "892d5d3ab71f51b75603111aa5a52b152714195009c6e77b80abb15f99fbb0b8",
+    "doc/writing/plots/breakdown/path24/plot_gdir_lat_breakdown.py": "fbb91e85f09078ddaf1ccf70ce8e358da7e85a0765aad8601c1a9f0e1d44e39a",
+    "doc/writing/plots/breakdown/render_far_vertical.py": "cf831643d42084cf9c13a594d9f98c49f73885b40468c369b6290e7b5336bdd5",
+    "doc/writing/plots/mod_imc/path2/data/probe_read_pressure_read_points.csv": "a9a8142f992efc9c6860ce8138a1ea26480ebbae1b1b0900d0f6f1187067f087",
+    "doc/writing/plots/mod_imc/path2/data/probe_read_pressure_write_points.csv": "1b7da58acb4ebe3b2175cfc2fc65e831619d6a20c4819ee35dd4a836dcbad117",
+    "doc/writing/plots/mod_imc/path2/data/probe_write_pressure_read_points.csv": "dc5273f75118c96c36e0aecb5d006bfbac474d6e3765b7b338e85aa50ff863b1",
+    "doc/writing/plots/mod_imc/path2/data/probe_write_pressure_write_points.csv": "28ea1042e687afcd650c5eba71440a2ec6ffce3de3a4ffc6734c066745726d86",
+    "doc/writing/plots/mod_imc/path4/data/probe_read_pressure_read_points.csv": "fdb48c4fa28d509feb590619347261bd48418715252202d53f0336b73e7a4f50",
+    "doc/writing/plots/mod_imc/path4/data/probe_read_pressure_write_points.csv": "6cf07c517b2191f707a3e8e7d56d426fb5b091917ad056dff8d8eb294ba32072",
+    "doc/writing/plots/mod_imc/path4/data/probe_write_pressure_read_points.csv": "87be724a71496f6bdf25d030cc1bbe751f77ef9e45c9669fc2269f634c6b2f33",
+    "doc/writing/plots/mod_imc/path4/data/probe_write_pressure_write_points.csv": "c71915524f0726972452d3fc793958d32e501cc0bcdc1a4a895669dc21962421",
+    "doc/writing/plots/mod_imc/plot_probe_pressure.py": "3767b5808729a8b1ebef45a327c388d62c6f20e0fae6f75172a786c83b432830",
+    "doc/writing/plots/mod_imc/probe_pressure_provenance.json": "184b8b5f3963036d1273c96fe18bb551086b2d84e4348313d7c7acb647c1a944",
+    "doc/writing/plots/mod_imc/rw_panel.py": "83ce0b89e5fcbe77d02e47caecb1a7d957c68bf65513ccfd6f1b6baf09419004",
+    "doc/writing/plots/mod_rsf/ws_bwlat/data/ceiling_cells.csv": "e5a089cb34e6549a2ef3e3cc7e45623a70b1fa6878159a793fc4267927c74dd1",
+    "doc/writing/plots/mod_rsf/ws_bwlat/data/provenance_fixed.json": "0a8e7e434a5f9f0e1ff9136f5ed4d54156f971e2d8fe4c9582b5054c20050619",
+    "doc/writing/plots/mod_rsf/ws_bwlat/data/relative_load.csv": "db46d34869778903bce3b838a7dc57a4c6ea12b1faba225bc031e8ca03b08b77",
+    "doc/writing/plots/mod_rsf/ws_bwlat/data/relative_load_16mb_mean.csv": "6fe4506ac10cdeb400d1b1066f8e0705a9b0a4c139786413425f12dde1232b08",
+    "doc/writing/plots/mod_rsf/ws_bwlat/data/relative_load_ceilings.csv": "cf79fedc91204b7b6dc1f1189ba11b363d843b9f245bbff23ca27175f611d3ab",
+    "doc/writing/plots/mod_rsf/ws_bwlat/data/ws_fixed_r128.csv": "2da50fd06b84c8009846005d83e8701fae392a795263b1286cbcd70e9b66319a",
+    "doc/writing/plots/mod_rsf/ws_bwlat/plot_rsf_bw_lat.py": "b1bfea9d8a13464737d550a13625142ec513d2db9d2bee64819336df75db9e86",
+    "doc/writing/plots/mod_rsf/ws_bwlat/plot_rsf_ws_bw_lat.py": "930149fe5436793404321bdef85aa8471bd146fa2a2dea7da6aef9291da2d223",
+    "doc/writing/plots/mod_sf/bwlat/data/summary_sfb.csv": "f94ff06a39d0765a42e141a13eacced75a399421cebd84874499dea9b9d2eaca",
+    "doc/writing/plots/mod_sf/bwlat/plot_sfb.py": "47633c5d30d89add7c98dbeb5191b76272e80412bd48bb9c032082d43a0e2038",
+    "doc/writing/plots/mod_sf/knee/data/host_ws_knee_paced.csv": "c52438a2e34235289d4a31b0501a7d8f5d6d7118b269d5c2abe1a48c616c395b",
+    "doc/writing/plots/mod_sf/knee/data/provenance_paced.json": "4063ee6cf4ff260bb5fc88fdbefc66f15274f1c3c34e25a2474786d8914f67b6",
+    "doc/writing/plots/mod_sf/knee/plot_host_ws_knee.py": "a16ad21749fd9775d75d388a4f54cf3598bae0a6b04bb196f9b728b740c0c17b",
+    "doc/writing/plots/mod_sf/knee_counters/data/knee_counters_paced.csv": "ace75d55ff9dfac820ce0836a1e1ae6d84284820fca2c7c272b9d72394376f80",
+    "doc/writing/plots/mod_sf/knee_counters/plot_knee_counters.py": "b9e67383987a6a276d4248df27fe611c155fea5fb0ea9029dde7e7387fac42f9",
+    "doc/writing/plots/overview/ws_hierarchy/data/device_bw.csv": "e0f01bbf5c28f2e66804c425da28527c2f00b33c81565870b3455502cbefd6bf",
+    "doc/writing/plots/overview/ws_hierarchy/data/device_lat.csv": "378d8fffb9c96525d72684ac1e0acfb94d4a27de4b40c15d82dfd8b88cd7c2da",
+    "doc/writing/plots/overview/ws_hierarchy/data/host_bw.csv": "1c43c370001b0cd031ff61f949acd864e2b9ca8a0fad6112b99debb167a02743",
+    "doc/writing/plots/overview/ws_hierarchy/data/host_lat.csv": "f256bbe46c74f8d0d87d6b0b31eb12939a59c966426a4d95904e6e18c82e7a64",
+    "doc/writing/plots/overview/ws_hierarchy/plot_ws_hierarchy.py": "383156af846f9a7f172e314e1abc3a537defd2543f89242ad60a57aac83631fb",
+    "doc/writing/plots/paperstyle.py": "7ec5fc7a043d1091ad7479c445a4cd0fa19aceb5d75049bc9ef01d6473794ff5",
+    "doc/writing/plots/path1/breakdown/render_ldir_breakdown.py": "86a5ea304f07fa87b1ae2df2a6254cd90a9c2b734846b715da3e467341ddf561",
+    "doc/writing/plots/path1/queue_bar/data/segments_path2_threads.csv": "061e21cc19755e65ad4e8adb7f08929880f668c0be8396b35a129c2b409a38dc",
+    "doc/writing/plots/path1/queue_bar/data/segments_path4_threads.csv": "baaffecdedce91eee818ac84210636030c39f056aa33eb3261d898138acab044",
+    "doc/writing/plots/path1/queue_bar/plot_queue_bar.py": "dfe9d8e7277ab1c8da2b6d1a6528f93228ff4cd70e8a94d77506237adc6ba3da",
+    "doc/writing/plots/path1/queue_bar/plot_queue_bar_knees.py": "bc368359444e6bd159c9b503d7851d20f6945a27e1c0f4762f014a9ab0dc02dd",
+    "doc/writing/plots/path1/queue_bar/plot_selfload_pair.py": "15b06808069daabf934cb8b73022823203bf61ab21b9f3ff9927e53a018b2209",
+    "doc/writing/plots/path1/saturation/data/device_op_saturation.csv": "808fc556f1ee53652835b397f2cb6597ce76248c3c0988737230f9c4c9c3acee",
+    "doc/writing/plots/path1/saturation/data/host_curves.csv": "b4458faf776ba7a342fd238c224d27e51ac100c22893052dc127bf13cc89c81f",
+    "doc/writing/plots/path1/saturation/data/host_curves_wr.csv": "cffc3bc2a2e62844a25bf6376ecd15f5f489babf10a19b6a7b32e45c0abfcf4a",
+    "doc/writing/plots/path1/saturation/data/partial_write_saturation.csv": "d15a44b58349795e6cd6d0663a6c4f043239d15e11e0d1aa5e7778eebea88516",
+    "doc/writing/plots/path1/saturation/plot_path1_saturation.py": "3b1827ad912662fe0e56da050c26caba8c69596548b9a82b37be881c5ac7dc9e",
+    "doc/writing/plots/path2/breakdown/data/partial_tor_residency.json": "37cc750c4e67e81a446fb0817eea8d6860abef9b908271f6a12745516d938adc",
+    "doc/writing/plots/path2/breakdown/render_gdir_breakdown.py": "b1f47538d0a47e9bba89cfc980288b6c3bf2cc153fcf4d5be41068f258fc4158",
+    "doc/writing/plots/path2/bwlat/data/selfload_p2_nt.csv": "7ab4ab5b51076b7d8384a4854e696a9df16354ddf1f8cc0e97767e8f67e0f5fa",
+    "doc/writing/plots/path2/bwlat/data/selfload_p2_rd.csv": "62a469be1d76b3b03c44e4ff623fc3dc8793d0c813c5e4d5238bcba55bed1b05",
+    "doc/writing/plots/path2/bwlat/data/selfload_p4_nt.csv": "f181e0da6e962186ead96c466429f47ea66d2a4bf9764a6644d5dc16c7f68a5f",
+    "doc/writing/plots/path2/bwlat/data/selfload_p4_rd.csv": "c50a99a8dc822fbb6d5d12f2fe75c97b9a302ae28741720cc9b36e995249dda6",
+    "doc/writing/plots/path2/bwlat/data/selfload_p4_wb.csv": "d9576362aad084bf8f4e9b0551beacb230c8a59864a838fd745aa9c66689e911",
+    "doc/writing/plots/path2/bwlat/plot_gdir_bwlat.py": "ddf0662bd8307f167c426c334cfdd85d2889d715c1a4f17bee5114ceb475f667",
+    "doc/writing/plots/path2/saturation/data/device_op_saturation.csv": "6ffd745003bd88f51e4cb218613a7df4557da752f3511682a976e017acd1746b",
+    "doc/writing/plots/path2/saturation/data/host_selfload.csv": "211bc7093111339efd2eedc0ec19925f0b1a5a6d9a3879572f9036014ac6f83e",
+    "doc/writing/plots/path2/saturation/data/partial_write_saturation.csv": "b3e8d4c71d461a281d00c3804ac4f84b73fdcd9fe4f548bf89599efe10b0f383",
+    "doc/writing/plots/path2/saturation/plot_path2_saturation.py": "6b0d92d9f66fcac7cc56e51ac9d27aff6d49e40714646ae44a097b3ea3e5c4bc",
+    "doc/writing/plots/path3/breakdown/render_p3_breakdown.py": "005109b8a8d0fc80aaadcbe7958222f4e1bbd09983a4455c1546c1449abac0ab",
+    "doc/writing/plots/path4/breakdown/render_p4_breakdown.py": "ac18ff18e847e404859f10af90b0f999aeb996e050f09c16c2ef2812ed489946",
+    "doc/writing/plots/plot_saturation_tables.py": "16a5616e7367affc7586c9319efeac041c88dba6389c21b08cf8cdf9280d2f43",
+    "doc/writing/plots/re_appendix/a11_rsf_ways_curve/data/cs_ladder_dram_remote.csv": "265fa52f19fcf4d43c4a8802c629e7b40f2cb81629944260e30c0329b58e93de",
+    "doc/writing/plots/re_appendix/a11_rsf_ways_curve/data/cs_ladder_hdm_remote.csv": "fac7505d4232b446f19352f1fdd5c2a44e5bd76b40b269290b0cca5c0a313c81",
+    "doc/writing/plots/re_appendix/a11_rsf_ways_curve/plot_a11_rsf_ways_curve.py": "7b84bf8429c3a8b20a98caa8bc26a2f9d362660f1dfff7a8189e6d699e5be15c",
+    "doc/writing/plots/re_appendix/a9_rsf_random_replacement/data/stab_pass2_runs.csv": "1a73cc5e1525bddd679ceeef99c428cb9ff44a2de52f94cbd4bf879e87a0e3eb",
+    "doc/writing/plots/re_appendix/a9_rsf_random_replacement/data/stab_pass3_onset.csv": "6d8babe62d2a4edd9795ab6c88d2dd6509827ce23007697ff17bfb96c9032e73",
+    "doc/writing/plots/re_appendix/a9_rsf_random_replacement/data/stab_spread_v0.csv": "00beb058910bdc9156f4b71e3bb9435797ed4807c6bf30bf919253f83ffc5f59",
+    "doc/writing/plots/re_appendix/a9_rsf_random_replacement/data/stab_spread_v23.csv": "4f6d50901fe17d26b825c1a0dda31f1ea0764775bbc49728540c3c20da57de30",
+    "doc/writing/plots/re_appendix/a9_rsf_random_replacement/data/stab_spread_v7.csv": "368a9cb6483c9fe45bfdd84d04e2e836c3f2a1de855dcbab095aa57c9679b60d",
+    "doc/writing/plots/re_appendix/a9_rsf_random_replacement/plot_a9_rsf_random_replacement.py": "0dc3dcc2d97122f838edb743e8ab076f0a0b01b7de0b9e7a84683077cfded843",
+    "doc/writing/plots/saturation_payload_table.py": "50f1881ad2927a239cb3e14d7673975550a98d1b4ec63617a80d78ea754332f4",
+    "python/experiments/sf_cliff_two_sided/plot_host_ws_knee.py": "bbe08e6ce16c6695024efae9ab5b43a47f70e8f6a062e9bad330295350d5b5e2",
+    "results/cacheline_state_lat_20260615_new_s_construction/chart/chart_E_R.csv": "eba73763e7a744e30043986d55190b6c8b64370c14cdbceefa88ac212519fe91",
+    "results/cacheline_state_lat_20260615_new_s_construction/chart/chart_M_R.csv": "fdd9eaf2ab7b5c5a71f99fbaa3a9ef13bf1c1f0c72241ddee294305148a3ed4c",
+    "results/cacheline_state_lat_20260615_new_s_construction/chart/chart_S_R.csv": "615451f11e888cd53be5537b445dc16b15fd9d56544536c002c8e3082aa3ce8a"
+  }
+}

@@ -1,0 +1,23 @@
+bar,corner,m_construct,bucket,ns,parallel,model,measured,residual,dropped_ns,measured_full
+InterC GDir,S1.S0_M.S1_R,dram,tor,22,0,124,126,-2,25,151
+InterC GDir,S1.S0_M.S1_R,dram,gdir,67,1,124,126,-2,25,151
+InterC GDir,S1.S0_M.S1_R,dram,upi,64,0,124,126,-2,25,151
+InterC GDir,S1.S0_M.S1_R,dram,snp,38,0,124,126,-2,25,151
+InterC HitMe,S1.S0_M.S1_R,fwd,tor,22,0,124,127,-3,25,152
+InterC HitMe,S1.S0_M.S1_R,fwd,upi,64,0,124,127,-3,25,152
+InterC HitMe,S1.S0_M.S1_R,fwd,snp,38,0,124,127,-3,25,152
+InterC/D GDir,S1.S0_M.CXL_R-shared,dram,hmc_rd,120,0,589,614,-25,3,617
+InterC/D GDir,S1.S0_M.CXL_R-shared,dram,link,168,0,589,614,-25,3,617
+InterC/D GDir,S1.S0_M.CXL_R-shared,dram,tor,22,0,589,614,-25,3,617
+InterC/D GDir,S1.S0_M.CXL_R-shared,dram,gdir,67,1,589,614,-25,3,617
+InterC/D GDir,S1.S0_M.CXL_R-shared,dram,upi,64,0,589,614,-25,3,617
+InterC/D GDir,S1.S0_M.CXL_R-shared,dram,snp,38,0,589,614,-25,3,617
+InterC/D GDir,S1.S0_M.CXL_R-shared,dram,gdir_upd,50,0,589,614,-25,3,617
+InterC/D GDir,S1.S0_M.CXL_R-shared,dram,hmc_fill,127,0,589,614,-25,3,617
+InterC/D HitMe,S1.S0_M.CXL_R-shared,fwd,hmc_rd,120,0,589,612,-23,3,615
+InterC/D HitMe,S1.S0_M.CXL_R-shared,fwd,link,168,0,589,612,-23,3,615
+InterC/D HitMe,S1.S0_M.CXL_R-shared,fwd,tor,22,0,589,612,-23,3,615
+InterC/D HitMe,S1.S0_M.CXL_R-shared,fwd,upi,64,0,589,612,-23,3,615
+InterC/D HitMe,S1.S0_M.CXL_R-shared,fwd,snp,38,0,589,612,-23,3,615
+InterC/D HitMe,S1.S0_M.CXL_R-shared,fwd,gdir_upd,50,0,589,612,-23,3,615
+InterC/D HitMe,S1.S0_M.CXL_R-shared,fwd,hmc_fill,127,0,589,612,-23,3,615

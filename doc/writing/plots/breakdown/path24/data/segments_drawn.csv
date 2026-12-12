@@ -1,0 +1,254 @@
+bar,path,corner,frame,source_run,bucket,ns,drawn_ns,parallel,model_total,measured,residual,dropped_ns,measured_full,tor_res_ns,tor_res_req_ns,tor_res_home_ns,tor_res_at,tor_res_run
+IntraC,2,S1.S1_R,host TSC,cacheline_state_lat_20260615_new_s_construction,tor,22,101,0,89,92,-3,25,117,114,114.4,,IA @S1C15,log/breakdown_tor_residency/v2_matched_20260903
+IntraC,2,S1.S1_R,host TSC,cacheline_state_lat_20260615_new_s_construction,gdir,67,101,0,89,92,-3,25,117,114,114.4,,IA @S1C15,log/breakdown_tor_residency/v2_matched_20260903
+IntraC,2,S1.S1_R,host TSC,cacheline_state_lat_20260615_new_s_construction,uncore,22,50,1,89,92,-3,25,117,114,114.4,,IA @S1C15,log/breakdown_tor_residency/v2_matched_20260903
+IntraC W,2,S1.S1_W,host TSC,cacheline_state_lat_20260615_new_s_construction,tor,22,101,0,119,112,+7,25,137,112,112.0,,IA @S1C15,log/breakdown_tor_residency/v2_matched_20260903
+IntraC W,2,S1.S1_W,host TSC,cacheline_state_lat_20260615_new_s_construction,gdir,67,101,0,119,112,+7,25,137,112,112.0,,IA @S1C15,log/breakdown_tor_residency/v2_matched_20260903
+IntraC W,2,S1.S1_W,host TSC,cacheline_state_lat_20260615_new_s_construction,comp,30,101,0,119,112,+7,25,137,112,112.0,,IA @S1C15,log/breakdown_tor_residency/v2_matched_20260903
+IntraC W,2,S1.S1_W,host TSC,cacheline_state_lat_20260615_new_s_construction,uncore,22,50,1,119,112,+7,25,137,112,112.0,,IA @S1C15,log/breakdown_tor_residency/v2_matched_20260903
+IntraC W,2,S1.S1_W,host TSC,cacheline_state_lat_20260615_new_s_construction,data_fwd,15,50,3,119,112,+7,25,137,112,112.0,,IA @S1C15,log/breakdown_tor_residency/v2_matched_20260903
+IntraC NTW,2,S1.S1_NTW,one (NTW) or two (NTWF) 32 B NT stores + MFENCE; subtract same-call empty frame,log/path1234_host_ntw/20260912_full_partial_v4,measured_only,269,269,0,,269,,25,294,,,,,
+IntraC NTWF,2,S1.S1_NTWF,one (NTW) or two (NTWF) 32 B NT stores + MFENCE; subtract same-call empty frame,log/path1234_host_ntw/20260912_full_partial_v4,tor,22,101,0,138,235,-97,25,260,,,,,
+IntraC NTWF,2,S1.S1_NTWF,one (NTW) or two (NTWF) 32 B NT stores + MFENCE; subtract same-call empty frame,log/path1234_host_ntw/20260912_full_partial_v4,upi,32,101,0,138,235,-97,25,260,,,,,
+IntraC NTWF,2,S1.S1_NTWF,one (NTW) or two (NTWF) 32 B NT stores + MFENCE; subtract same-call empty frame,log/path1234_host_ntw/20260912_full_partial_v4,tor,22,101,0,138,235,-97,25,260,,,,,
+IntraC NTWF,2,S1.S1_NTWF,one (NTW) or two (NTWF) 32 B NT stores + MFENCE; subtract same-call empty frame,log/path1234_host_ntw/20260912_full_partial_v4,upi,32,101,0,138,235,-97,25,260,,,,,
+IntraC NTWF,2,S1.S1_NTWF,one (NTW) or two (NTWF) 32 B NT stores + MFENCE; subtract same-call empty frame,log/path1234_host_ntw/20260912_full_partial_v4,comp,30,101,0,138,235,-97,25,260,,,,,
+IntraC NTWF,2,S1.S1_NTWF,one (NTW) or two (NTWF) 32 B NT stores + MFENCE; subtract same-call empty frame,log/path1234_host_ntw/20260912_full_partial_v4,uncore,22,50,1,138,235,-97,25,260,,,,,
+IntraC NTWF,2,S1.S1_NTWF,one (NTW) or two (NTWF) 32 B NT stores + MFENCE; subtract same-call empty frame,log/path1234_host_ntw/20260912_full_partial_v4,rdir,22,50,1,138,235,-97,25,260,,,,,
+IntraC NTWF,2,S1.S1_NTWF,one (NTW) or two (NTWF) 32 B NT stores + MFENCE; subtract same-call empty frame,log/path1234_host_ntw/20260912_full_partial_v4,data_fwd,15,50,3,138,235,-97,25,260,,,,,
+InterD RdShared,2,S1.CXL_R-shared,device clock,cacheline_state_lat_20260615_new_s_construction,hmc_miss,200,200,0,534,534,+0,3,537,112,111.6,,PRQ_NON_IOSF @S1C15,log/breakdown_tor_residency/v2_matched_20260903
+InterD RdShared,2,S1.CXL_R-shared,device clock,cacheline_state_lat_20260615_new_s_construction,link,45,101,0,534,534,+0,3,537,112,111.6,,PRQ_NON_IOSF @S1C15,log/breakdown_tor_residency/v2_matched_20260903
+InterD RdShared,2,S1.CXL_R-shared,device clock,cacheline_state_lat_20260615_new_s_construction,tor,22,101,0,534,534,+0,3,537,112,111.6,,PRQ_NON_IOSF @S1C15,log/breakdown_tor_residency/v2_matched_20260903
+InterD RdShared,2,S1.CXL_R-shared,device clock,cacheline_state_lat_20260615_new_s_construction,gdir,67,101,0,534,534,+0,3,537,112,111.6,,PRQ_NON_IOSF @S1C15,log/breakdown_tor_residency/v2_matched_20260903
+InterD RdShared,2,S1.CXL_R-shared,device clock,cacheline_state_lat_20260615_new_s_construction,comp,30,101,0,534,534,+0,3,537,112,111.6,,PRQ_NON_IOSF @S1C15,log/breakdown_tor_residency/v2_matched_20260903
+InterD RdShared,2,S1.CXL_R-shared,device clock,cacheline_state_lat_20260615_new_s_construction,link,45,101,0,534,534,+0,3,537,112,111.6,,PRQ_NON_IOSF @S1C15,log/breakdown_tor_residency/v2_matched_20260903
+InterD RdShared,2,S1.CXL_R-shared,device clock,cacheline_state_lat_20260615_new_s_construction,hmc_fill,125,126,0,534,534,+0,3,537,112,111.6,,PRQ_NON_IOSF @S1C15,log/breakdown_tor_residency/v2_matched_20260903
+InterD RdShared,2,S1.CXL_R-shared,device clock,cacheline_state_lat_20260615_new_s_construction,uncore,22,50,1,534,534,+0,3,537,112,111.6,,PRQ_NON_IOSF @S1C15,log/breakdown_tor_residency/v2_matched_20260903
+InterD RdShared,2,S1.CXL_R-shared,device clock,cacheline_state_lat_20260615_new_s_construction,data_fwd,15,50,3,534,534,+0,3,537,112,111.6,,PRQ_NON_IOSF @S1C15,log/breakdown_tor_residency/v2_matched_20260903
+InterD RdCurr,2,S1.CXL_R-nc,device clock,cacheline_state_lat_20260615_new_s_construction,hmc_miss,200,200,0,409,409,+0,3,412,,,,,
+InterD RdCurr,2,S1.CXL_R-nc,device clock,cacheline_state_lat_20260615_new_s_construction,link,45,101,0,409,409,+0,3,412,,,,,
+InterD RdCurr,2,S1.CXL_R-nc,device clock,cacheline_state_lat_20260615_new_s_construction,tor,22,101,0,409,409,+0,3,412,,,,,
+InterD RdCurr,2,S1.CXL_R-nc,device clock,cacheline_state_lat_20260615_new_s_construction,gdir,67,101,0,409,409,+0,3,412,,,,,
+InterD RdCurr,2,S1.CXL_R-nc,device clock,cacheline_state_lat_20260615_new_s_construction,comp,30,101,0,409,409,+0,3,412,,,,,
+InterD RdCurr,2,S1.CXL_R-nc,device clock,cacheline_state_lat_20260615_new_s_construction,link,45,101,0,409,409,+0,3,412,,,,,
+InterD RdCurr,2,S1.CXL_R-nc,device clock,cacheline_state_lat_20260615_new_s_construction,uncore,22,50,1,409,409,+0,3,412,,,,,
+InterD RdCurr,2,S1.CXL_R-nc,device clock,cacheline_state_lat_20260615_new_s_construction,data_fwd,15,50,3,409,409,+0,3,412,,,,,
+InterD RdOwn,2,S1.CXL_R-owned,device clock,cacheline_state_lat_20260615_new_s_construction,hmc_miss,200,200,0,534,537,-3,3,540,111,111.4,,PRQ_NON_IOSF @S1C15,log/breakdown_tor_residency/v2_matched_20260903
+InterD RdOwn,2,S1.CXL_R-owned,device clock,cacheline_state_lat_20260615_new_s_construction,link,45,101,0,534,537,-3,3,540,111,111.4,,PRQ_NON_IOSF @S1C15,log/breakdown_tor_residency/v2_matched_20260903
+InterD RdOwn,2,S1.CXL_R-owned,device clock,cacheline_state_lat_20260615_new_s_construction,tor,22,101,0,534,537,-3,3,540,111,111.4,,PRQ_NON_IOSF @S1C15,log/breakdown_tor_residency/v2_matched_20260903
+InterD RdOwn,2,S1.CXL_R-owned,device clock,cacheline_state_lat_20260615_new_s_construction,gdir,67,101,0,534,537,-3,3,540,111,111.4,,PRQ_NON_IOSF @S1C15,log/breakdown_tor_residency/v2_matched_20260903
+InterD RdOwn,2,S1.CXL_R-owned,device clock,cacheline_state_lat_20260615_new_s_construction,comp,30,101,0,534,537,-3,3,540,111,111.4,,PRQ_NON_IOSF @S1C15,log/breakdown_tor_residency/v2_matched_20260903
+InterD RdOwn,2,S1.CXL_R-owned,device clock,cacheline_state_lat_20260615_new_s_construction,link,45,101,0,534,537,-3,3,540,111,111.4,,PRQ_NON_IOSF @S1C15,log/breakdown_tor_residency/v2_matched_20260903
+InterD RdOwn,2,S1.CXL_R-owned,device clock,cacheline_state_lat_20260615_new_s_construction,hmc_fill,125,126,0,534,537,-3,3,540,111,111.4,,PRQ_NON_IOSF @S1C15,log/breakdown_tor_residency/v2_matched_20260903
+InterD RdOwn,2,S1.CXL_R-owned,device clock,cacheline_state_lat_20260615_new_s_construction,uncore,22,50,1,534,537,-3,3,540,111,111.4,,PRQ_NON_IOSF @S1C15,log/breakdown_tor_residency/v2_matched_20260903
+InterD RdOwn,2,S1.CXL_R-owned,device clock,cacheline_state_lat_20260615_new_s_construction,data_fwd,15,50,3,534,537,-3,3,540,111,111.4,,PRQ_NON_IOSF @S1C15,log/breakdown_tor_residency/v2_matched_20260903
+InterD RdOwnNoData,2,S1.CXL_W-owned,device clock,cacheline_state_lat_20260615_new_s_construction,hmc_miss,200,200,0,483,474,+9,3,477,99,98.8,,PRQ_NON_IOSF @S1C15,log/breakdown_tor_residency/v2_matched_20260903
+InterD RdOwnNoData,2,S1.CXL_W-owned,device clock,cacheline_state_lat_20260615_new_s_construction,link,45,101,0,483,474,+9,3,477,99,98.8,,PRQ_NON_IOSF @S1C15,log/breakdown_tor_residency/v2_matched_20260903
+InterD RdOwnNoData,2,S1.CXL_W-owned,device clock,cacheline_state_lat_20260615_new_s_construction,tor,22,101,0,483,474,+9,3,477,99,98.8,,PRQ_NON_IOSF @S1C15,log/breakdown_tor_residency/v2_matched_20260903
+InterD RdOwnNoData,2,S1.CXL_W-owned,device clock,cacheline_state_lat_20260615_new_s_construction,upi,32,101,0,483,474,+9,3,477,99,98.8,,PRQ_NON_IOSF @S1C15,log/breakdown_tor_residency/v2_matched_20260903
+InterD RdOwnNoData,2,S1.CXL_W-owned,device clock,cacheline_state_lat_20260615_new_s_construction,tor,22,101,0,483,474,+9,3,477,99,98.8,,PRQ_NON_IOSF @S1C15,log/breakdown_tor_residency/v2_matched_20260903
+InterD RdOwnNoData,2,S1.CXL_W-owned,device clock,cacheline_state_lat_20260615_new_s_construction,upi,32,101,0,483,474,+9,3,477,99,98.8,,PRQ_NON_IOSF @S1C15,log/breakdown_tor_residency/v2_matched_20260903
+InterD RdOwnNoData,2,S1.CXL_W-owned,device clock,cacheline_state_lat_20260615_new_s_construction,link,45,101,0,483,474,+9,3,477,99,98.8,,PRQ_NON_IOSF @S1C15,log/breakdown_tor_residency/v2_matched_20260903
+InterD RdOwnNoData,2,S1.CXL_W-owned,device clock,cacheline_state_lat_20260615_new_s_construction,hmc_install,85,101,0,483,474,+9,3,477,99,98.8,,PRQ_NON_IOSF @S1C15,log/breakdown_tor_residency/v2_matched_20260903
+InterD RdOwnNoData,2,S1.CXL_W-owned,device clock,cacheline_state_lat_20260615_new_s_construction,uncore,22,50,1,483,474,+9,3,477,99,98.8,,PRQ_NON_IOSF @S1C15,log/breakdown_tor_residency/v2_matched_20260903
+InterD RdOwnNoData,2,S1.CXL_W-owned,device clock,cacheline_state_lat_20260615_new_s_construction,rdir,22,50,1,483,474,+9,3,477,99,98.8,,PRQ_NON_IOSF @S1C15,log/breakdown_tor_residency/v2_matched_20260903
+InterD ItoMWr,2,S1.CXL_W-nc_push,device clock,cacheline_state_lat_20260615_new_s_construction,hmc_miss,200,200,0,488,452,+36,3,455,198,197.5,,PRQ_NON_IOSF @S1C15,log/breakdown_tor_residency/v2_matched_20260903
+InterD ItoMWr,2,S1.CXL_W-nc_push,device clock,cacheline_state_lat_20260615_new_s_construction,link,45,101,0,488,452,+36,3,455,198,197.5,,PRQ_NON_IOSF @S1C15,log/breakdown_tor_residency/v2_matched_20260903
+InterD ItoMWr,2,S1.CXL_W-nc_push,device clock,cacheline_state_lat_20260615_new_s_construction,tor,22,101,0,488,452,+36,3,455,198,197.5,,PRQ_NON_IOSF @S1C15,log/breakdown_tor_residency/v2_matched_20260903
+InterD ItoMWr,2,S1.CXL_W-nc_push,device clock,cacheline_state_lat_20260615_new_s_construction,upi,32,101,0,488,452,+36,3,455,198,197.5,,PRQ_NON_IOSF @S1C15,log/breakdown_tor_residency/v2_matched_20260903
+InterD ItoMWr,2,S1.CXL_W-nc_push,device clock,cacheline_state_lat_20260615_new_s_construction,tor,22,101,0,488,452,+36,3,455,198,197.5,,PRQ_NON_IOSF @S1C15,log/breakdown_tor_residency/v2_matched_20260903
+InterD ItoMWr,2,S1.CXL_W-nc_push,device clock,cacheline_state_lat_20260615_new_s_construction,upi,32,101,0,488,452,+36,3,455,198,197.5,,PRQ_NON_IOSF @S1C15,log/breakdown_tor_residency/v2_matched_20260903
+InterD ItoMWr,2,S1.CXL_W-nc_push,device clock,cacheline_state_lat_20260615_new_s_construction,comp,30,101,0,488,452,+36,3,455,198,197.5,,PRQ_NON_IOSF @S1C15,log/breakdown_tor_residency/v2_matched_20260903
+InterD ItoMWr,2,S1.CXL_W-nc_push,device clock,cacheline_state_lat_20260615_new_s_construction,link,45,101,0,488,452,+36,3,455,198,197.5,,PRQ_NON_IOSF @S1C15,log/breakdown_tor_residency/v2_matched_20260903
+InterD ItoMWr,2,S1.CXL_W-nc_push,device clock,cacheline_state_lat_20260615_new_s_construction,push,60,101,0,488,452,+36,3,455,198,197.5,,PRQ_NON_IOSF @S1C15,log/breakdown_tor_residency/v2_matched_20260903
+InterD ItoMWr,2,S1.CXL_W-nc_push,device clock,cacheline_state_lat_20260615_new_s_construction,uncore,22,50,1,488,452,+36,3,455,198,197.5,,PRQ_NON_IOSF @S1C15,log/breakdown_tor_residency/v2_matched_20260903
+InterD ItoMWr,2,S1.CXL_W-nc_push,device clock,cacheline_state_lat_20260615_new_s_construction,rdir,22,50,1,488,452,+36,3,455,198,197.5,,PRQ_NON_IOSF @S1C15,log/breakdown_tor_residency/v2_matched_20260903
+InterD ItoMWr,2,S1.CXL_W-nc_push,device clock,cacheline_state_lat_20260615_new_s_construction,data_fwd,15,50,3,488,452,+36,3,455,198,197.5,,PRQ_NON_IOSF @S1C15,log/breakdown_tor_residency/v2_matched_20260903
+InterD WrInv,2,ls_none_i.nc_push.lo63,device clock (lo63 task_cycles),"partial_write_paths/20260911_013521_remeasure (lo63, plain, task_cycles)",hmc_miss,200,200,0,619,742,-124,0,742,,,,,
+InterD WrInv,2,ls_none_i.nc_push.lo63,device clock (lo63 task_cycles),"partial_write_paths/20260911_013521_remeasure (lo63, plain, task_cycles)",link,45,101,0,619,742,-124,0,742,,,,,
+InterD WrInv,2,ls_none_i.nc_push.lo63,device clock (lo63 task_cycles),"partial_write_paths/20260911_013521_remeasure (lo63, plain, task_cycles)",tor,22,101,0,619,742,-124,0,742,,,,,
+InterD WrInv,2,ls_none_i.nc_push.lo63,device clock (lo63 task_cycles),"partial_write_paths/20260911_013521_remeasure (lo63, plain, task_cycles)",link,45,101,0,619,742,-124,0,742,,,,,
+InterD WrInv,2,ls_none_i.nc_push.lo63,device clock (lo63 task_cycles),"partial_write_paths/20260911_013521_remeasure (lo63, plain, task_cycles)",push,60,101,0,619,742,-124,0,742,,,,,
+InterD WrInv,2,ls_none_i.nc_push.lo63,device clock (lo63 task_cycles),"partial_write_paths/20260911_013521_remeasure (lo63, plain, task_cycles)",link,45,101,0,619,742,-124,0,742,,,,,
+InterD WrInv,2,ls_none_i.nc_push.lo63,device clock (lo63 task_cycles),"partial_write_paths/20260911_013521_remeasure (lo63, plain, task_cycles)",gdir,67,101,0,619,742,-124,0,742,,,,,
+InterD WrInv,2,ls_none_i.nc_push.lo63,device clock (lo63 task_cycles),"partial_write_paths/20260911_013521_remeasure (lo63, plain, task_cycles)",mem_wr,30,101,0,619,742,-124,0,742,,,,,
+InterD WrInv,2,ls_none_i.nc_push.lo63,device clock (lo63 task_cycles),"partial_write_paths/20260911_013521_remeasure (lo63, plain, task_cycles)",comp,30,101,0,619,742,-124,0,742,,,,,
+InterD WrInv,2,ls_none_i.nc_push.lo63,device clock (lo63 task_cycles),"partial_write_paths/20260911_013521_remeasure (lo63, plain, task_cycles)",link,45,101,0,619,742,-124,0,742,,,,,
+InterD WrInv,2,ls_none_i.nc_push.lo63,device clock (lo63 task_cycles),"partial_write_paths/20260911_013521_remeasure (lo63, plain, task_cycles)",extcmp,30,101,0,619,742,-124,0,742,,,,,
+InterD WrInv,2,ls_none_i.nc_push.lo63,device clock (lo63 task_cycles),"partial_write_paths/20260911_013521_remeasure (lo63, plain, task_cycles)",uncore,22,50,1,619,742,-124,0,742,,,,,
+InterD WOWrInvF,2,S1.CXL_W-nc,device clock,cacheline_state_lat_20260615_new_s_construction,hmc_miss,200,200,0,488,482,+6,3,485,156,156.5,,PRQ_NON_IOSF @S1C15,log/breakdown_tor_residency/v2_matched_20260903
+InterD WOWrInvF,2,S1.CXL_W-nc,device clock,cacheline_state_lat_20260615_new_s_construction,link,45,101,0,488,482,+6,3,485,156,156.5,,PRQ_NON_IOSF @S1C15,log/breakdown_tor_residency/v2_matched_20260903
+InterD WOWrInvF,2,S1.CXL_W-nc,device clock,cacheline_state_lat_20260615_new_s_construction,tor,22,101,0,488,482,+6,3,485,156,156.5,,PRQ_NON_IOSF @S1C15,log/breakdown_tor_residency/v2_matched_20260903
+InterD WOWrInvF,2,S1.CXL_W-nc,device clock,cacheline_state_lat_20260615_new_s_construction,upi,32,101,0,488,482,+6,3,485,156,156.5,,PRQ_NON_IOSF @S1C15,log/breakdown_tor_residency/v2_matched_20260903
+InterD WOWrInvF,2,S1.CXL_W-nc,device clock,cacheline_state_lat_20260615_new_s_construction,tor,22,101,0,488,482,+6,3,485,156,156.5,,PRQ_NON_IOSF @S1C15,log/breakdown_tor_residency/v2_matched_20260903
+InterD WOWrInvF,2,S1.CXL_W-nc,device clock,cacheline_state_lat_20260615_new_s_construction,upi,32,101,0,488,482,+6,3,485,156,156.5,,PRQ_NON_IOSF @S1C15,log/breakdown_tor_residency/v2_matched_20260903
+InterD WOWrInvF,2,S1.CXL_W-nc,device clock,cacheline_state_lat_20260615_new_s_construction,comp,30,101,0,488,482,+6,3,485,156,156.5,,PRQ_NON_IOSF @S1C15,log/breakdown_tor_residency/v2_matched_20260903
+InterD WOWrInvF,2,S1.CXL_W-nc,device clock,cacheline_state_lat_20260615_new_s_construction,mem_wr,30,101,0,488,482,+6,3,485,156,156.5,,PRQ_NON_IOSF @S1C15,log/breakdown_tor_residency/v2_matched_20260903
+InterD WOWrInvF,2,S1.CXL_W-nc,device clock,cacheline_state_lat_20260615_new_s_construction,link,45,101,0,488,482,+6,3,485,156,156.5,,PRQ_NON_IOSF @S1C15,log/breakdown_tor_residency/v2_matched_20260903
+InterD WOWrInvF,2,S1.CXL_W-nc,device clock,cacheline_state_lat_20260615_new_s_construction,extcmp,30,101,0,488,482,+6,3,485,156,156.5,,PRQ_NON_IOSF @S1C15,log/breakdown_tor_residency/v2_matched_20260903
+InterD WOWrInvF,2,S1.CXL_W-nc,device clock,cacheline_state_lat_20260615_new_s_construction,uncore,22,50,1,488,482,+6,3,485,156,156.5,,PRQ_NON_IOSF @S1C15,log/breakdown_tor_residency/v2_matched_20260903
+InterD WOWrInvF,2,S1.CXL_W-nc,device clock,cacheline_state_lat_20260615_new_s_construction,rdir,22,50,1,488,482,+6,3,485,156,156.5,,PRQ_NON_IOSF @S1C15,log/breakdown_tor_residency/v2_matched_20260903
+InterD WOWrInvF,2,S1.CXL_W-nc,device clock,cacheline_state_lat_20260615_new_s_construction,link,45,161,2,488,482,+6,3,485,156,156.5,,PRQ_NON_IOSF @S1C15,log/breakdown_tor_residency/v2_matched_20260903
+InterD WOWrInvF,2,S1.CXL_W-nc,device clock,cacheline_state_lat_20260615_new_s_construction,link,45,156,2,488,482,+6,3,485,156,156.5,,PRQ_NON_IOSF @S1C15,log/breakdown_tor_residency/v2_matched_20260903
+InterD WOWrInvF,2,S1.CXL_W-nc,device clock,cacheline_state_lat_20260615_new_s_construction,push,60,206,4,488,482,+6,3,485,156,156.5,,PRQ_NON_IOSF @S1C15,log/breakdown_tor_residency/v2_matched_20260903
+InterD WOWrInv,2,ls_none_i.nc.lo63,device clock (lo63 task_cycles),"partial_write_paths/20260911_013521_remeasure (lo63, plain, task_cycles)",hmc_miss,200,200,0,585,545,+40,0,545,,,,,
+InterD WOWrInv,2,ls_none_i.nc.lo63,device clock (lo63 task_cycles),"partial_write_paths/20260911_013521_remeasure (lo63, plain, task_cycles)",link,45,101,0,585,545,+40,0,545,,,,,
+InterD WOWrInv,2,ls_none_i.nc.lo63,device clock (lo63 task_cycles),"partial_write_paths/20260911_013521_remeasure (lo63, plain, task_cycles)",tor,22,101,0,585,545,+40,0,545,,,,,
+InterD WOWrInv,2,ls_none_i.nc.lo63,device clock (lo63 task_cycles),"partial_write_paths/20260911_013521_remeasure (lo63, plain, task_cycles)",upi,32,101,0,585,545,+40,0,545,,,,,
+InterD WOWrInv,2,ls_none_i.nc.lo63,device clock (lo63 task_cycles),"partial_write_paths/20260911_013521_remeasure (lo63, plain, task_cycles)",tor,22,101,0,585,545,+40,0,545,,,,,
+InterD WOWrInv,2,ls_none_i.nc.lo63,device clock (lo63 task_cycles),"partial_write_paths/20260911_013521_remeasure (lo63, plain, task_cycles)",upi,32,101,0,585,545,+40,0,545,,,,,
+InterD WOWrInv,2,ls_none_i.nc.lo63,device clock (lo63 task_cycles),"partial_write_paths/20260911_013521_remeasure (lo63, plain, task_cycles)",comp,30,101,0,585,545,+40,0,545,,,,,
+InterD WOWrInv,2,ls_none_i.nc.lo63,device clock (lo63 task_cycles),"partial_write_paths/20260911_013521_remeasure (lo63, plain, task_cycles)",gdir,67,101,0,585,545,+40,0,545,,,,,
+InterD WOWrInv,2,ls_none_i.nc.lo63,device clock (lo63 task_cycles),"partial_write_paths/20260911_013521_remeasure (lo63, plain, task_cycles)",comp,30,101,0,585,545,+40,0,545,,,,,
+InterD WOWrInv,2,ls_none_i.nc.lo63,device clock (lo63 task_cycles),"partial_write_paths/20260911_013521_remeasure (lo63, plain, task_cycles)",mem_wr,30,101,0,585,545,+40,0,545,,,,,
+InterD WOWrInv,2,ls_none_i.nc.lo63,device clock (lo63 task_cycles),"partial_write_paths/20260911_013521_remeasure (lo63, plain, task_cycles)",link,45,101,0,585,545,+40,0,545,,,,,
+InterD WOWrInv,2,ls_none_i.nc.lo63,device clock (lo63 task_cycles),"partial_write_paths/20260911_013521_remeasure (lo63, plain, task_cycles)",extcmp,30,101,0,585,545,+40,0,545,,,,,
+InterD WOWrInv,2,ls_none_i.nc.lo63,device clock (lo63 task_cycles),"partial_write_paths/20260911_013521_remeasure (lo63, plain, task_cycles)",uncore,22,50,1,585,545,+40,0,545,,,,,
+InterD WOWrInv,2,ls_none_i.nc.lo63,device clock (lo63 task_cycles),"partial_write_paths/20260911_013521_remeasure (lo63, plain, task_cycles)",rdir,22,50,1,585,545,+40,0,545,,,,,
+InterC,4,S0.S1_R,host TSC,cacheline_state_lat_20260615_new_s_construction,tor,22,101,0,153,153,+0,25,178,165/102,165.0,102.4,IA @S1C15 | RRQ @S0C15,log/breakdown_tor_residency/v2_matched_20260903
+InterC,4,S0.S1_R,host TSC,cacheline_state_lat_20260615_new_s_construction,upi,32,101,0,153,153,+0,25,178,165/102,165.0,102.4,IA @S1C15 | RRQ @S0C15,log/breakdown_tor_residency/v2_matched_20260903
+InterC,4,S0.S1_R,host TSC,cacheline_state_lat_20260615_new_s_construction,gdir,67,101,0,153,153,+0,25,178,165/102,165.0,102.4,IA @S1C15 | RRQ @S0C15,log/breakdown_tor_residency/v2_matched_20260903
+InterC,4,S0.S1_R,host TSC,cacheline_state_lat_20260615_new_s_construction,upi,32,101,0,153,153,+0,25,178,165/102,165.0,102.4,IA @S1C15 | RRQ @S0C15,log/breakdown_tor_residency/v2_matched_20260903
+InterC,4,S0.S1_R,host TSC,cacheline_state_lat_20260615_new_s_construction,uncore,22,50,1,153,153,+0,25,178,165/102,165.0,102.4,IA @S1C15 | RRQ @S0C15,log/breakdown_tor_residency/v2_matched_20260903
+InterC,4,S0.S1_R,host TSC,cacheline_state_lat_20260615_new_s_construction,tor,22,33,2,153,153,+0,25,178,165/102,165.0,102.4,IA @S1C15 | RRQ @S0C15,log/breakdown_tor_residency/v2_matched_20260903
+InterC,4,S0.S1_R,host TSC,cacheline_state_lat_20260615_new_s_construction,comp,30,95,2,153,153,+0,25,178,165/102,165.0,102.4,IA @S1C15 | RRQ @S0C15,log/breakdown_tor_residency/v2_matched_20260903
+InterC W,4,S0.S1_W,host TSC,cacheline_state_lat_20260615_new_s_construction,tor,22,101,0,168,170,-2,25,195,162/99,161.8,98.9,IA @S1C15 | RRQ @S0C15,log/breakdown_tor_residency/v2_matched_20260903
+InterC W,4,S0.S1_W,host TSC,cacheline_state_lat_20260615_new_s_construction,upi,32,101,0,168,170,-2,25,195,162/99,161.8,98.9,IA @S1C15 | RRQ @S0C15,log/breakdown_tor_residency/v2_matched_20260903
+InterC W,4,S0.S1_W,host TSC,cacheline_state_lat_20260615_new_s_construction,gdir,67,101,0,168,170,-2,25,195,162/99,161.8,98.9,IA @S1C15 | RRQ @S0C15,log/breakdown_tor_residency/v2_matched_20260903
+InterC W,4,S0.S1_W,host TSC,cacheline_state_lat_20260615_new_s_construction,upi,32,101,0,168,170,-2,25,195,162/99,161.8,98.9,IA @S1C15 | RRQ @S0C15,log/breakdown_tor_residency/v2_matched_20260903
+InterC W,4,S0.S1_W,host TSC,cacheline_state_lat_20260615_new_s_construction,data_fwd,15,101,0,168,170,-2,25,195,162/99,161.8,98.9,IA @S1C15 | RRQ @S0C15,log/breakdown_tor_residency/v2_matched_20260903
+InterC W,4,S0.S1_W,host TSC,cacheline_state_lat_20260615_new_s_construction,uncore,22,50,1,168,170,-2,25,195,162/99,161.8,98.9,IA @S1C15 | RRQ @S0C15,log/breakdown_tor_residency/v2_matched_20260903
+InterC W,4,S0.S1_W,host TSC,cacheline_state_lat_20260615_new_s_construction,tor,22,33,2,168,170,-2,25,195,162/99,161.8,98.9,IA @S1C15 | RRQ @S0C15,log/breakdown_tor_residency/v2_matched_20260903
+InterC W,4,S0.S1_W,host TSC,cacheline_state_lat_20260615_new_s_construction,comp,30,95,2,168,170,-2,25,195,162/99,161.8,98.9,IA @S1C15 | RRQ @S0C15,log/breakdown_tor_residency/v2_matched_20260903
+InterC NTW,4,S0.S1_NTW,one (NTW) or two (NTWF) 32 B NT stores + MFENCE; subtract same-call empty frame,log/path1234_host_ntw/20260912_full_partial_v4,measured_only,684,684,0,,684,,25,709,,,,,
+InterC NTWF,4,S0.S1_NTWF,one (NTW) or two (NTWF) 32 B NT stores + MFENCE; subtract same-call empty frame,log/path1234_host_ntw/20260912_full_partial_v4,tor,22,101,0,284,550,-266,25,575,,,,,
+InterC NTWF,4,S0.S1_NTWF,one (NTW) or two (NTWF) 32 B NT stores + MFENCE; subtract same-call empty frame,log/path1234_host_ntw/20260912_full_partial_v4,upi,32,101,0,284,550,-266,25,575,,,,,
+InterC NTWF,4,S0.S1_NTWF,one (NTW) or two (NTWF) 32 B NT stores + MFENCE; subtract same-call empty frame,log/path1234_host_ntw/20260912_full_partial_v4,tor,22,101,0,284,550,-266,25,575,,,,,
+InterC NTWF,4,S0.S1_NTWF,one (NTW) or two (NTWF) 32 B NT stores + MFENCE; subtract same-call empty frame,log/path1234_host_ntw/20260912_full_partial_v4,upi,32,101,0,284,550,-266,25,575,,,,,
+InterC NTWF,4,S0.S1_NTWF,one (NTW) or two (NTWF) 32 B NT stores + MFENCE; subtract same-call empty frame,log/path1234_host_ntw/20260912_full_partial_v4,comp,30,101,0,284,550,-266,25,575,,,,,
+InterC NTWF,4,S0.S1_NTWF,one (NTW) or two (NTWF) 32 B NT stores + MFENCE; subtract same-call empty frame,log/path1234_host_ntw/20260912_full_partial_v4,upi,32,101,0,284,550,-266,25,575,,,,,
+InterC NTWF,4,S0.S1_NTWF,one (NTW) or two (NTWF) 32 B NT stores + MFENCE; subtract same-call empty frame,log/path1234_host_ntw/20260912_full_partial_v4,tor,22,101,0,284,550,-266,25,575,,,,,
+InterC NTWF,4,S0.S1_NTWF,one (NTW) or two (NTWF) 32 B NT stores + MFENCE; subtract same-call empty frame,log/path1234_host_ntw/20260912_full_partial_v4,mem_wr,30,101,0,284,550,-266,25,575,,,,,
+InterC NTWF,4,S0.S1_NTWF,one (NTW) or two (NTWF) 32 B NT stores + MFENCE; subtract same-call empty frame,log/path1234_host_ntw/20260912_full_partial_v4,upi,32,101,0,284,550,-266,25,575,,,,,
+InterC NTWF,4,S0.S1_NTWF,one (NTW) or two (NTWF) 32 B NT stores + MFENCE; subtract same-call empty frame,log/path1234_host_ntw/20260912_full_partial_v4,comp,30,101,0,284,550,-266,25,575,,,,,
+InterC NTWF,4,S0.S1_NTWF,one (NTW) or two (NTWF) 32 B NT stores + MFENCE; subtract same-call empty frame,log/path1234_host_ntw/20260912_full_partial_v4,uncore,22,50,1,284,550,-266,25,575,,,,,
+InterC NTWF,4,S0.S1_NTWF,one (NTW) or two (NTWF) 32 B NT stores + MFENCE; subtract same-call empty frame,log/path1234_host_ntw/20260912_full_partial_v4,rdir,22,50,1,284,550,-266,25,575,,,,,
+InterC NTWF,4,S0.S1_NTWF,one (NTW) or two (NTWF) 32 B NT stores + MFENCE; subtract same-call empty frame,log/path1234_host_ntw/20260912_full_partial_v4,rdir,22,50,1,284,550,-266,25,575,,,,,
+InterC NTWF,4,S0.S1_NTWF,one (NTW) or two (NTWF) 32 B NT stores + MFENCE; subtract same-call empty frame,log/path1234_host_ntw/20260912_full_partial_v4,data_fwd,15,50,3,284,550,-266,25,575,,,,,
+InterC NTWF,4,S0.S1_NTWF,one (NTW) or two (NTWF) 32 B NT stores + MFENCE; subtract same-call empty frame,log/path1234_host_ntw/20260912_full_partial_v4,data_fwd,15,50,3,284,550,-266,25,575,,,,,
+InterC/D RdShared,4,S0.CXL_R-shared,device clock,cacheline_state_lat_20260615_new_s_construction,hmc_miss,200,200,0,583,589,-6,3,592,162/103,162.2,102.6,PRQ_NON_IOSF @S1C15 | RRQ @S0C15,log/breakdown_tor_residency/v2_matched_20260903
+InterC/D RdShared,4,S0.CXL_R-shared,device clock,cacheline_state_lat_20260615_new_s_construction,link,45,101,0,583,589,-6,3,592,162/103,162.2,102.6,PRQ_NON_IOSF @S1C15 | RRQ @S0C15,log/breakdown_tor_residency/v2_matched_20260903
+InterC/D RdShared,4,S0.CXL_R-shared,device clock,cacheline_state_lat_20260615_new_s_construction,tor,22,101,0,583,589,-6,3,592,162/103,162.2,102.6,PRQ_NON_IOSF @S1C15 | RRQ @S0C15,log/breakdown_tor_residency/v2_matched_20260903
+InterC/D RdShared,4,S0.CXL_R-shared,device clock,cacheline_state_lat_20260615_new_s_construction,upi,32,101,0,583,589,-6,3,592,162/103,162.2,102.6,PRQ_NON_IOSF @S1C15 | RRQ @S0C15,log/breakdown_tor_residency/v2_matched_20260903
+InterC/D RdShared,4,S0.CXL_R-shared,device clock,cacheline_state_lat_20260615_new_s_construction,gdir,67,101,0,583,589,-6,3,592,162/103,162.2,102.6,PRQ_NON_IOSF @S1C15 | RRQ @S0C15,log/breakdown_tor_residency/v2_matched_20260903
+InterC/D RdShared,4,S0.CXL_R-shared,device clock,cacheline_state_lat_20260615_new_s_construction,upi,32,101,0,583,589,-6,3,592,162/103,162.2,102.6,PRQ_NON_IOSF @S1C15 | RRQ @S0C15,log/breakdown_tor_residency/v2_matched_20260903
+InterC/D RdShared,4,S0.CXL_R-shared,device clock,cacheline_state_lat_20260615_new_s_construction,data_fwd,15,101,0,583,589,-6,3,592,162/103,162.2,102.6,PRQ_NON_IOSF @S1C15 | RRQ @S0C15,log/breakdown_tor_residency/v2_matched_20260903
+InterC/D RdShared,4,S0.CXL_R-shared,device clock,cacheline_state_lat_20260615_new_s_construction,link,45,101,0,583,589,-6,3,592,162/103,162.2,102.6,PRQ_NON_IOSF @S1C15 | RRQ @S0C15,log/breakdown_tor_residency/v2_matched_20260903
+InterC/D RdShared,4,S0.CXL_R-shared,device clock,cacheline_state_lat_20260615_new_s_construction,hmc_fill,125,126,0,583,589,-6,3,592,162/103,162.2,102.6,PRQ_NON_IOSF @S1C15 | RRQ @S0C15,log/breakdown_tor_residency/v2_matched_20260903
+InterC/D RdShared,4,S0.CXL_R-shared,device clock,cacheline_state_lat_20260615_new_s_construction,uncore,22,50,1,583,589,-6,3,592,162/103,162.2,102.6,PRQ_NON_IOSF @S1C15 | RRQ @S0C15,log/breakdown_tor_residency/v2_matched_20260903
+InterC/D RdShared,4,S0.CXL_R-shared,device clock,cacheline_state_lat_20260615_new_s_construction,tor,22,33,2,583,589,-6,3,592,162/103,162.2,102.6,PRQ_NON_IOSF @S1C15 | RRQ @S0C15,log/breakdown_tor_residency/v2_matched_20260903
+InterC/D RdShared,4,S0.CXL_R-shared,device clock,cacheline_state_lat_20260615_new_s_construction,comp,30,95,2,583,589,-6,3,592,162/103,162.2,102.6,PRQ_NON_IOSF @S1C15 | RRQ @S0C15,log/breakdown_tor_residency/v2_matched_20260903
+InterC/D RdCurr,4,S0.CXL_R-nc,device clock,cacheline_state_lat_20260615_new_s_construction,hmc_miss,200,200,0,458,462,-4,3,465,,,,,
+InterC/D RdCurr,4,S0.CXL_R-nc,device clock,cacheline_state_lat_20260615_new_s_construction,link,45,101,0,458,462,-4,3,465,,,,,
+InterC/D RdCurr,4,S0.CXL_R-nc,device clock,cacheline_state_lat_20260615_new_s_construction,tor,22,101,0,458,462,-4,3,465,,,,,
+InterC/D RdCurr,4,S0.CXL_R-nc,device clock,cacheline_state_lat_20260615_new_s_construction,upi,32,101,0,458,462,-4,3,465,,,,,
+InterC/D RdCurr,4,S0.CXL_R-nc,device clock,cacheline_state_lat_20260615_new_s_construction,gdir,67,101,0,458,462,-4,3,465,,,,,
+InterC/D RdCurr,4,S0.CXL_R-nc,device clock,cacheline_state_lat_20260615_new_s_construction,upi,32,101,0,458,462,-4,3,465,,,,,
+InterC/D RdCurr,4,S0.CXL_R-nc,device clock,cacheline_state_lat_20260615_new_s_construction,data_fwd,15,101,0,458,462,-4,3,465,,,,,
+InterC/D RdCurr,4,S0.CXL_R-nc,device clock,cacheline_state_lat_20260615_new_s_construction,link,45,101,0,458,462,-4,3,465,,,,,
+InterC/D RdCurr,4,S0.CXL_R-nc,device clock,cacheline_state_lat_20260615_new_s_construction,uncore,22,50,1,458,462,-4,3,465,,,,,
+InterC/D RdCurr,4,S0.CXL_R-nc,device clock,cacheline_state_lat_20260615_new_s_construction,tor,22,33,2,458,462,-4,3,465,,,,,
+InterC/D RdCurr,4,S0.CXL_R-nc,device clock,cacheline_state_lat_20260615_new_s_construction,comp,30,95,2,458,462,-4,3,465,,,,,
+InterC/D RdOwn,4,S0.CXL_R-owned,device clock,cacheline_state_lat_20260615_new_s_construction,hmc_miss,200,200,0,583,594,-11,3,597,160/103,159.8,103.1,PRQ_NON_IOSF @S1C15 | RRQ @S0C15,log/breakdown_tor_residency/v2_matched_20260903
+InterC/D RdOwn,4,S0.CXL_R-owned,device clock,cacheline_state_lat_20260615_new_s_construction,link,45,101,0,583,594,-11,3,597,160/103,159.8,103.1,PRQ_NON_IOSF @S1C15 | RRQ @S0C15,log/breakdown_tor_residency/v2_matched_20260903
+InterC/D RdOwn,4,S0.CXL_R-owned,device clock,cacheline_state_lat_20260615_new_s_construction,tor,22,101,0,583,594,-11,3,597,160/103,159.8,103.1,PRQ_NON_IOSF @S1C15 | RRQ @S0C15,log/breakdown_tor_residency/v2_matched_20260903
+InterC/D RdOwn,4,S0.CXL_R-owned,device clock,cacheline_state_lat_20260615_new_s_construction,upi,32,101,0,583,594,-11,3,597,160/103,159.8,103.1,PRQ_NON_IOSF @S1C15 | RRQ @S0C15,log/breakdown_tor_residency/v2_matched_20260903
+InterC/D RdOwn,4,S0.CXL_R-owned,device clock,cacheline_state_lat_20260615_new_s_construction,gdir,67,101,0,583,594,-11,3,597,160/103,159.8,103.1,PRQ_NON_IOSF @S1C15 | RRQ @S0C15,log/breakdown_tor_residency/v2_matched_20260903
+InterC/D RdOwn,4,S0.CXL_R-owned,device clock,cacheline_state_lat_20260615_new_s_construction,upi,32,101,0,583,594,-11,3,597,160/103,159.8,103.1,PRQ_NON_IOSF @S1C15 | RRQ @S0C15,log/breakdown_tor_residency/v2_matched_20260903
+InterC/D RdOwn,4,S0.CXL_R-owned,device clock,cacheline_state_lat_20260615_new_s_construction,data_fwd,15,101,0,583,594,-11,3,597,160/103,159.8,103.1,PRQ_NON_IOSF @S1C15 | RRQ @S0C15,log/breakdown_tor_residency/v2_matched_20260903
+InterC/D RdOwn,4,S0.CXL_R-owned,device clock,cacheline_state_lat_20260615_new_s_construction,link,45,101,0,583,594,-11,3,597,160/103,159.8,103.1,PRQ_NON_IOSF @S1C15 | RRQ @S0C15,log/breakdown_tor_residency/v2_matched_20260903
+InterC/D RdOwn,4,S0.CXL_R-owned,device clock,cacheline_state_lat_20260615_new_s_construction,hmc_fill,125,126,0,583,594,-11,3,597,160/103,159.8,103.1,PRQ_NON_IOSF @S1C15 | RRQ @S0C15,log/breakdown_tor_residency/v2_matched_20260903
+InterC/D RdOwn,4,S0.CXL_R-owned,device clock,cacheline_state_lat_20260615_new_s_construction,uncore,22,50,1,583,594,-11,3,597,160/103,159.8,103.1,PRQ_NON_IOSF @S1C15 | RRQ @S0C15,log/breakdown_tor_residency/v2_matched_20260903
+InterC/D RdOwn,4,S0.CXL_R-owned,device clock,cacheline_state_lat_20260615_new_s_construction,tor,22,33,2,583,594,-11,3,597,160/103,159.8,103.1,PRQ_NON_IOSF @S1C15 | RRQ @S0C15,log/breakdown_tor_residency/v2_matched_20260903
+InterC/D RdOwn,4,S0.CXL_R-owned,device clock,cacheline_state_lat_20260615_new_s_construction,comp,30,95,2,583,594,-11,3,597,160/103,159.8,103.1,PRQ_NON_IOSF @S1C15 | RRQ @S0C15,log/breakdown_tor_residency/v2_matched_20260903
+InterC/D RdOwnNoData,4,S0.CXL_W-owned,device clock,cacheline_state_lat_20260615_new_s_construction,hmc_miss,200,200,0,595,592,+3,3,595,222/123,221.6,123.2,PRQ_NON_IOSF @S1C15 | RRQ @S0C15,log/breakdown_tor_residency/v2_matched_20260903
+InterC/D RdOwnNoData,4,S0.CXL_W-owned,device clock,cacheline_state_lat_20260615_new_s_construction,link,45,101,0,595,592,+3,3,595,222/123,221.6,123.2,PRQ_NON_IOSF @S1C15 | RRQ @S0C15,log/breakdown_tor_residency/v2_matched_20260903
+InterC/D RdOwnNoData,4,S0.CXL_W-owned,device clock,cacheline_state_lat_20260615_new_s_construction,tor,22,101,0,595,592,+3,3,595,222/123,221.6,123.2,PRQ_NON_IOSF @S1C15 | RRQ @S0C15,log/breakdown_tor_residency/v2_matched_20260903
+InterC/D RdOwnNoData,4,S0.CXL_W-owned,device clock,cacheline_state_lat_20260615_new_s_construction,upi,32,101,0,595,592,+3,3,595,222/123,221.6,123.2,PRQ_NON_IOSF @S1C15 | RRQ @S0C15,log/breakdown_tor_residency/v2_matched_20260903
+InterC/D RdOwnNoData,4,S0.CXL_W-owned,device clock,cacheline_state_lat_20260615_new_s_construction,tor,22,101,0,595,592,+3,3,595,222/123,221.6,123.2,PRQ_NON_IOSF @S1C15 | RRQ @S0C15,log/breakdown_tor_residency/v2_matched_20260903
+InterC/D RdOwnNoData,4,S0.CXL_W-owned,device clock,cacheline_state_lat_20260615_new_s_construction,gdir,67,101,0,595,592,+3,3,595,222/123,221.6,123.2,PRQ_NON_IOSF @S1C15 | RRQ @S0C15,log/breakdown_tor_residency/v2_matched_20260903
+InterC/D RdOwnNoData,4,S0.CXL_W-owned,device clock,cacheline_state_lat_20260615_new_s_construction,comp,30,101,0,595,592,+3,3,595,222/123,221.6,123.2,PRQ_NON_IOSF @S1C15 | RRQ @S0C15,log/breakdown_tor_residency/v2_matched_20260903
+InterC/D RdOwnNoData,4,S0.CXL_W-owned,device clock,cacheline_state_lat_20260615_new_s_construction,upi,32,101,0,595,592,+3,3,595,222/123,221.6,123.2,PRQ_NON_IOSF @S1C15 | RRQ @S0C15,log/breakdown_tor_residency/v2_matched_20260903
+InterC/D RdOwnNoData,4,S0.CXL_W-owned,device clock,cacheline_state_lat_20260615_new_s_construction,data_fwd,15,101,0,595,592,+3,3,595,222/123,221.6,123.2,PRQ_NON_IOSF @S1C15 | RRQ @S0C15,log/breakdown_tor_residency/v2_matched_20260903
+InterC/D RdOwnNoData,4,S0.CXL_W-owned,device clock,cacheline_state_lat_20260615_new_s_construction,link,45,101,0,595,592,+3,3,595,222/123,221.6,123.2,PRQ_NON_IOSF @S1C15 | RRQ @S0C15,log/breakdown_tor_residency/v2_matched_20260903
+InterC/D RdOwnNoData,4,S0.CXL_W-owned,device clock,cacheline_state_lat_20260615_new_s_construction,hmc_install,85,101,0,595,592,+3,3,595,222/123,221.6,123.2,PRQ_NON_IOSF @S1C15 | RRQ @S0C15,log/breakdown_tor_residency/v2_matched_20260903
+InterC/D RdOwnNoData,4,S0.CXL_W-owned,device clock,cacheline_state_lat_20260615_new_s_construction,uncore,22,50,1,595,592,+3,3,595,222/123,221.6,123.2,PRQ_NON_IOSF @S1C15 | RRQ @S0C15,log/breakdown_tor_residency/v2_matched_20260903
+InterC/D RdOwnNoData,4,S0.CXL_W-owned,device clock,cacheline_state_lat_20260615_new_s_construction,rdir,22,50,1,595,592,+3,3,595,222/123,221.6,123.2,PRQ_NON_IOSF @S1C15 | RRQ @S0C15,log/breakdown_tor_residency/v2_matched_20260903
+InterC/D ItoMWr,4,S0.CXL_W-nc_push,device clock,cacheline_state_lat_20260615_new_s_construction,hmc_miss,200,200,0,570,567,+3,3,570,319/123,318.9,122.8,PRQ_NON_IOSF @S1C15 | RRQ @S0C15,log/breakdown_tor_residency/v2_matched_20260903
+InterC/D ItoMWr,4,S0.CXL_W-nc_push,device clock,cacheline_state_lat_20260615_new_s_construction,link,45,101,0,570,567,+3,3,570,319/123,318.9,122.8,PRQ_NON_IOSF @S1C15 | RRQ @S0C15,log/breakdown_tor_residency/v2_matched_20260903
+InterC/D ItoMWr,4,S0.CXL_W-nc_push,device clock,cacheline_state_lat_20260615_new_s_construction,tor,22,101,0,570,567,+3,3,570,319/123,318.9,122.8,PRQ_NON_IOSF @S1C15 | RRQ @S0C15,log/breakdown_tor_residency/v2_matched_20260903
+InterC/D ItoMWr,4,S0.CXL_W-nc_push,device clock,cacheline_state_lat_20260615_new_s_construction,upi,32,101,0,570,567,+3,3,570,319/123,318.9,122.8,PRQ_NON_IOSF @S1C15 | RRQ @S0C15,log/breakdown_tor_residency/v2_matched_20260903
+InterC/D ItoMWr,4,S0.CXL_W-nc_push,device clock,cacheline_state_lat_20260615_new_s_construction,tor,22,101,0,570,567,+3,3,570,319/123,318.9,122.8,PRQ_NON_IOSF @S1C15 | RRQ @S0C15,log/breakdown_tor_residency/v2_matched_20260903
+InterC/D ItoMWr,4,S0.CXL_W-nc_push,device clock,cacheline_state_lat_20260615_new_s_construction,gdir,67,101,0,570,567,+3,3,570,319/123,318.9,122.8,PRQ_NON_IOSF @S1C15 | RRQ @S0C15,log/breakdown_tor_residency/v2_matched_20260903
+InterC/D ItoMWr,4,S0.CXL_W-nc_push,device clock,cacheline_state_lat_20260615_new_s_construction,comp,30,101,0,570,567,+3,3,570,319/123,318.9,122.8,PRQ_NON_IOSF @S1C15 | RRQ @S0C15,log/breakdown_tor_residency/v2_matched_20260903
+InterC/D ItoMWr,4,S0.CXL_W-nc_push,device clock,cacheline_state_lat_20260615_new_s_construction,upi,32,101,0,570,567,+3,3,570,319/123,318.9,122.8,PRQ_NON_IOSF @S1C15 | RRQ @S0C15,log/breakdown_tor_residency/v2_matched_20260903
+InterC/D ItoMWr,4,S0.CXL_W-nc_push,device clock,cacheline_state_lat_20260615_new_s_construction,data_fwd,15,101,0,570,567,+3,3,570,319/123,318.9,122.8,PRQ_NON_IOSF @S1C15 | RRQ @S0C15,log/breakdown_tor_residency/v2_matched_20260903
+InterC/D ItoMWr,4,S0.CXL_W-nc_push,device clock,cacheline_state_lat_20260615_new_s_construction,link,45,101,0,570,567,+3,3,570,319/123,318.9,122.8,PRQ_NON_IOSF @S1C15 | RRQ @S0C15,log/breakdown_tor_residency/v2_matched_20260903
+InterC/D ItoMWr,4,S0.CXL_W-nc_push,device clock,cacheline_state_lat_20260615_new_s_construction,push,60,101,0,570,567,+3,3,570,319/123,318.9,122.8,PRQ_NON_IOSF @S1C15 | RRQ @S0C15,log/breakdown_tor_residency/v2_matched_20260903
+InterC/D ItoMWr,4,S0.CXL_W-nc_push,device clock,cacheline_state_lat_20260615_new_s_construction,uncore,22,50,1,570,567,+3,3,570,319/123,318.9,122.8,PRQ_NON_IOSF @S1C15 | RRQ @S0C15,log/breakdown_tor_residency/v2_matched_20260903
+InterC/D ItoMWr,4,S0.CXL_W-nc_push,device clock,cacheline_state_lat_20260615_new_s_construction,rdir,22,50,1,570,567,+3,3,570,319/123,318.9,122.8,PRQ_NON_IOSF @S1C15 | RRQ @S0C15,log/breakdown_tor_residency/v2_matched_20260903
+InterC/D WrInv,4,rs_none_i.nc_push.lo63,device clock (lo63 task_cycles),"partial_write_paths/20260911_013521_remeasure (lo63, plain, task_cycles)",hmc_miss,200,200,0,683,780,-97,0,780,,,,,
+InterC/D WrInv,4,rs_none_i.nc_push.lo63,device clock (lo63 task_cycles),"partial_write_paths/20260911_013521_remeasure (lo63, plain, task_cycles)",link,45,101,0,683,780,-97,0,780,,,,,
+InterC/D WrInv,4,rs_none_i.nc_push.lo63,device clock (lo63 task_cycles),"partial_write_paths/20260911_013521_remeasure (lo63, plain, task_cycles)",tor,22,101,0,683,780,-97,0,780,,,,,
+InterC/D WrInv,4,rs_none_i.nc_push.lo63,device clock (lo63 task_cycles),"partial_write_paths/20260911_013521_remeasure (lo63, plain, task_cycles)",upi,32,101,0,683,780,-97,0,780,,,,,
+InterC/D WrInv,4,rs_none_i.nc_push.lo63,device clock (lo63 task_cycles),"partial_write_paths/20260911_013521_remeasure (lo63, plain, task_cycles)",link,45,101,0,683,780,-97,0,780,,,,,
+InterC/D WrInv,4,rs_none_i.nc_push.lo63,device clock (lo63 task_cycles),"partial_write_paths/20260911_013521_remeasure (lo63, plain, task_cycles)",push,60,101,0,683,780,-97,0,780,,,,,
+InterC/D WrInv,4,rs_none_i.nc_push.lo63,device clock (lo63 task_cycles),"partial_write_paths/20260911_013521_remeasure (lo63, plain, task_cycles)",link,45,101,0,683,780,-97,0,780,,,,,
+InterC/D WrInv,4,rs_none_i.nc_push.lo63,device clock (lo63 task_cycles),"partial_write_paths/20260911_013521_remeasure (lo63, plain, task_cycles)",gdir,67,101,0,683,780,-97,0,780,,,,,
+InterC/D WrInv,4,rs_none_i.nc_push.lo63,device clock (lo63 task_cycles),"partial_write_paths/20260911_013521_remeasure (lo63, plain, task_cycles)",mem_wr,30,101,0,683,780,-97,0,780,,,,,
+InterC/D WrInv,4,rs_none_i.nc_push.lo63,device clock (lo63 task_cycles),"partial_write_paths/20260911_013521_remeasure (lo63, plain, task_cycles)",comp,30,101,0,683,780,-97,0,780,,,,,
+InterC/D WrInv,4,rs_none_i.nc_push.lo63,device clock (lo63 task_cycles),"partial_write_paths/20260911_013521_remeasure (lo63, plain, task_cycles)",upi,32,101,0,683,780,-97,0,780,,,,,
+InterC/D WrInv,4,rs_none_i.nc_push.lo63,device clock (lo63 task_cycles),"partial_write_paths/20260911_013521_remeasure (lo63, plain, task_cycles)",link,45,101,0,683,780,-97,0,780,,,,,
+InterC/D WrInv,4,rs_none_i.nc_push.lo63,device clock (lo63 task_cycles),"partial_write_paths/20260911_013521_remeasure (lo63, plain, task_cycles)",extcmp,30,101,0,683,780,-97,0,780,,,,,
+InterC/D WrInv,4,rs_none_i.nc_push.lo63,device clock (lo63 task_cycles),"partial_write_paths/20260911_013521_remeasure (lo63, plain, task_cycles)",uncore,22,50,1,683,780,-97,0,780,,,,,
+InterC/D WOWrInvF,4,S0.CXL_W-nc,device clock,cacheline_state_lat_20260615_new_s_construction,hmc_miss,200,200,0,604,604,+0,3,607,279/11,278.6,10.7,PRQ_NON_IOSF @S1C15 | RRQ @S0C15,log/breakdown_tor_residency/v2_matched_20260903
+InterC/D WOWrInvF,4,S0.CXL_W-nc,device clock,cacheline_state_lat_20260615_new_s_construction,link,45,101,0,604,604,+0,3,607,279/11,278.6,10.7,PRQ_NON_IOSF @S1C15 | RRQ @S0C15,log/breakdown_tor_residency/v2_matched_20260903
+InterC/D WOWrInvF,4,S0.CXL_W-nc,device clock,cacheline_state_lat_20260615_new_s_construction,tor,22,101,0,604,604,+0,3,607,279/11,278.6,10.7,PRQ_NON_IOSF @S1C15 | RRQ @S0C15,log/breakdown_tor_residency/v2_matched_20260903
+InterC/D WOWrInvF,4,S0.CXL_W-nc,device clock,cacheline_state_lat_20260615_new_s_construction,upi,32,101,0,604,604,+0,3,607,279/11,278.6,10.7,PRQ_NON_IOSF @S1C15 | RRQ @S0C15,log/breakdown_tor_residency/v2_matched_20260903
+InterC/D WOWrInvF,4,S0.CXL_W-nc,device clock,cacheline_state_lat_20260615_new_s_construction,tor,22,101,0,604,604,+0,3,607,279/11,278.6,10.7,PRQ_NON_IOSF @S1C15 | RRQ @S0C15,log/breakdown_tor_residency/v2_matched_20260903
+InterC/D WOWrInvF,4,S0.CXL_W-nc,device clock,cacheline_state_lat_20260615_new_s_construction,upi,32,101,0,604,604,+0,3,607,279/11,278.6,10.7,PRQ_NON_IOSF @S1C15 | RRQ @S0C15,log/breakdown_tor_residency/v2_matched_20260903
+InterC/D WOWrInvF,4,S0.CXL_W-nc,device clock,cacheline_state_lat_20260615_new_s_construction,comp,30,101,0,604,604,+0,3,607,279/11,278.6,10.7,PRQ_NON_IOSF @S1C15 | RRQ @S0C15,log/breakdown_tor_residency/v2_matched_20260903
+InterC/D WOWrInvF,4,S0.CXL_W-nc,device clock,cacheline_state_lat_20260615_new_s_construction,upi,32,101,0,604,604,+0,3,607,279/11,278.6,10.7,PRQ_NON_IOSF @S1C15 | RRQ @S0C15,log/breakdown_tor_residency/v2_matched_20260903
+InterC/D WOWrInvF,4,S0.CXL_W-nc,device clock,cacheline_state_lat_20260615_new_s_construction,tor,22,101,0,604,604,+0,3,607,279/11,278.6,10.7,PRQ_NON_IOSF @S1C15 | RRQ @S0C15,log/breakdown_tor_residency/v2_matched_20260903
+InterC/D WOWrInvF,4,S0.CXL_W-nc,device clock,cacheline_state_lat_20260615_new_s_construction,mem_wr,30,101,0,604,604,+0,3,607,279/11,278.6,10.7,PRQ_NON_IOSF @S1C15 | RRQ @S0C15,log/breakdown_tor_residency/v2_matched_20260903
+InterC/D WOWrInvF,4,S0.CXL_W-nc,device clock,cacheline_state_lat_20260615_new_s_construction,upi,32,101,0,604,604,+0,3,607,279/11,278.6,10.7,PRQ_NON_IOSF @S1C15 | RRQ @S0C15,log/breakdown_tor_residency/v2_matched_20260903
+InterC/D WOWrInvF,4,S0.CXL_W-nc,device clock,cacheline_state_lat_20260615_new_s_construction,comp,30,101,0,604,604,+0,3,607,279/11,278.6,10.7,PRQ_NON_IOSF @S1C15 | RRQ @S0C15,log/breakdown_tor_residency/v2_matched_20260903
+InterC/D WOWrInvF,4,S0.CXL_W-nc,device clock,cacheline_state_lat_20260615_new_s_construction,link,45,101,0,604,604,+0,3,607,279/11,278.6,10.7,PRQ_NON_IOSF @S1C15 | RRQ @S0C15,log/breakdown_tor_residency/v2_matched_20260903
+InterC/D WOWrInvF,4,S0.CXL_W-nc,device clock,cacheline_state_lat_20260615_new_s_construction,extcmp,30,101,0,604,604,+0,3,607,279/11,278.6,10.7,PRQ_NON_IOSF @S1C15 | RRQ @S0C15,log/breakdown_tor_residency/v2_matched_20260903
+InterC/D WOWrInvF,4,S0.CXL_W-nc,device clock,cacheline_state_lat_20260615_new_s_construction,uncore,22,50,1,604,604,+0,3,607,279/11,278.6,10.7,PRQ_NON_IOSF @S1C15 | RRQ @S0C15,log/breakdown_tor_residency/v2_matched_20260903
+InterC/D WOWrInvF,4,S0.CXL_W-nc,device clock,cacheline_state_lat_20260615_new_s_construction,rdir,22,50,1,604,604,+0,3,607,279/11,278.6,10.7,PRQ_NON_IOSF @S1C15 | RRQ @S0C15,log/breakdown_tor_residency/v2_matched_20260903
+InterC/D WOWrInvF,4,S0.CXL_W-nc,device clock,cacheline_state_lat_20260615_new_s_construction,rdir,22,50,1,604,604,+0,3,607,279/11,278.6,10.7,PRQ_NON_IOSF @S1C15 | RRQ @S0C15,log/breakdown_tor_residency/v2_matched_20260903
+InterC/D WOWrInvF,4,S0.CXL_W-nc,device clock,cacheline_state_lat_20260615_new_s_construction,link,45,161,2,604,604,+0,3,607,279/11,278.6,10.7,PRQ_NON_IOSF @S1C15 | RRQ @S0C15,log/breakdown_tor_residency/v2_matched_20260903
+InterC/D WOWrInvF,4,S0.CXL_W-nc,device clock,cacheline_state_lat_20260615_new_s_construction,link,45,156,2,604,604,+0,3,607,279/11,278.6,10.7,PRQ_NON_IOSF @S1C15 | RRQ @S0C15,log/breakdown_tor_residency/v2_matched_20260903
+InterC/D WOWrInvF,4,S0.CXL_W-nc,device clock,cacheline_state_lat_20260615_new_s_construction,data_fwd,15,50,3,604,604,+0,3,607,279/11,278.6,10.7,PRQ_NON_IOSF @S1C15 | RRQ @S0C15,log/breakdown_tor_residency/v2_matched_20260903
+InterC/D WOWrInvF,4,S0.CXL_W-nc,device clock,cacheline_state_lat_20260615_new_s_construction,data_fwd,15,50,3,604,604,+0,3,607,279/11,278.6,10.7,PRQ_NON_IOSF @S1C15 | RRQ @S0C15,log/breakdown_tor_residency/v2_matched_20260903
+InterC/D WOWrInvF,4,S0.CXL_W-nc,device clock,cacheline_state_lat_20260615_new_s_construction,push,60,206,4,604,604,+0,3,607,279/11,278.6,10.7,PRQ_NON_IOSF @S1C15 | RRQ @S0C15,log/breakdown_tor_residency/v2_matched_20260903
+InterC/D WOWrInv,4,rs_none_i.nc.lo63,device clock (lo63 task_cycles),"partial_write_paths/20260911_013521_remeasure (lo63, plain, task_cycles)",hmc_miss,200,200,0,701,670,+31,0,670,,,,,
+InterC/D WOWrInv,4,rs_none_i.nc.lo63,device clock (lo63 task_cycles),"partial_write_paths/20260911_013521_remeasure (lo63, plain, task_cycles)",link,45,101,0,701,670,+31,0,670,,,,,
+InterC/D WOWrInv,4,rs_none_i.nc.lo63,device clock (lo63 task_cycles),"partial_write_paths/20260911_013521_remeasure (lo63, plain, task_cycles)",tor,22,101,0,701,670,+31,0,670,,,,,
+InterC/D WOWrInv,4,rs_none_i.nc.lo63,device clock (lo63 task_cycles),"partial_write_paths/20260911_013521_remeasure (lo63, plain, task_cycles)",upi,32,101,0,701,670,+31,0,670,,,,,
+InterC/D WOWrInv,4,rs_none_i.nc.lo63,device clock (lo63 task_cycles),"partial_write_paths/20260911_013521_remeasure (lo63, plain, task_cycles)",tor,22,101,0,701,670,+31,0,670,,,,,
+InterC/D WOWrInv,4,rs_none_i.nc.lo63,device clock (lo63 task_cycles),"partial_write_paths/20260911_013521_remeasure (lo63, plain, task_cycles)",upi,32,101,0,701,670,+31,0,670,,,,,
+InterC/D WOWrInv,4,rs_none_i.nc.lo63,device clock (lo63 task_cycles),"partial_write_paths/20260911_013521_remeasure (lo63, plain, task_cycles)",comp,30,101,0,701,670,+31,0,670,,,,,
+InterC/D WOWrInv,4,rs_none_i.nc.lo63,device clock (lo63 task_cycles),"partial_write_paths/20260911_013521_remeasure (lo63, plain, task_cycles)",upi,32,101,0,701,670,+31,0,670,,,,,
+InterC/D WOWrInv,4,rs_none_i.nc.lo63,device clock (lo63 task_cycles),"partial_write_paths/20260911_013521_remeasure (lo63, plain, task_cycles)",tor,22,101,0,701,670,+31,0,670,,,,,
+InterC/D WOWrInv,4,rs_none_i.nc.lo63,device clock (lo63 task_cycles),"partial_write_paths/20260911_013521_remeasure (lo63, plain, task_cycles)",gdir,67,101,0,701,670,+31,0,670,,,,,
+InterC/D WOWrInv,4,rs_none_i.nc.lo63,device clock (lo63 task_cycles),"partial_write_paths/20260911_013521_remeasure (lo63, plain, task_cycles)",comp,30,101,0,701,670,+31,0,670,,,,,
+InterC/D WOWrInv,4,rs_none_i.nc.lo63,device clock (lo63 task_cycles),"partial_write_paths/20260911_013521_remeasure (lo63, plain, task_cycles)",mem_wr,30,101,0,701,670,+31,0,670,,,,,
+InterC/D WOWrInv,4,rs_none_i.nc.lo63,device clock (lo63 task_cycles),"partial_write_paths/20260911_013521_remeasure (lo63, plain, task_cycles)",upi,32,101,0,701,670,+31,0,670,,,,,
+InterC/D WOWrInv,4,rs_none_i.nc.lo63,device clock (lo63 task_cycles),"partial_write_paths/20260911_013521_remeasure (lo63, plain, task_cycles)",comp,30,101,0,701,670,+31,0,670,,,,,
+InterC/D WOWrInv,4,rs_none_i.nc.lo63,device clock (lo63 task_cycles),"partial_write_paths/20260911_013521_remeasure (lo63, plain, task_cycles)",link,45,101,0,701,670,+31,0,670,,,,,
+InterC/D WOWrInv,4,rs_none_i.nc.lo63,device clock (lo63 task_cycles),"partial_write_paths/20260911_013521_remeasure (lo63, plain, task_cycles)",extcmp,30,101,0,701,670,+31,0,670,,,,,
+InterC/D WOWrInv,4,rs_none_i.nc.lo63,device clock (lo63 task_cycles),"partial_write_paths/20260911_013521_remeasure (lo63, plain, task_cycles)",uncore,22,50,1,701,670,+31,0,670,,,,,
+InterC/D WOWrInv,4,rs_none_i.nc.lo63,device clock (lo63 task_cycles),"partial_write_paths/20260911_013521_remeasure (lo63, plain, task_cycles)",rdir,22,50,1,701,670,+31,0,670,,,,,
+InterC/D WOWrInv,4,rs_none_i.nc.lo63,device clock (lo63 task_cycles),"partial_write_paths/20260911_013521_remeasure (lo63, plain, task_cycles)",rdir,22,50,1,701,670,+31,0,670,,,,,

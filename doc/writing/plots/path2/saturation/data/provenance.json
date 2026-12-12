@@ -1,0 +1,34 @@
+{
+  "git_sha": "b5c5929140da3487fb82e382ac0b4add8e15eb63",
+  "generated_by": "doc/writing/plots/path2/saturation/extract_path2_data.py",
+  "arm_a_host": {
+    "source_csv": "log/bw_hdm_coldsat_v1/merged/bw.csv",
+    "instrument": "bw_run --cold-pass (flush window, barrier, walk it exactly once; time the walk only)",
+    "working_set_bytes": 536870912,
+    "direction": "rd",
+    "threads_plotted": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      24
+    ],
+    "threads_excluded": {
+      "32": "conductor thread shared a physical core with a worker (run analysis.txt)"
+    },
+    "reduction": "median of 3 reps, min/max kept as the envelope"
+  },
+  "arm_b_device": {
+    "source_csv": "log/bw_srcurve_all.csv",
+    "instrument": "bw_run open loop, device actor, TGEN self-timed on the 400 MHz PLD clock",
+    "min_working_set_bytes": 8388608,
+    "min_duty": 0.99,
+    "reduction": "median over every qualifying cell (rate is source-invariant)",
+    "witness_rows": [
+      "s0_dram",
+      "s1_dram"
+    ],
+    "no_offered_load_knob": "TGEN_MODE_REG carries only SERIALIZE/FENCE_WR/DUAL_PORT; TGEN_GAP does not exist on main and the branch version arms on completion, so it throttles concurrency, not offered rate"
+  }
+}

@@ -1,0 +1,179 @@
+{
+  "run": "log/partial_write_paths/20260911_013521_remeasure",
+  "selection": "selected complete lat attempt; plain; lo63; 3 valid reps",
+  "statistic": "median of three per-op task_cycles p50s; no historical 3 ns subtraction",
+  "controls": "same-campaign full64; lo8/lo32 and rs_rs_m challenge the hypothesis",
+  "uncertainty": "rep min/max are not confidence intervals; 15 ns is a diagnostic tolerance, not a significance test",
+  "pmon": "PASS_N PRQ OCC/INS checked against five-rep ranges; 2.3 GHz readback; CLST zero H2D snoops; broad counters excluded",
+  "limits": [
+    "PMON masks are lo8/full64, not lo63",
+    "no partial-write TOR residency measurement",
+    "bw iMC counts establish work, not its order or issuer",
+    "8 B PRQ is a proxy beside 63 B bars, not their own residency",
+    "HB opcodes are not captured; memory service/wait remainder is unassigned",
+    "legacy full-line phase budgets are not re-fitted to this campaign"
+  ],
+  "selected_attempts": {
+    "lat": {
+      "phase": "lat",
+      "path": "log/partial_write_paths/20260911_013521_remeasure/lat",
+      "status": "complete",
+      "started_utc": "2026-09-11T02:14:53Z",
+      "cells": 336,
+      "finished_utc": "2026-09-11T02:29:54Z",
+      "reduction": {
+        "cells": 336,
+        "valid": 336,
+        "groups": 112,
+        "groups_complete": 112
+      },
+      "manifest_sha256": "ab95232f42b05f4c018ee4af2d1fd7711e732d3a9628a3f2a542347bf49f4603",
+      "result_sha256": "b77ed2523ba774a6a7f4249bb0ffb5b86fbd4457ff1d6f8649f6dbae4bf77ae6",
+      "summary_sha256": "ed873b8ef9eed31f246ffb2ae6de0ace2bf8684648f27c8f1244a9f14f01505f"
+    },
+    "bw": {
+      "phase": "bw",
+      "path": "log/partial_write_paths/20260911_013521_remeasure/bw",
+      "status": "complete",
+      "started_utc": "2026-09-11T01:48:31Z",
+      "cells": 384,
+      "finished_utc": "2026-09-11T02:14:53Z",
+      "reduction": {
+        "cells": 384,
+        "valid": 384,
+        "groups": 128,
+        "groups_complete": 128
+      },
+      "manifest_sha256": "8b95de30aa06f8c12c47b1bb6bf2d7ca7840e385ef92af3d443954213dbe4bfe",
+      "result_sha256": "aac98a7ca20de4d99c52918c5352a39daab9a4a82fc81a1245e6e052567b4811",
+      "summary_sha256": "60fd70f6eaa8f5064b479a284800cc5f2e79fc0d0c8a3f407b5a786acf606080"
+    },
+    "pmon": {
+      "phase": "pmon",
+      "path": "log/partial_write_paths/20260911_013521_remeasure/pmon",
+      "status": "complete",
+      "started_utc": "2026-09-11T03:38:45Z",
+      "cells": 28,
+      "finished_utc": "2026-09-11T03:43:56Z",
+      "reduction": {
+        "cells": 28,
+        "valid": 28,
+        "groups": 28,
+        "groups_complete": 0
+      },
+      "manifest_sha256": "dbf0d523c6e16b0c01003bf5af0518257201e1d00605b77c3519c2c30e2eed4f",
+      "result_sha256": "aae536f475ad12ab4d80a1e33d2fa4f05d77907c1e85610d6be14b16b5e7939a",
+      "summary_sha256": "cdf58ceab3e778aa78006a68e3fb1855765af200995f7e4d7901da0305ba049f"
+    },
+    "timer": {
+      "phase": "timer",
+      "path": "log/partial_write_paths/20260911_013521_remeasure/timer",
+      "status": "complete",
+      "started_utc": "2026-09-11T01:48:28Z",
+      "cells": 8,
+      "finished_utc": "2026-09-11T01:48:31Z",
+      "reduction": {
+        "cells": 8,
+        "valid": 8,
+        "groups": 8,
+        "groups_complete": 0
+      },
+      "manifest_sha256": "9c44ee5521a86b49d43680b0ea6b915decb0e9d4a67e9b2808898bdff1f5c257",
+      "result_sha256": "783b3837da22051503ff1e9f987cfa68329aac276b8f9a794f3a1b3bcd18fb92",
+      "summary_sha256": "1083ef8bd29cb5b4bf97268c1d30c79ad31bbfdb3f02ddf497d19b55c0905dca"
+    }
+  },
+  "inputs_sha256": {
+    "doc/manuals/cxl-4.0-trans_layer_spec.pdf": "f31cb755b7edf74b99b137a644df49e3c6e718409a835d2ec46f01f1fb5b2c50",
+    "doc/writing/plots/_archive/breakdown/hdm_host_bias/data/author_revision.json": "7b71d08fa7bf2ca98fe0d96c7a22ee098fa55b7b4ccfe2e1fecdfa657c7ef193",
+    "doc/writing/plots/_archive/breakdown/hdm_host_bias/data/event_bars.json": "0442cfa1b8379a046b5d1ea291b561f3102c9497f51cd1fa39dc9bd96dfe8217",
+    "doc/writing/plots/breakdown/hypothesis_segments.csv": "d9d56116c4fd768ae03e06518216701bec72d9e383de9717996e856c31380100",
+    "doc/writing/plots/breakdown/partial_writes/analyze.py": "b567f5b7bd73f61ae6c74f910cbb4211b0003d1bc5cd7616f9a26cec92e373e0",
+    "log/partial_write_paths/20260911_013521_remeasure/analysis/bw_summary.csv": "b763ad4987e660cea6c1d1062a6042c94101a199246b580855fb059338a60b3b",
+    "log/partial_write_paths/20260911_013521_remeasure/analysis/latency_summary.csv": "2601697d238814484121a93dbdb54f8b11fbcd6807b37fc09524d1a305155258",
+    "log/partial_write_paths/20260911_013521_remeasure/analysis/pmon_summary.csv": "946f53279b8ae7f929e5f4f6ccc9b5180d141cb832e7f3b375a8e504c27c42a7",
+    "log/partial_write_paths/20260911_013521_remeasure/bw/manifest.json": "8b95de30aa06f8c12c47b1bb6bf2d7ca7840e385ef92af3d443954213dbe4bfe",
+    "log/partial_write_paths/20260911_013521_remeasure/bw/result.csv": "aac98a7ca20de4d99c52918c5352a39daab9a4a82fc81a1245e6e052567b4811",
+    "log/partial_write_paths/20260911_013521_remeasure/bw/summary.csv": "60fd70f6eaa8f5064b479a284800cc5f2e79fc0d0c8a3f407b5a786acf606080",
+    "log/partial_write_paths/20260911_013521_remeasure/lat/manifest.json": "ab95232f42b05f4c018ee4af2d1fd7711e732d3a9628a3f2a542347bf49f4603",
+    "log/partial_write_paths/20260911_013521_remeasure/lat/result.csv": "b77ed2523ba774a6a7f4249bb0ffb5b86fbd4457ff1d6f8649f6dbae4bf77ae6",
+    "log/partial_write_paths/20260911_013521_remeasure/lat/summary.csv": "ed873b8ef9eed31f246ffb2ae6de0ace2bf8684648f27c8f1244a9f14f01505f",
+    "log/partial_write_paths/20260911_013521_remeasure/pmon/manifest.json": "dbf0d523c6e16b0c01003bf5af0518257201e1d00605b77c3519c2c30e2eed4f",
+    "log/partial_write_paths/20260911_013521_remeasure/pmon/pmon.csv": "63032c74ca99a1f358086978699460c8384a0f9c33f40c3b5972ffe0d705a59f",
+    "log/partial_write_paths/20260911_013521_remeasure/pmon/raw/PW.pmon.hdm_none_i.hdm_none_i.nc.full64.p1.plain.r0.none.w0.rep1/result.rpt": "54fffd4753af632aa735d0c36ad37114166cb52b88666530951a2f2471d7d508",
+    "log/partial_write_paths/20260911_013521_remeasure/pmon/raw/PW.pmon.hdm_none_i.hdm_none_i.nc.lo8.p1.plain.r0.none.w0.rep1/result.rpt": "3b7036ba03a24496ad2342fe3a6c1d6bde7d17df2dbd8d2371c1c6aa89b94246",
+    "log/partial_write_paths/20260911_013521_remeasure/pmon/raw/PW.pmon.hdm_none_i.hdm_none_i.nc_push.full64.p1.plain.r0.none.w0.rep1/result.rpt": "0dec771ceb7aa09ebb20f1f9d6ea0b54ed9ac52b33443de491fa50ea2f9a4abd",
+    "log/partial_write_paths/20260911_013521_remeasure/pmon/raw/PW.pmon.hdm_none_i.hdm_none_i.nc_push.lo8.p1.plain.r0.none.w0.rep1/result.rpt": "bee0dc6cff5e3e5de3cdd0611fca45c942a31bbf66d50890ea40825f6469e16f",
+    "log/partial_write_paths/20260911_013521_remeasure/pmon/raw/PW.pmon.hdm_rs_m.hdm_rs_m.nc.full64.p1.plain.r0.none.w0.rep1/result.rpt": "483e4d9ac3b62a628dfb4906cd67e1f32a2a9c84ee41dea52118c0d4c26d7e63",
+    "log/partial_write_paths/20260911_013521_remeasure/pmon/raw/PW.pmon.hdm_rs_m.hdm_rs_m.nc.lo8.p1.plain.r0.none.w0.rep1/result.rpt": "65fe71db85535e78276acb4f6a18d15fa3b98aee4ee6b48be18d4ffed3d29eb7",
+    "log/partial_write_paths/20260911_013521_remeasure/pmon/raw/PW.pmon.hdm_rs_m.hdm_rs_m.nc_push.full64.p1.plain.r0.none.w0.rep1/result.rpt": "7bb16927926d29f3fa8ea9405f4829a17a9663806a43789597da6e0603f07505",
+    "log/partial_write_paths/20260911_013521_remeasure/pmon/raw/PW.pmon.hdm_rs_m.hdm_rs_m.nc_push.lo8.p1.plain.r0.none.w0.rep1/result.rpt": "200042347094c5242cce21febb36aae02c9e3770b1e80c3a844f5f3ec16d3f41",
+    "log/partial_write_paths/20260911_013521_remeasure/pmon/raw/PW.pmon.ls_ls_m.ls_ls_m.nc.full64.p1.plain.r0.none.w0.rep1/result.rpt": "0ac9cfe0066f1901f07a52cb38dbb2e6d9b943ba01ce7610373ee117d3315c9d",
+    "log/partial_write_paths/20260911_013521_remeasure/pmon/raw/PW.pmon.ls_ls_m.ls_ls_m.nc.lo8.p1.plain.r0.none.w0.rep1/result.rpt": "5f8cef2c9c5de4632cd59c16db40569c397236311d77dbf43077403c02b2b473",
+    "log/partial_write_paths/20260911_013521_remeasure/pmon/raw/PW.pmon.ls_ls_m.ls_ls_m.nc_push.full64.p1.plain.r0.none.w0.rep1/result.rpt": "019b20a54216517b60903aa2bc0f50eaed1694534c7bdd3b20054c4dab96c405",
+    "log/partial_write_paths/20260911_013521_remeasure/pmon/raw/PW.pmon.ls_ls_m.ls_ls_m.nc_push.lo8.p1.plain.r0.none.w0.rep1/result.rpt": "0217ae97b8a0af7207b7dd37192db2dc84ff1a8535842decd3e8875dc578b221",
+    "log/partial_write_paths/20260911_013521_remeasure/pmon/raw/PW.pmon.ls_none_i.ls_none_i.nc.full64.p1.plain.r0.none.w0.rep1/result.rpt": "767d9c1aea0669e22a7d4acc4923d16df7cc4fd172d699cbf857c48782c00add",
+    "log/partial_write_paths/20260911_013521_remeasure/pmon/raw/PW.pmon.ls_none_i.ls_none_i.nc.lo8.p1.plain.r0.none.w0.rep1/result.rpt": "f4aadc9f82508ff733fd140b05111a18a213dfb4e19ba3d635075c48b165e9f4",
+    "log/partial_write_paths/20260911_013521_remeasure/pmon/raw/PW.pmon.ls_none_i.ls_none_i.nc_push.full64.p1.plain.r0.none.w0.rep1/result.rpt": "12c6150fa1c9548030d8edd848713e77865be0f67974832b383750cb8c98ed44",
+    "log/partial_write_paths/20260911_013521_remeasure/pmon/raw/PW.pmon.ls_none_i.ls_none_i.nc_push.lo8.p1.plain.r0.none.w0.rep1/result.rpt": "37a07a881a311e9351fb86a68b7589bed1eee481cd8efe9e22c21f63686cec4b",
+    "log/partial_write_paths/20260911_013521_remeasure/pmon/raw/PW.pmon.ls_rs_m.ls_rs_m.nc.full64.p1.plain.r0.none.w0.rep1/result.rpt": "f7dde056b1265e398148b056bbb2e9e5319a3a614bce0128b185e11921e5d481",
+    "log/partial_write_paths/20260911_013521_remeasure/pmon/raw/PW.pmon.ls_rs_m.ls_rs_m.nc.lo8.p1.plain.r0.none.w0.rep1/result.rpt": "14d2367cd18191dd5aa6b37944d1ac42e660b1efd47eeae1858b019bda3c9959",
+    "log/partial_write_paths/20260911_013521_remeasure/pmon/raw/PW.pmon.ls_rs_m.ls_rs_m.nc_push.full64.p1.plain.r0.none.w0.rep1/result.rpt": "69b48c1bbb458c938995c309c484cb560b3dd5cf20c941240b50e28343ef1d29",
+    "log/partial_write_paths/20260911_013521_remeasure/pmon/raw/PW.pmon.ls_rs_m.ls_rs_m.nc_push.lo8.p1.plain.r0.none.w0.rep1/result.rpt": "0950bb1737248a9c703d7aeb47b1d6089e34d7bb118ca194b1bbc6879f3d7874",
+    "log/partial_write_paths/20260911_013521_remeasure/pmon/raw/PW.pmon.rs_none_i.rs_none_i.nc.full64.p1.plain.r0.none.w0.rep1/result.rpt": "db122ec7a21117e353bb360f2e7382a4cb7086b87d8897afd47bf2a13d882d46",
+    "log/partial_write_paths/20260911_013521_remeasure/pmon/raw/PW.pmon.rs_none_i.rs_none_i.nc.lo8.p1.plain.r0.none.w0.rep1/result.rpt": "bec02a4c55981d5c16314481e613e27c333dfd650fe834431bb46f4fc75faf4c",
+    "log/partial_write_paths/20260911_013521_remeasure/pmon/raw/PW.pmon.rs_none_i.rs_none_i.nc_push.full64.p1.plain.r0.none.w0.rep1/result.rpt": "a186f2fc3406bb55bbffe2ff9c349407e75dca77601a541e9212ab22f5a2fb2c",
+    "log/partial_write_paths/20260911_013521_remeasure/pmon/raw/PW.pmon.rs_none_i.rs_none_i.nc_push.lo8.p1.plain.r0.none.w0.rep1/result.rpt": "41b52e2af7281956bbfa68b3a1315b2bb355ee45bca21eff0dc634d3e708a2b1",
+    "log/partial_write_paths/20260911_013521_remeasure/pmon/raw/PW.pmon.rs_rs_m.rs_rs_m.nc.full64.p1.plain.r0.none.w0.rep1/result.rpt": "7d3a2f8c400dd67123fb036372e81d8bd5ab817258ea98d746ab14a396beb488",
+    "log/partial_write_paths/20260911_013521_remeasure/pmon/raw/PW.pmon.rs_rs_m.rs_rs_m.nc.lo8.p1.plain.r0.none.w0.rep1/result.rpt": "889ef0b8c5812830e84cf633887e9483527a303556a3772d4a736368982fbd2a",
+    "log/partial_write_paths/20260911_013521_remeasure/pmon/raw/PW.pmon.rs_rs_m.rs_rs_m.nc_push.full64.p1.plain.r0.none.w0.rep1/result.rpt": "7a3009e3a1deb7dded5c8ab7536362200109ff4586149a08fe84320749c91ea6",
+    "log/partial_write_paths/20260911_013521_remeasure/pmon/raw/PW.pmon.rs_rs_m.rs_rs_m.nc_push.lo8.p1.plain.r0.none.w0.rep1/result.rpt": "0c1d17dd7aaf5584d93278bf3aaaf2532f1c0228ebbd496d28c4ad2aabe937c1",
+    "log/partial_write_paths/20260911_013521_remeasure/pmon/result.csv": "aae536f475ad12ab4d80a1e33d2fa4f05d77907c1e85610d6be14b16b5e7939a",
+    "log/partial_write_paths/20260911_013521_remeasure/pmon/summary.csv": "cdf58ceab3e778aa78006a68e3fb1855765af200995f7e4d7901da0305ba049f",
+    "log/partial_write_paths/20260911_013521_remeasure/run_index.json": "669989749310a696c53620b38fba5b64f5dcaba7968c6fc8eb7c1d52ced58da7",
+    "log/partial_write_paths/20260911_013521_remeasure/timer/manifest.json": "9c44ee5521a86b49d43680b0ea6b915decb0e9d4a67e9b2808898bdff1f5c257",
+    "log/partial_write_paths/20260911_013521_remeasure/timer/result.csv": "783b3837da22051503ff1e9f987cfa68329aac276b8f9a794f3a1b3bcd18fb92",
+    "log/partial_write_paths/20260911_013521_remeasure/timer/summary.csv": "1083ef8bd29cb5b4bf97268c1d30c79ad31bbfdb3f02ddf497d19b55c0905dca",
+    "python/experiments/partial_write_paths/analyze_partial_write.py": "6a62d5b9fe327fb0739daa35b9e041b55e8197144a6d52cc9c1ef392d0de70de",
+    "src/experiments/cacheline_latency/pmon_figs.c": "cdc5bc5a424c8c3168e09618bb21b857f29b02b57f2b06fe5d8bde6bdfe798aa"
+  },
+  "hypothesis_scores": [
+    {
+      "hypothesis": "NC: no additional work",
+      "cases": 21,
+      "within_15ns": 6,
+      "max_abs_error_ns": 95.0
+    },
+    {
+      "hypothesis": "NC: always expose DRAM read+route",
+      "cases": 21,
+      "within_15ns": 9,
+      "max_abs_error_ns": 99.5
+    },
+    {
+      "hypothesis": "NC: hide read when holder shares home",
+      "cases": 21,
+      "within_15ns": 15,
+      "max_abs_error_ns": 32.0
+    },
+    {
+      "hypothesis": "NCP: NCPF plus one read+route",
+      "cases": 21,
+      "within_15ns": 0,
+      "max_abs_error_ns": 538.0
+    },
+    {
+      "hypothesis": "NCP: NC plus uniform 200",
+      "cases": 21,
+      "within_15ns": 11,
+      "max_abs_error_ns": 540.0
+    },
+    {
+      "hypothesis": "NC: expose HDM read budget",
+      "cases": 6,
+      "within_15ns": 0,
+      "max_abs_error_ns": 35.0
+    }
+  ],
+  "absolute_model_calibrated": false
+}

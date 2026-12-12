@@ -1,0 +1,217 @@
+[
+  {
+    "opcode": "RdShared",
+    "corner": "S1.S1_M.CXL_R-shared",
+    "measured_ns": 477.0,
+    "omitted_ns": 203.0,
+    "model_ns": 275.0,
+    "residual_ns": -1.0,
+    "segments": [
+      [
+        "link",
+        45.0
+      ],
+      [
+        "tor",
+        22.0
+      ],
+      [
+        "snp",
+        38.0
+      ],
+      [
+        "link",
+        45.0
+      ],
+      [
+        "hmc_fill",
+        125.0
+      ]
+    ],
+    "source_run": "cacheline_state_lat_20260615_new_s_construction"
+  },
+  {
+    "opcode": "RdCurr",
+    "corner": "S1.S1_M.CXL_R-nc",
+    "measured_ns": 350.0,
+    "omitted_ns": 203.0,
+    "model_ns": 150.0,
+    "residual_ns": -3.0,
+    "segments": [
+      [
+        "link",
+        45.0
+      ],
+      [
+        "tor",
+        22.0
+      ],
+      [
+        "snp",
+        38.0
+      ],
+      [
+        "link",
+        45.0
+      ]
+    ],
+    "source_run": "cacheline_state_lat_20260615_new_s_construction"
+  },
+  {
+    "opcode": "ItoMWr",
+    "corner": "S1.S1_M.CXL_W-nc_push",
+    "measured_ns": 407.0,
+    "omitted_ns": 203.0,
+    "model_ns": 210.0,
+    "residual_ns": -6.0,
+    "segments": [
+      [
+        "link",
+        45.0
+      ],
+      [
+        "tor",
+        22.0
+      ],
+      [
+        "snp",
+        38.0
+      ],
+      [
+        "link",
+        45.0
+      ],
+      [
+        "push",
+        60.0
+      ]
+    ],
+    "source_run": "cacheline_state_lat_20260615_new_s_construction"
+  },
+  {
+    "opcode": "WOWrInvF",
+    "corner": "S1.S1_M.CXL_W-nc",
+    "measured_ns": 560.0,
+    "omitted_ns": 203.0,
+    "model_ns": 330.0,
+    "residual_ns": 27.0,
+    "segments": [
+      [
+        "link",
+        45.0
+      ],
+      [
+        "tor",
+        22.0
+      ],
+      [
+        "snp",
+        38.0
+      ],
+      [
+        "mem_wr",
+        30.0
+      ],
+      [
+        "link",
+        45.0
+      ],
+      [
+        "link",
+        45.0
+      ],
+      [
+        "mem_wr",
+        30.0
+      ],
+      [
+        "link",
+        45.0
+      ],
+      [
+        "extcmp",
+        30.0
+      ]
+    ],
+    "source_run": "cacheline_state_lat_20260615_new_s_construction"
+  },
+  {
+    "opcode": "WrInv",
+    "corner": "ls_ls_m.nc_push.lo63",
+    "measured_ns": 740.0,
+    "omitted_ns": 200,
+    "model_ns": 517,
+    "residual_ns": 23.0,
+    "segments": [
+      [
+        "link",
+        45
+      ],
+      [
+        "tor",
+        22
+      ],
+      [
+        "snp",
+        38
+      ],
+      [
+        "comp",
+        30
+      ],
+      [
+        "dirty_wb",
+        30
+      ],
+      [
+        "link",
+        45
+      ],
+      [
+        "partial_prep",
+        60
+      ],
+      [
+        "link",
+        45
+      ],
+      [
+        "rmw_rd",
+        67
+      ],
+      [
+        "partial_wr",
+        30
+      ],
+      [
+        "comp",
+        30
+      ],
+      [
+        "link",
+        45
+      ],
+      [
+        "go_retire",
+        30
+      ]
+    ],
+    "source_run": "partial_write_paths/20260911_013521_remeasure (lo63, plain, task_cycles)",
+    "model_full_ns": 717,
+    "model_source": "doc/writing/plots/breakdown/partial_writes/data/path1_ncp_revision.json",
+    "model_status": "event reconstruction; serial scheduling hypothesis",
+    "tor_prq_ns": 390.9580314009662,
+    "tor_scope": "Sep 11 H63; lo63; fenced; independent of plain task latency",
+    "tor_anchor": "midpoint of first TORPipe to final GO dispatch; schematic convention, not measured boundaries",
+    "limitations": [
+      "The 23 ns residual stays unexplained; it is not a priced event.",
+      "PMON constrains event counts, not payload identities or event ordering.",
+      "Serial old-data handling before WritePull and 60 ns data preparation are hypotheses.",
+      "The full-line 60 ns post-send tail does not establish a partial preparation delay.",
+      "67 ns reuses a memory-service scale; iMC RMW duration is not independently calibrated.",
+      "iMC/M2M medians have heavy-tailed distributions; no integer mean/CI claim.",
+      "PRQ agreement is conditional on the anchor and retirement assumptions; other schedules with waits remain possible.",
+      "This is a retrospective P1 reconstruction, not a validated universal four-path model."
+    ]
+  }
+]

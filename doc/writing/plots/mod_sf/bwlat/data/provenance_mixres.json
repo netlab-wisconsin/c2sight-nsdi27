@@ -1,0 +1,47 @@
+{
+ "extractor_git_sha": "dd6307e0",
+ "uncore_hz": 2300000000.0,
+ "sf_ways_reference": 25,
+ "campaigns": [
+  {
+   "run_id": "mixres_20260827_0726",
+   "git_sha": "5d9d8d00",
+   "cells": 378,
+   "arms": "host_only,resident,nonres",
+   "t_hit_ns": 120.0390625,
+   "t_cold_ns": 517.5,
+   "dcoh_geom_src": "log/dcoh_geometry/geom_20260825_161026/geometry.json",
+   "uncore_pinned": true,
+   "n_dev_per_set": 4,
+   "mix_host_lines_per_set": 64,
+   "arena_bucket_max": 4,
+   "prefetch_0x1a4_restore": "0x20"
+  }
+ ],
+ "skipped": [
+  {
+   "run": "log/ldir_sf_busy/mixrescalib_20260827_0642",
+   "why": "calib / smoke / VOID by name"
+  },
+  {
+   "run": "log/ldir_sf_busy/mixrescalib_20260827_0645",
+   "why": "calib / smoke / VOID by name"
+  },
+  {
+   "run": "log/ldir_sf_busy/mixressmoke_20260827_0646",
+   "why": "calib / smoke / VOID by name"
+  },
+  {
+   "run": "log/ldir_sf_busy/mixressmoke_20260827_0659",
+   "why": "calib / smoke / VOID by name"
+  },
+  {
+   "run": "log/ldir_sf_busy/mixres_20260827_0710",
+   "why": "no sfb_intraC__alloc_mixres/result.csv"
+  }
+ ],
+ "plotted_run": "mixres_20260827_0726",
+ "cells_per_run": {
+  "mixres_20260827_0726": 378
+ }
+}

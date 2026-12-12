@@ -1,0 +1,25 @@
+{
+  "design_spec": "doc/specs/2026-09-04-selfload-queue-chain-ds.zh.md",
+  "generator": "doc/writing/plots/path1/queue_bar/extract_queue_bar_chain.py",
+  "git_sha": "60252ad9",
+  "paths": {
+    "2": {
+      "bars": 7,
+      "csv": "doc/writing/plots/path1/queue_bar/data/segments_path2_chain.csv",
+      "sources": [
+        "log/host_bw_lat/qchain_20260904_051234_analysis/qchain_summary.csv"
+      ]
+    },
+    "4": {
+      "bars": 6,
+      "csv": "doc/writing/plots/path1/queue_bar/data/segments_path4_chain.csv",
+      "sources": [
+        "log/host_bw_lat/qchain_20260904_051234_analysis/qchain_summary.csv"
+      ]
+    }
+  },
+  "preview_only": true,
+  "results": "doc/opened_issues/host_selfload/queue_chain.md",
+  "stamp": "20260904_051234",
+  "tick_is": "the probe's MEAN since 2026-09-04 (author); the residual segment is mean - sum_visible_ns, the reducer's p50-based gap_ns is quoted in each note"
+}

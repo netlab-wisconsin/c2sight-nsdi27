@@ -1,0 +1,10 @@
+{
+  "campaign": "20260909_2315_paths",
+  "manifest_git_sha": "93249b654d8482d4b3e5e43fb96c7a7bba7174d1",
+  "selection": "P1/P3, rd_nc/rd_shared, shard/split, ports=2, rung_mops=0, all reps",
+  "projected_by": "artifact/project_device.py",
+  "source_sha256": {
+    "result.csv": "4044e2e8b65d8f546a0f682d0f7bb028309aeac048a2c0f2cb303d2381f436d8",
+    "manifest.json": "381412ce4c1616eecf9e04d1d0b00b84ae492734edc16ea0cf3c460e2af15c50"
+  }
+}

@@ -1,0 +1,46 @@
+{
+ "path2": {
+  "curves": {
+   "2": [
+    "host_rd",
+    "host_nt"
+   ]
+  },
+  "dropped": {
+   "off": [
+    "Dev R",
+    "Host W"
+   ]
+  },
+  "files": [
+   "doc/writing/plots/path2/bwlat/path2_bwlat.pdf",
+   "doc/writing/plots/path2/bwlat/path2_bwlat.png"
+  ],
+  "legends": [
+   [
+    2,
+    "upper left",
+    0,
+    1
+   ]
+  ],
+  "paths": [
+   2
+  ],
+  "pdf_page_size": "Page size:       475.2 x 273.6 pts",
+  "ylim": [
+   76.10112558046119,
+   1417.9486978926784
+  ],
+  "ylim_zoom": [
+   76.10112558046119,
+   1417.9486978926784
+  ],
+  "yticks": [
+   128.0,
+   256.0,
+   512.0,
+   1024.0
+  ]
+ }
+}

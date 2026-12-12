@@ -1,0 +1,98 @@
+{
+  "suite": "addr_map",
+  "verdict": "incomplete",
+  "slice_map": {
+    "verdict": "xor_linear",
+    "base_pa": "0x26c0000000",
+    "base_cha": 0,
+    "nslice": 15,
+    "compositions_ok": 8,
+    "compositions_tested": 8,
+    "deltas": {
+      "6": 1,
+      "7": 2,
+      "8": 4,
+      "9": 8,
+      "10": 1,
+      "11": 2,
+      "12": 13,
+      "13": 6,
+      "14": 1,
+      "15": 2,
+      "16": 13,
+      "17": 11,
+      "18": 1,
+      "19": 14,
+      "20": 3,
+      "21": 10,
+      "22": 15,
+      "23": 14,
+      "24": 3,
+      "25": 9,
+      "26": 15,
+      "27": 13,
+      "28": 3,
+      "29": 10
+    }
+  },
+  "set_index": {
+    "verdict": "set_index_confirmed",
+    "victims_ok": 1,
+    "victims_run": 1,
+    "knee_min": 25,
+    "knee_max": 25,
+    "knee_all_equal": true,
+    "replacement": "deterministic",
+    "ways_readout": "knee",
+    "per_victim": [
+      {
+        "victim_id": 8191,
+        "empty_pct": 0.0,
+        "fwd_max_pct": 100.0,
+        "ctrl_a_max_pct": 0.0,
+        "ctrl_b_max_pct": 0.0,
+        "knee": 25,
+        "fit": {
+          "n_fit": null,
+          "theta": 24,
+          "points": 0
+        },
+        "runs_at_knee": {
+          "verdict": "deterministic",
+          "z": null,
+          "runs": 1,
+          "n": 31,
+          "p1": 1.0
+        },
+        "runs_below_knee": {
+          "verdict": "deterministic",
+          "z": null,
+          "runs": 1,
+          "n": 31,
+          "p1": 0.0
+        },
+        "ok": true
+      }
+    ]
+  },
+  "bit_scan": {
+    "verdict": "no_bit_scan",
+    "set_index_bits": [],
+    "tag_or_slice_bits": [],
+    "set_lo": null,
+    "set_hi": null,
+    "nsets": null,
+    "contiguous": false,
+    "disagreeing_bits": []
+  },
+  "census": {
+    "verdict": "private_e_confirmed",
+    "victim_sf_e": 1.0,
+    "pressure_sf_e": 1.0,
+    "pressure_llc_e": 0.0,
+    "pressure_llc_s": 0.0,
+    "floor_sf_e": 0.0,
+    "pressure_lines": 32,
+    "pressure_lookup_misses": 0
+  }
+}

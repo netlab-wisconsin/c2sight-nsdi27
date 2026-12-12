@@ -1,0 +1,73 @@
+{
+  "source": "log/partial_write_paths/20260912_path1_ncp_audit/h63_timing.csv",
+  "source_sha256": "0afc19cd681efcc5118368494e3e0f8151d8efc7c1ccbb573df3f0a74b96fdef",
+  "source_run": "log/llc_breakdown_counters/20260911_h63/H63",
+  "mask": "lo63",
+  "write_bytes": 63,
+  "timing_mode": "fenced",
+  "request_class": "PRQ_NON_IOSF @S1C15",
+  "uncore_ghz": 2.3,
+  "reduction": "Mean over three repetition means; each repetition averages 30 matched WORK/IDLE PRQ occupancy/inserts windows, divided by 2.3 GHz.",
+  "scope": "Independent H63 lo63/fenced residency; latency bars retain their lo63/plain task measurements.",
+  "anchor": "Midpoint of first TORPipe; schematic start, not a measured absolute boundary.",
+  "bars": {
+    "WrInv": {
+      "mean_ns": 410.84148550724643,
+      "replicates": [
+        {
+          "rep": 1,
+          "mean_ns": 414.4945652173913,
+          "windows": 30,
+          "source": "log/llc_breakdown_counters/20260911_h63/H63/raw/lo63/S1.S0_I.CXL_W-nc_push/r1/result.rpt",
+          "raw_pmon": "log/llc_breakdown_counters/20260911_h63/H63/raw/lo63/S1.S0_I.CXL_W-nc_push/r1/raw_pmon.csv",
+          "raw_sha256": "465a1a681410185df5c8d29eb5ca82c1614c8489297510ac83c35e86ba1be8b8"
+        },
+        {
+          "rep": 2,
+          "mean_ns": 402.1739130434783,
+          "windows": 30,
+          "source": "log/llc_breakdown_counters/20260911_h63/H63/raw/lo63/S1.S0_I.CXL_W-nc_push/r2/result.rpt",
+          "raw_pmon": "log/llc_breakdown_counters/20260911_h63/H63/raw/lo63/S1.S0_I.CXL_W-nc_push/r2/raw_pmon.csv",
+          "raw_sha256": "f83adeb54db71d37618d122157ac432c11b4b8f858159183091545431eeb188d"
+        },
+        {
+          "rep": 3,
+          "mean_ns": 415.8559782608696,
+          "windows": 30,
+          "source": "log/llc_breakdown_counters/20260911_h63/H63/raw/lo63/S1.S0_I.CXL_W-nc_push/r3/result.rpt",
+          "raw_pmon": "log/llc_breakdown_counters/20260911_h63/H63/raw/lo63/S1.S0_I.CXL_W-nc_push/r3/raw_pmon.csv",
+          "raw_sha256": "d25cf6e032c5b042ebd8cb5b3ca565bb3da259319287051b2e32155451f80541"
+        }
+      ]
+    },
+    "WOWrInv": {
+      "mean_ns": 247.89462560386474,
+      "replicates": [
+        {
+          "rep": 1,
+          "mean_ns": 243.29800724637684,
+          "windows": 30,
+          "source": "log/llc_breakdown_counters/20260911_h63/H63/raw/lo63/S1.S0_I.CXL_W-nc/r1/result.rpt",
+          "raw_pmon": "log/llc_breakdown_counters/20260911_h63/H63/raw/lo63/S1.S0_I.CXL_W-nc/r1/raw_pmon.csv",
+          "raw_sha256": "c9b0094870e9ed0473b7ed7ea450435b44998cedb8ccd606b9f75073ab04c795"
+        },
+        {
+          "rep": 2,
+          "mean_ns": 250.86503623188406,
+          "windows": 30,
+          "source": "log/llc_breakdown_counters/20260911_h63/H63/raw/lo63/S1.S0_I.CXL_W-nc/r2/result.rpt",
+          "raw_pmon": "log/llc_breakdown_counters/20260911_h63/H63/raw/lo63/S1.S0_I.CXL_W-nc/r2/raw_pmon.csv",
+          "raw_sha256": "14cbce1fc5f073a2dfaf5835b3da31a6256e6938eaae8fdd8afad59c4fcb75f9"
+        },
+        {
+          "rep": 3,
+          "mean_ns": 249.52083333333334,
+          "windows": 30,
+          "source": "log/llc_breakdown_counters/20260911_h63/H63/raw/lo63/S1.S0_I.CXL_W-nc/r3/result.rpt",
+          "raw_pmon": "log/llc_breakdown_counters/20260911_h63/H63/raw/lo63/S1.S0_I.CXL_W-nc/r3/raw_pmon.csv",
+          "raw_sha256": "d26226c210bfdeb7600435131cfdbe34a8c090f3cb76dbf7f8b5d7416b3ca308"
+        }
+      ]
+    }
+  }
+}

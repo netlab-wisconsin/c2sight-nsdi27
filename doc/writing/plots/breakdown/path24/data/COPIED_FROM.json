@@ -1,0 +1,17 @@
+{
+  "source": "doc/writing/plots/path2/breakdown",
+  "copied_utc": "2026-09-16T23:29:30Z",
+  "files": {
+    "i_segments.csv": "f72677ca29a5426fe84b02377e9097f0387a7aa4e1a5fb64d9b744633b326110",
+    "i_write_segments.csv": "e7661909a7406a3813e9e68165dcf82d77feb9c00b2dce78209f1930a0c4c24e",
+    "nt_bars.csv": "f537b4f33e7fb5f5076152e0cb1c1d07f998cb36970c0c0ef003877e57c928c4",
+    "tor_residency.csv": "892d5d3ab71f51b75603111aa5a52b152714195009c6e77b80abb15f99fbb0b8",
+    "provenance_i.json": "f706468535c54ea67293b8087500b3e88a45259855c605372f41ab1f280342a3",
+    "provenance_i_write.json": "93dfac857156dd7b4fdd384a7fc1210a56c3758882fcd704731807891a39b0e8",
+    "provenance_nt.json": "a2a7f07adb5c9210bb8bf9bea00f486e44fc679bb2a53dde46c9f5242a7f07dc",
+    "provenance_tor.json": "6b91777455fdcb7780975200d8a9e6686eec2f7a1a7abc99732c6ce7364e5b44"
+  },
+  "outputs": [
+    "segments_drawn.csv"
+  ]
+}

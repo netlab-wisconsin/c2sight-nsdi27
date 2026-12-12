@@ -1,0 +1,17 @@
+{
+  "generated_utc": "2026-09-03T02:25:11.282696+00:00",
+  "script": "doc/writing/plots/path2/saturation/extract_write_series.py",
+  "host_source_run": "log/wr_saturation/v1_20260902",
+  "host_source_file": "log/wr_saturation/v1_20260902/analysis/summary.csv",
+  "host_source_sha256": "a23cf2cff881e11b1658b0782dc0e1b1e3bf5844fe4542654bfb8f1959c7f778",
+  "host_ds": "doc/specs/2026-09-02-wr-saturation-ds.zh.md",
+  "host_results": "doc/opened_issues/wr_saturation/README.md",
+  "device_ceiling_run": "log/device_bw_ceiling/20260901_2147",
+  "device_ceiling_file": "log/device_bw_ceiling/20260901_2147/result.csv",
+  "device_ceiling_sha256": "0d5f815f321992a160b80a34e500f5936854d2a02a20e867498d6f05fdb90824",
+  "device_ceiling_rule": "unpaced rung (rung_mops == 0), median of 3 reps, 2 ports -- the same rule for all three write opcodes.  Replaces the hand transcription from doc/opened_issues/device_bw_ceiling/README.md (rev 2, 2026-09-02): that quoted the far ItoMWr from the 796 rung, 595.0 Mops/s, against this rule's 587.9.  The run is NOT re-measured; work order E6 keeps the device DRAM write ceilings where they are.",
+  "device_results": "doc/opened_issues/device_bw_ceiling/README.md",
+  "units": "GB/s of bytes STORED. The `rfo` rows move ~3x that across the bus (cas_rd/op ~2 plus cas_wr/op 1-2); the `nt` rows move exactly 1x (cas_wr/op 1.00, cas_rd/op ~0.01).",
+  "prefetch": "off for the whole host campaign; msr_1a4_before_run 0x20",
+  "git_sha": "59bb2f7f"
+}

@@ -1,0 +1,462 @@
+{
+  "campaign": "log/path1234_host_ntw/20260912_full_partial_v4",
+  "campaign_manifest_sha256": "c3b79ac673c69f67a27e2e57f045df6b9d0ffdef3bb9f33654e29b74ebc4ba41",
+  "analysis": "log/path1234_host_ntw/20260912_full_partial_v4/analysis",
+  "design_spec": "doc/specs/2026-09-12-path1234-host-ntw-sat-lat-ds.zh.md",
+  "frozen_design_spec": "log/path1234_host_ntw/20260912_full_partial_v4/source_snapshot/doc/specs/2026-09-12-path1234-host-ntw-sat-lat-ds.zh.md",
+  "source_verification": "log/path1234_host_ntw/20260912_full_partial_v4/source_verification/manifest.json",
+  "source_verification_sha256": "4d968e327c8667cecdb86db58dd46c4107fd014d89a967b7b8b2fc66c34bc19d",
+  "analysis_audit_sha256": "0b377507be32e0615eac9d73d38ca47ed32f4cb50636c812e3a2dd269db1141e",
+  "aggregation": "median of all per-call corrected sample medians; retain extra reps",
+  "timer": "one (NTW) or two (NTWF) 32 B NT stores + MFENCE; subtract same-call empty frame",
+  "display_drop_ns": 25.0,
+  "tor_residency_ns": null,
+  "status": "observations; five latency groups unstable; P3 N16 source gate unresolved",
+  "paths": {
+    "P1_M": {
+      "NTWF": {
+        "reps": [
+          {
+            "rep": 1,
+            "samples": 10240,
+            "source": "log/path1234_host_ntw/20260912_full_partial_v4/lat/P1_M.NTWF.n1.w65536.f4096.r1/attempt1/result.csv",
+            "sha256": "4a21467bd44c3761c56f192151cca3309d8b93eec421812dfd1b14e0ab292538",
+            "manifest_sha256": "3243b30804d27aa29860b79d0550be8605e5d2768cbaab94e54560a9332db339",
+            "raw_p50_ns": 289.0,
+            "frame_p50_ns": 29.0,
+            "corrected_p50_ns": 260.0
+          },
+          {
+            "rep": 2,
+            "samples": 10240,
+            "source": "log/path1234_host_ntw/20260912_full_partial_v4/lat/P1_M.NTWF.n1.w65536.f4096.r2/attempt1/result.csv",
+            "sha256": "8dfa7d3702df8b4870adc728b9108c2958ce6e55d0aee7814e4bd1c8818a09c8",
+            "manifest_sha256": "a70f8a35d56a819bc3d4e76a42fdb5024fc2435f7ad31156421ad5877fcf9341",
+            "raw_p50_ns": 275.0,
+            "frame_p50_ns": 22.0,
+            "corrected_p50_ns": 253.0
+          },
+          {
+            "rep": 3,
+            "samples": 10240,
+            "source": "log/path1234_host_ntw/20260912_full_partial_v4/lat/P1_M.NTWF.n1.w65536.f4096.r3/attempt1/result.csv",
+            "sha256": "99615a6fc221bd959e9b872ef42f6144b966b2675700b95925f0d07b87da888a",
+            "manifest_sha256": "867f71051fcef7d68821a0f1d11bc791011a7f95bf283eb3a07208e81a317c7e",
+            "raw_p50_ns": 290.0,
+            "frame_p50_ns": 31.0,
+            "corrected_p50_ns": 259.0
+          }
+        ],
+        "payload_bytes": 64,
+        "measured_ns": 259.0,
+        "display_ns": 234.0,
+        "rep_range_ns": [
+          253.0,
+          260.0
+        ],
+        "unstable": false
+      },
+      "NTW": {
+        "reps": [
+          {
+            "rep": 1,
+            "samples": 10240,
+            "source": "log/path1234_host_ntw/20260912_full_partial_v4/lat/P1_M.NTW.n1.w65536.f4096.r1/attempt1/result.csv",
+            "sha256": "a8ef8b1adb277e2f3a4a5dc6d94f613e2f67834c07212b4f0443e3d5a39489e3",
+            "manifest_sha256": "9eecff719426b2641b5bc2dd08ca671c72c3fe99f7db010268d993cc3c6862ac",
+            "raw_p50_ns": 282.0,
+            "frame_p50_ns": 24.0,
+            "corrected_p50_ns": 258.0
+          },
+          {
+            "rep": 2,
+            "samples": 10240,
+            "source": "log/path1234_host_ntw/20260912_full_partial_v4/lat/P1_M.NTW.n1.w65536.f4096.r2/attempt1/result.csv",
+            "sha256": "da6f4f79ad78c046da3d962be4b7d5765cd1870dcb969fe4656d1e200a154dd7",
+            "manifest_sha256": "4ceded2b3b2b339cb89b94f6ca555b3a76deeea242e38c1986374322af0dee45",
+            "raw_p50_ns": 283.0,
+            "frame_p50_ns": 28.0,
+            "corrected_p50_ns": 255.0
+          },
+          {
+            "rep": 3,
+            "samples": 10240,
+            "source": "log/path1234_host_ntw/20260912_full_partial_v4/lat/P1_M.NTW.n1.w65536.f4096.r3/attempt1/result.csv",
+            "sha256": "ed035955ca73c7009655c0c5239c14a532e8295d370138dd68744e92fc8f8bc4",
+            "manifest_sha256": "abfcba7cf8a27c8520e837aa1a2e6ba0cbc856ac30ed4d065d3731a0e8d45f71",
+            "raw_p50_ns": 284.0,
+            "frame_p50_ns": 23.0,
+            "corrected_p50_ns": 261.0
+          }
+        ],
+        "payload_bytes": 32,
+        "measured_ns": 258.0,
+        "display_ns": 233.0,
+        "rep_range_ns": [
+          255.0,
+          261.0
+        ],
+        "unstable": false
+      }
+    },
+    "P2_I": {
+      "NTWF": {
+        "reps": [
+          {
+            "rep": 1,
+            "samples": 10240,
+            "source": "log/path1234_host_ntw/20260912_full_partial_v4/lat/P2_I.NTWF.n1.w65536.f4096.r1/attempt1/result.csv",
+            "sha256": "bd324da43928aa8cbc28a9f232476e79221e4583b8c2707b49a51466399ed424",
+            "manifest_sha256": "dec56cc67c932b4d4576b44ee21a10f72ce16546f1d521412348db9fcbc04b8a",
+            "raw_p50_ns": 317.0,
+            "frame_p50_ns": 67.0,
+            "corrected_p50_ns": 250.0
+          },
+          {
+            "rep": 2,
+            "samples": 10240,
+            "source": "log/path1234_host_ntw/20260912_full_partial_v4/lat/P2_I.NTWF.n1.w65536.f4096.r2/attempt1/result.csv",
+            "sha256": "5183d8302ce2d42c3e91b735dab6870dc08e2c4c82891134eb663ba7f3f1f004",
+            "manifest_sha256": "b66bf4323c5c4e45d014183e1ff5432a883bb684da984036b14db28c3e7694a6",
+            "raw_p50_ns": 328.0,
+            "frame_p50_ns": 67.0,
+            "corrected_p50_ns": 261.0
+          },
+          {
+            "rep": 3,
+            "samples": 10240,
+            "source": "log/path1234_host_ntw/20260912_full_partial_v4/lat/P2_I.NTWF.n1.w65536.f4096.r3/attempt1/result.csv",
+            "sha256": "0cb2e67f3fb325edb74e245053a9568d3cf17228a4286f97d308cf0ea7b44cda",
+            "manifest_sha256": "8c3279ce065caa6bee2c56700f3f23230fd3ecb49946f69504c4ae1e94443b45",
+            "raw_p50_ns": 314.0,
+            "frame_p50_ns": 54.0,
+            "corrected_p50_ns": 260.0
+          }
+        ],
+        "payload_bytes": 64,
+        "measured_ns": 260.0,
+        "display_ns": 235.0,
+        "rep_range_ns": [
+          250.0,
+          261.0
+        ],
+        "unstable": false
+      },
+      "NTW": {
+        "reps": [
+          {
+            "rep": 1,
+            "samples": 10240,
+            "source": "log/path1234_host_ntw/20260912_full_partial_v4/lat/P2_I.NTW.n1.w65536.f4096.r1/attempt1/result.csv",
+            "sha256": "1074e692e036eb17925d1f7c55978f6debfdf0a342666a52f9073091c9e74035",
+            "manifest_sha256": "212b7ae0ff49898935fdc2a12295d2b8ce1c85b63f7429199258ed998ce762aa",
+            "raw_p50_ns": 320.0,
+            "frame_p50_ns": 26.0,
+            "corrected_p50_ns": 294.0
+          },
+          {
+            "rep": 2,
+            "samples": 10240,
+            "source": "log/path1234_host_ntw/20260912_full_partial_v4/lat/P2_I.NTW.n1.w65536.f4096.r2/attempt1/result.csv",
+            "sha256": "cb24d0ac978d784aadf904c4c5a92e1847a5e8e2120bb2564e923415453c737b",
+            "manifest_sha256": "d038b1d23c225e45a65a8def5ec8e2bd44c44186d2d798eac52e70c01f27b495",
+            "raw_p50_ns": 337.0,
+            "frame_p50_ns": 43.0,
+            "corrected_p50_ns": 294.0
+          },
+          {
+            "rep": 3,
+            "samples": 10240,
+            "source": "log/path1234_host_ntw/20260912_full_partial_v4/lat/P2_I.NTW.n1.w65536.f4096.r3/attempt1/result.csv",
+            "sha256": "e94c45c051f53dd9a2dda7544899bc3b39615703e4e5236bc58fd54afe26e165",
+            "manifest_sha256": "c90890329e3dd840612a3aa7e9a74505cb5112c0979f3554f13782e8f3ad6039",
+            "raw_p50_ns": 273.0,
+            "frame_p50_ns": 54.0,
+            "corrected_p50_ns": 219.0
+          },
+          {
+            "rep": 4,
+            "samples": 10240,
+            "source": "log/path1234_host_ntw/20260912_full_partial_v4/lat/P2_I.NTW.n1.w65536.f4096.r4/attempt1/result.csv",
+            "sha256": "4bcfc85340bc4345b5b2808c96fd5e28c2f1881d11559e2dd190559b10440d52",
+            "manifest_sha256": "ff25dbb4cb8d106ef1b65c1e0948091de3497d50dd49b1c7e62b02475ea721f9",
+            "raw_p50_ns": 342.0,
+            "frame_p50_ns": 54.0,
+            "corrected_p50_ns": 288.0
+          },
+          {
+            "rep": 5,
+            "samples": 10240,
+            "source": "log/path1234_host_ntw/20260912_full_partial_v4/lat/P2_I.NTW.n1.w65536.f4096.r5/attempt1/result.csv",
+            "sha256": "05fef2705a932c381463e371b8a21829fdf04f3fb98c52f6791fc8fb8fda13c2",
+            "manifest_sha256": "bb86c605f2993832e3cbeb2f12ddf1003aac44e6cb953c85763723c5c3741ed0",
+            "raw_p50_ns": 320.0,
+            "frame_p50_ns": 26.0,
+            "corrected_p50_ns": 294.0
+          }
+        ],
+        "payload_bytes": 32,
+        "measured_ns": 294.0,
+        "display_ns": 269.0,
+        "rep_range_ns": [
+          219.0,
+          294.0
+        ],
+        "unstable": true
+      }
+    },
+    "P3_M": {
+      "NTWF": {
+        "reps": [
+          {
+            "rep": 1,
+            "samples": 10240,
+            "source": "log/path1234_host_ntw/20260912_full_partial_v4/lat/P3_M.NTWF.n1.w65536.f4096.r1/attempt1/result.csv",
+            "sha256": "9d62409dc18fc0edc21bccf30c14c9a56b1921b6897b30d532e0983f088817cf",
+            "manifest_sha256": "db8ff165092dba5790daeed409f3486fd47b03fac7dfdc49ebbc0d8f8428fd63",
+            "raw_p50_ns": 369.0,
+            "frame_p50_ns": 22.0,
+            "corrected_p50_ns": 347.0
+          },
+          {
+            "rep": 2,
+            "samples": 10240,
+            "source": "log/path1234_host_ntw/20260912_full_partial_v4/lat/P3_M.NTWF.n1.w65536.f4096.r2/attempt1/result.csv",
+            "sha256": "dd184a700dedaf9c9a016dc1262d5131a320e0519edeefd4073c4e7303826234",
+            "manifest_sha256": "6ced1bdddec3678aef2253e25cdf6836b6f274e586c4508955ff26de7f2d4f40",
+            "raw_p50_ns": 505.0,
+            "frame_p50_ns": 21.0,
+            "corrected_p50_ns": 484.0
+          },
+          {
+            "rep": 3,
+            "samples": 10240,
+            "source": "log/path1234_host_ntw/20260912_full_partial_v4/lat/P3_M.NTWF.n1.w65536.f4096.r3/attempt1/result.csv",
+            "sha256": "0c7e681851f5026f552e1381847f070672fc101714342b8ef5c80ec7f8360313",
+            "manifest_sha256": "f0ee8427a2f1371bd11bd97bf4afd77900cb12274f3a99a1436ed9a3078e2d39",
+            "raw_p50_ns": 352.0,
+            "frame_p50_ns": 22.0,
+            "corrected_p50_ns": 330.0
+          },
+          {
+            "rep": 4,
+            "samples": 10240,
+            "source": "log/path1234_host_ntw/20260912_full_partial_v4/lat/P3_M.NTWF.n1.w65536.f4096.r4/attempt1/result.csv",
+            "sha256": "88db498c55a39b3ccfb2187775616ac521c82e73a679e21122f2efe067ec5d5d",
+            "manifest_sha256": "e5ba16f45e4df002afeb5b6ad030acb1cd9e5df6d808592055bf0943f59274c8",
+            "raw_p50_ns": 369.0,
+            "frame_p50_ns": 23.0,
+            "corrected_p50_ns": 346.0
+          },
+          {
+            "rep": 5,
+            "samples": 10240,
+            "source": "log/path1234_host_ntw/20260912_full_partial_v4/lat/P3_M.NTWF.n1.w65536.f4096.r5/attempt1/result.csv",
+            "sha256": "5f39754e9e7ca5d9f5e262a3bd3a74f3284bda718c720450b2825bf8642972bf",
+            "manifest_sha256": "728e273d983fc1e5694d9b1b5acba20ef12f9080dc2b13477a72ea705f08090f",
+            "raw_p50_ns": 374.0,
+            "frame_p50_ns": 28.0,
+            "corrected_p50_ns": 346.0
+          }
+        ],
+        "payload_bytes": 64,
+        "measured_ns": 346.0,
+        "display_ns": 321.0,
+        "rep_range_ns": [
+          330.0,
+          484.0
+        ],
+        "unstable": true
+      },
+      "NTW": {
+        "reps": [
+          {
+            "rep": 1,
+            "samples": 10240,
+            "source": "log/path1234_host_ntw/20260912_full_partial_v4/lat/P3_M.NTW.n1.w65536.f4096.r1/attempt1/result.csv",
+            "sha256": "10663c9b3eb86f957ea71884a6c99af8cbb819379f61aa19f69d0e0e5eb268f7",
+            "manifest_sha256": "f39024c785a81ee032fc0a3407b19297213168dc3baf4ceb59ce0cd7f5d95cea",
+            "raw_p50_ns": 386.0,
+            "frame_p50_ns": 22.0,
+            "corrected_p50_ns": 364.0
+          },
+          {
+            "rep": 2,
+            "samples": 10240,
+            "source": "log/path1234_host_ntw/20260912_full_partial_v4/lat/P3_M.NTW.n1.w65536.f4096.r2/attempt1/result.csv",
+            "sha256": "c6982f883d4a414405effc64a545d0cb660b3bb3f3639b136d9951c424eb43f6",
+            "manifest_sha256": "da34b15e0c73827b0e2a8520bbe9e45630db5e972b49aaadba81fb6153888e36",
+            "raw_p50_ns": 396.0,
+            "frame_p50_ns": 29.0,
+            "corrected_p50_ns": 367.0
+          },
+          {
+            "rep": 3,
+            "samples": 10240,
+            "source": "log/path1234_host_ntw/20260912_full_partial_v4/lat/P3_M.NTW.n1.w65536.f4096.r3/attempt1/result.csv",
+            "sha256": "80da90197327930b195542cb7ce7077e23eda32adaba3069e37ae8bbd3f211b4",
+            "manifest_sha256": "80659abac48c3f988061cb2094b106596662dbea5ea30eb909abbd44794cd1a5",
+            "raw_p50_ns": 351.0,
+            "frame_p50_ns": 28.0,
+            "corrected_p50_ns": 323.0
+          },
+          {
+            "rep": 4,
+            "samples": 10240,
+            "source": "log/path1234_host_ntw/20260912_full_partial_v4/lat/P3_M.NTW.n1.w65536.f4096.r4/attempt1/result.csv",
+            "sha256": "ca5f58f6748f7650908cea752565fc5b3c5637381ac14095b5c3e6db0895aec1",
+            "manifest_sha256": "965d40349f02b75dacedb23d8ea7ab3e41e4337f34e677930f4b79f0619cf5e6",
+            "raw_p50_ns": 333.0,
+            "frame_p50_ns": 28.0,
+            "corrected_p50_ns": 305.0
+          },
+          {
+            "rep": 5,
+            "samples": 10240,
+            "source": "log/path1234_host_ntw/20260912_full_partial_v4/lat/P3_M.NTW.n1.w65536.f4096.r5/attempt1/result.csv",
+            "sha256": "582dcdd13a5e07925243fc95c3a598dd186644f73cc1cb1e0af86d82baa032cb",
+            "manifest_sha256": "f400893a9cef2553c5b9cfa0f1450a18f75ec5689cd3af9d1d222e3044e4b3a4",
+            "raw_p50_ns": 391.0,
+            "frame_p50_ns": 22.0,
+            "corrected_p50_ns": 369.0
+          }
+        ],
+        "payload_bytes": 32,
+        "measured_ns": 364.0,
+        "display_ns": 339.0,
+        "rep_range_ns": [
+          305.0,
+          369.0
+        ],
+        "unstable": true
+      }
+    },
+    "P4_I": {
+      "NTWF": {
+        "reps": [
+          {
+            "rep": 1,
+            "samples": 10240,
+            "source": "log/path1234_host_ntw/20260912_full_partial_v4/lat/P4_I.NTWF.n1.w65536.f4096.r1/attempt1/result.csv",
+            "sha256": "6485c9d4fbc21847678acd6d069cc738e5c8b07a5bb241a227716fbb1e359804",
+            "manifest_sha256": "079f17f82b8380340732ce99255cec9ade426360feba521b4ebcb8ee56fc3f88",
+            "raw_p50_ns": 601.0,
+            "frame_p50_ns": 26.0,
+            "corrected_p50_ns": 575.0
+          },
+          {
+            "rep": 2,
+            "samples": 10240,
+            "source": "log/path1234_host_ntw/20260912_full_partial_v4/lat/P4_I.NTWF.n1.w65536.f4096.r2/attempt1/result.csv",
+            "sha256": "2fc40bd7b778de0b67d532d310ba6230d664e904ec8c53c858170c42b10e2160",
+            "manifest_sha256": "61f6a2738d324fc8aa95a3dc2421305a7352f60f35cc23d331ee1fc0c05000d0",
+            "raw_p50_ns": 601.0,
+            "frame_p50_ns": 26.0,
+            "corrected_p50_ns": 575.0
+          },
+          {
+            "rep": 3,
+            "samples": 10240,
+            "source": "log/path1234_host_ntw/20260912_full_partial_v4/lat/P4_I.NTWF.n1.w65536.f4096.r3/attempt1/result.csv",
+            "sha256": "e3bf527e64311b41c1fb12fbebf502f5a9d219151ef32fc69e7c413bf2e6b768",
+            "manifest_sha256": "f12cdd0b6245ac9129bede82ba8a2786c1a966d3be9be410eb16a9bc1f69dcf7",
+            "raw_p50_ns": 456.0,
+            "frame_p50_ns": 26.0,
+            "corrected_p50_ns": 430.0
+          },
+          {
+            "rep": 4,
+            "samples": 10240,
+            "source": "log/path1234_host_ntw/20260912_full_partial_v4/lat/P4_I.NTWF.n1.w65536.f4096.r4/attempt1/result.csv",
+            "sha256": "22ae8d5625b277fe752d09ed95660c4f45eee2c8f18128366ff08902bfc08e1b",
+            "manifest_sha256": "a47dc9bdaccbc1503585b9029b86ee54c5c6b1e84486d94c8a9b4917b0dac244",
+            "raw_p50_ns": 643.0,
+            "frame_p50_ns": 54.0,
+            "corrected_p50_ns": 589.0
+          },
+          {
+            "rep": 5,
+            "samples": 10240,
+            "source": "log/path1234_host_ntw/20260912_full_partial_v4/lat/P4_I.NTWF.n1.w65536.f4096.r5/attempt1/result.csv",
+            "sha256": "d9e03d6d4354995abbb6c5727cc7377d0386c369de1efd821301a4fae93f348e",
+            "manifest_sha256": "e4add42b805d21b8d65abffb2bfad2c19c36316d2ac0db838b8ec177aca9b6f3",
+            "raw_p50_ns": 458.0,
+            "frame_p50_ns": 26.0,
+            "corrected_p50_ns": 432.0
+          }
+        ],
+        "payload_bytes": 64,
+        "measured_ns": 575.0,
+        "display_ns": 550.0,
+        "rep_range_ns": [
+          430.0,
+          589.0
+        ],
+        "unstable": true
+      },
+      "NTW": {
+        "reps": [
+          {
+            "rep": 1,
+            "samples": 10240,
+            "source": "log/path1234_host_ntw/20260912_full_partial_v4/lat/P4_I.NTW.n1.w65536.f4096.r1/attempt1/result.csv",
+            "sha256": "838cf78dd1336e8796873362246ab9c4a0dcc130be6023119e60714a0e4a0c75",
+            "manifest_sha256": "f3202b1ac1396985897973e13f1348c4c082de6d15630a0cf22de3ec7f247c8c",
+            "raw_p50_ns": 789.0,
+            "frame_p50_ns": 25.0,
+            "corrected_p50_ns": 764.0
+          },
+          {
+            "rep": 2,
+            "samples": 10240,
+            "source": "log/path1234_host_ntw/20260912_full_partial_v4/lat/P4_I.NTW.n1.w65536.f4096.r2/attempt1/result.csv",
+            "sha256": "2b562174270c8cb76f3fc24c93858825f110b97d488b25392535c5b9fbdc7561",
+            "manifest_sha256": "d33e7c2b9e9ace38b9d97cc817d74ac1d932553df654ae9c900b4476cbadca9c",
+            "raw_p50_ns": 622.0,
+            "frame_p50_ns": 26.0,
+            "corrected_p50_ns": 596.0
+          },
+          {
+            "rep": 3,
+            "samples": 10240,
+            "source": "log/path1234_host_ntw/20260912_full_partial_v4/lat/P4_I.NTW.n1.w65536.f4096.r3/attempt1/result.csv",
+            "sha256": "67a9ee543c5ab06bdec3ff9019bc1cef4c42da680247748004bc03c1011a59a2",
+            "manifest_sha256": "ab8b75a2c3ea2a2755f0ce64bd8e7b70f79bd58967ac89cbcfc4ed982217b170",
+            "raw_p50_ns": 467.0,
+            "frame_p50_ns": 26.0,
+            "corrected_p50_ns": 441.0
+          },
+          {
+            "rep": 4,
+            "samples": 10240,
+            "source": "log/path1234_host_ntw/20260912_full_partial_v4/lat/P4_I.NTW.n1.w65536.f4096.r4/attempt1/result.csv",
+            "sha256": "729c6cfa0a55c167082cf13d58aa54a82ef7609df244f454b0ff6ff1a0f017cf",
+            "manifest_sha256": "91d1f8348312f2766d7a1fba0f2330c90bc86fcf2fc6db5adcf74fc62a511e6c",
+            "raw_p50_ns": 826.0,
+            "frame_p50_ns": 54.0,
+            "corrected_p50_ns": 772.0
+          },
+          {
+            "rep": 5,
+            "samples": 10240,
+            "source": "log/path1234_host_ntw/20260912_full_partial_v4/lat/P4_I.NTW.n1.w65536.f4096.r5/attempt1/result.csv",
+            "sha256": "3eac1b657361483ff263565332505d9e0074f8922ed893b3b67d903f5572a56a",
+            "manifest_sha256": "4b6ac24e5869d04c50c26d2fba1b3f5c7358f060d489fef09d6abe6d2bbf390e",
+            "raw_p50_ns": 734.0,
+            "frame_p50_ns": 25.0,
+            "corrected_p50_ns": 709.0
+          }
+        ],
+        "payload_bytes": 32,
+        "measured_ns": 709.0,
+        "display_ns": 684.0,
+        "rep_range_ns": [
+          441.0,
+          772.0
+        ],
+        "unstable": true
+      }
+    }
+  },
+  "samples": 348160
+}

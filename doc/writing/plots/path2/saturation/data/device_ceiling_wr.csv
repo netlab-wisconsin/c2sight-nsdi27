@@ -1,0 +1,7 @@
+path,hint,hint_label,ports,mops_median,gbs_median,witness,witness_value,note
+LS DRAM,nc_push,nc_push (ItoMWr),2,730.1,46.73,link_util_rx,0.989,the link is the limiter (link_util_rx 0.99)
+LS DRAM,nc,nc (WOWrInvF),2,396.4,25.37,bstat_p1_aw_stall_frac,0.466,caps at ONE port's rate; the cap is inside the device IP
+LS DRAM,owned,owned (RdOwnNoData),2,153.9,9.85,bstat_p1_aw_stall_frac,0.805,"the DCOH's install-and-replace clamp: link rx 0.51, the generator refused ~0.80 of its own write beats"
+RS DRAM,nc_push,nc_push (ItoMWr),2,587.9,37.63,link_util_rx,0.933,"the only op that cares which socket the memory is on: 730 -> 588 Mops/s, -19 %"
+RS DRAM,nc,nc (WOWrInvF),2,398.4,25.49,bstat_p1_aw_stall_frac,0.497,within 1 % of the near home
+RS DRAM,owned,owned (RdOwnNoData),2,153.5,9.82,bstat_p1_aw_stall_frac,0.794,"within 1 % of the near home -- the clamp is in the DCOH, not on the path"
