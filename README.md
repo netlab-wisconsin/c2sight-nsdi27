@@ -6,7 +6,7 @@
 
 Allow 30 minutes for installation and the quick check. Use Linux x86-64, Python 3.12, venv, pip and GNU coreutils. Network access is needed only for packages missing from the local cache. Work unprivileged in a fresh extraction. The renderer loads the bundled Inter Medium font without installing it. The offline path needs no device, compiler, original logs or external service.
 
-**Do not run hardware collection, program the FPGA, change bias or use elevated privileges during this evaluation.** Concurrent host access in Device Bias can reset the server. The accepted paper must accompany the review materials separately from this local candidate. It supplies the reference diagrams.
+**Do not run hardware collection, program the FPGA, change bias or use elevated privileges during the offline evaluation.** Concurrent host access in Device Bias can reset the server. Consult the accepted paper supplied with the review materials for the reference diagrams.
 
 ### Option A · Local agent
 
@@ -16,7 +16,7 @@ If review rules permit, open the extracted root in a local agent and give it thi
 
 ### Option B · Manual run
 
-If supplied, verify the sidecar with `sha256sum -c <archive>.sha256` beside the archive. Start a shell at the extracted root. In a Git checkout omit the archive-only `SHA256SUMS` commands.
+If supplied, verify the sidecar with `sha256sum -c <archive>.sha256` beside the archive. Start a shell at the extracted root. The evaluation repository and release archive include `SHA256SUMS`. In a development checkout without it, omit those commands.
 
 ```sh
 sha256sum --check --quiet SHA256SUMS
@@ -88,8 +88,10 @@ make -j4 artifact-check
 python artifact/query.py --check-c
 ```
 
-Expect 11 C checks and 169 Python tests to pass. The C planner should agree with the two preparation sequences. Some mock device tests intentionally print errors. Check exit codes and the pytest summary. See [development](artifact/docs/development.md) for the broader host regression suite.
+Expect 11 C checks and 175 Python tests to pass. The C planner should agree with the two preparation sequences. Some mock device tests intentionally print errors. Check exit codes and the pytest summary. See [development](artifact/docs/development.md) for the broader host regression suite.
 
 ### Hardware and distribution
 
-Fresh measurements require the [host and FPGA setup](artifact/hardware/README.md). The package includes monitor RTL and host software. It excludes vendor IP, the full FPGA project, bitstream, a remote test server and the complete timing corpus. Offline runs cannot validate live cache states or independently establish all proposed mechanisms. See [distribution scope](THIRD_PARTY_NOTICES.md).
+The optional [H04 hardware exercise](artifact/hardware/review.md) covers the Figure 5 and 9 read comparisons. Inspect its plan offline. For a fresh run use the private review instructions after the lab confirms availability. The offline commands and agent do not start a session.
+
+Fresh measurements require the [host and FPGA setup](artifact/hardware/README.md). The package includes monitor RTL and host software. It excludes vendor IP, the full FPGA project, bitstream, access credentials and the complete timing corpus. Offline runs cannot validate live cache states or independently establish all proposed mechanisms. See [distribution scope](THIRD_PARTY_NOTICES.md).

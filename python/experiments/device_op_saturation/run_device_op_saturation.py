@@ -7,7 +7,9 @@ import hashlib
 import json
 import math
 import os
+import re
 from pathlib import Path
+import shutil
 import signal
 import socket
 import statistics
@@ -190,18 +192,64 @@ def run_cell(c, out, bdf):
     return r, elapsed
 
 
+def review_host_issues(bdf, sysfs=Path("/sys")):
+    """Inspect metadata only. Never open BARs, MSRs or the rig lock here."""
+    issues = []
+    pci = sysfs / "bus/pci/devices" / bdf
+    for field, expected in (("vendor", "0x8086"), ("device", "0x0ddb"), ("numa_node", "1")):
+        path = pci / field
+        if not path.is_file() or path.read_text().strip() != expected:
+            issues.append(f"PF1 {field} does not match the reference machine")
+    if not (pci / "resource2").is_file():
+        issues.append("PF1 BAR2 missing")
+    for node in (0, 1):
+        system = sysfs / "devices/system"
+        free = system / f"node/node{node}/hugepages/hugepages-2048kB/free_hugepages"
+        if not free.is_file() or int(free.read_text()) < 8:
+            issues.append(f"reserve at least eight free 2 MiB huge pages on node {node}")
+        for cpu in range(32 * node, 32 * node + 16):
+            if not (system / f"cpu/cpu{cpu}/node{node}").is_dir():
+                issues.append(f"holder CPU {cpu} missing on node {node}")
+                break
+    if not Path(D.RIGLOCK).is_file():
+        issues.append("shared rig lock not configured")
+    if not os.access(REPO / "bin/bw_run", os.X_OK):
+        issues.append("build bin/bw_run")
+    for tool in ("git", "ipmitool", "numactl", "rdmsr", "wrmsr", "setpci", "lspci"):
+        if not shutil.which(tool):
+            issues.append(f"missing {tool}")
+    return issues
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--phase", choices=("smoke", "paths", "hdm"), default="paths")
+    ap.add_argument("--phase", choices=("smoke", "paths", "hdm", "review"), default="paths")
     ap.add_argument("--reps", type=int)
     ap.add_argument("--out", type=Path)
-    ap.add_argument("--bdf", default=D.BDF)
+    ap.add_argument("--bdf")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--check-review-host", action="store_true",
+                    help="inspect review prerequisites without hardware access")
     ap.add_argument("--reduce", type=Path)
     a = ap.parse_args()
+    if a.check_review_host and (a.phase != "review" or a.dry_run or a.reduce or not a.bdf):
+        ap.error("--check-review-host requires --phase review and --bdf alone")
     if a.reduce:
         print(reduce_run(a.reduce.resolve()))
         return
+    review = a.phase == "review"
+    if review:
+        if a.reps not in (None, 3):
+            ap.error("review requires three repetitions")
+        if not (a.dry_run or a.check_review_host) and (not a.bdf or not a.out):
+            ap.error("review collection requires explicit --bdf and --out")
+        if a.bdf and not re.fullmatch(r"[a-fA-F0-9]{4}:[a-fA-F0-9]{2}:[01][a-fA-F0-9]\.1", a.bdf):
+            ap.error("review requires the verified full PF1 address")
+    a.bdf = a.bdf or D.BDF
+    if a.check_review_host:
+        issues = review_host_issues(a.bdf)
+        print(json.dumps({"issues": issues, "scope": "metadata only"}, indent=2))
+        return int(bool(issues))
     reps = a.reps or (1 if a.phase == "smoke" else 3)
     if reps < 1:
         ap.error("--reps must be positive")
@@ -209,15 +257,21 @@ def main():
     stamp = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
     out = (a.out or REPO / "log/device_op_saturation" / (stamp + "_" + a.phase)).resolve()
     if a.dry_run:
-        print(json.dumps(dict(phase=a.phase, cells=len(cells), matrix=[dict(c, argv=P.command(c, "<out>/raw/" + c["case_id"] + ".csv")) for c in cells]), indent=2))
+        matrix = [dict(c, argv=P.command(c, "<out>/raw/" + c["case_id"] + ".csv", bdf=a.bdf))
+                  for c in cells]
+        print(json.dumps(dict(phase=a.phase, cells=len(cells), matrix=matrix), indent=2))
         return
     if os.geteuid() != 0:
         ap.error("hardware run requires root")
     if not out.is_relative_to((REPO / "log").resolve()):
         ap.error("--out must be under repository log/")
+    if review:
+        issues = review_host_issues(a.bdf)
+        if issues:
+            ap.error(", ".join(issues))
     out.mkdir(parents=True, exist_ok=False)
     (out / "raw").mkdir()
-    lock = os.open(D.RIGLOCK, os.O_RDWR | os.O_CREAT | os.O_APPEND, 0o644)
+    lock = os.open(D.RIGLOCK, os.O_RDWR | os.O_APPEND | (0 if review else os.O_CREAT), 0o644)
     try:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
     except OSError:
@@ -263,10 +317,14 @@ def main():
             saved_uncore[cpu] = shell(["rdmsr", "-p", str(cpu), "0x620"])
         m["msr_620_before_run"] = saved_uncore
         dump(out / "manifest.json", m)
+        if review:
+            pf.dirty = True  # restore even after a partial arm
         pf.arm()
         for cpu in saved_uncore:
             shell(["wrmsr", "-p", str(cpu), "0x620", "0x1717"])
-        m["bar_command"] = D.enable_bar(a.bdf)
+        # The operator prepares PF1. Review collection must not rewrite COMMAND.
+        m["bar_command"] = (shell(["setpci", "-s", a.bdf, "COMMAND"])
+                            if review else D.enable_bar(a.bdf))
         m["link"] = D.lnksta(a.bdf)
         if int(m["bar_command"], 16) & 6 != 6:
             raise RuntimeError("BAR not armed")
@@ -285,7 +343,9 @@ def main():
             w.writeheader()
             for i, c in enumerate(cells, 1):
                 # iMC/CHA ownership in a preceding holder cell may freeze perf.
-                D.unfreeze_uncore()
+                released = D.unfreeze_uncore()
+                if review and released != ["0", "32"]:
+                    raise RuntimeError("uncore counters unavailable")
                 r, elapsed = run_cell(c, out, a.bdf)
                 w.writerow(r)
                 line = f"[{i}/{len(cells)}] {c['case_id']} {r['achieved_mops']} Mops/s duty={r['duty']} gate={r['gate'] or 'PASS'} wall={elapsed:.2f}s"
@@ -327,8 +387,13 @@ def main():
         m["finished_utc"] = datetime.now(timezone.utc).isoformat()
         dump(out / "manifest.json", m)
         os.close(lock)
+    if review and (m["status"] != "complete" or m["prefetch_restore_mismatches"]
+                   or set(m["uncore_restore"]) != {0, 32}
+                   or not all(r.get("ok") for r in m["uncore_restore"].values())
+                   or not m.get("bmc_unchanged")):
+        raise SystemExit("Review stopped or restoration check failed. Operator inspection required.")
     print(f"DONE {out}: {m['reduction']}", flush=True)
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

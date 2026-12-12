@@ -45,6 +45,17 @@ def cells(phase, reps=3):
                         rung_mops=rung, placement=placement,
                         window_bytes=window))
 
+    if phase == "review":
+        # Retain original paths IDs so the exact paper reducer accepts new runs.
+        if reps != 3:
+            raise ValueError("The review comparison requires three repetitions")
+        subset = [c for c in cells("paths", reps)
+                  if c["path"] in ("P1", "P3") and c["op"] in ("rd_nc", "rd_shared")
+                  and c["ports"] == 2 and c["rung_mops"] == 0
+                  and c["placement"] in ("shard", "split")]
+        if len(subset) != 24:
+            raise ValueError("Unexpected review matrix")
+        return subset
     if phase == "smoke":
         for path in ("P1", "P2", "P3", "P4"):
             for op in OPS:

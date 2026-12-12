@@ -27,3 +27,5 @@ Use the setup in the manual. T01–T14 refer to Figures 1–14. Run `python arti
 ## Separate hardware scope
 
 H01 covers calibration and placement, H02 covers FPGA integration and CLST, and H03 covers live state, work and idle counter collection. These require an independently prepared testbed and operator approval. None is attempted by the offline workflows. See the [host checklist](../hardware/host.md), [FPGA checklist](../hardware/fpga.md) and [instrument index](experiments/instrumentation.md). Do not infer a hardware pass from an offline result.
+
+[H04](../hardware/review.md) covers the fixed 24-cell device read comparison. Local planning, operator rehearsal and reviewer access are separate checks. Record each outcome.
